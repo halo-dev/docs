@@ -964,11 +964,22 @@ UI 效果：
 - `addAttrs`：添加按钮的额外属性
 - `emptyText`: 当数组为空时显示的文本
 - `itemLabels`: 列表元素上显示的内容，数据类型为 `{ type: "image" | "text" | "iconify" | "color"; label: string }[]`
+- `itemFormMode`：条目子表单的展示方式。默认值为 `modal`，点击条目后打开弹窗编辑；设为 `accordion` 时改为在当前表单中以内联折叠面板展开编辑（引入版本：2.28.0）
 
 :::tip 建议设置 itemLabels
 强烈建议为 `array` 设置 `itemLabels` 属性，以便于更直观的展示元素内容，设置的元素内容将按照设置顺序展示在列表元素上。
 
 在 `itemLabels` 中定义 `label` 时，可以使用 `$value` 指向当前项的值，也可以使用 `$value.name`、`$value.profile.name` 等路径读取嵌套字段。
+:::
+
+:::info 折叠面板模式
+`itemFormMode: accordion` 与默认的 `modal` 模式在数据结构和校验规则上一致，只改变条目的编辑方式：
+
+- 条目直接展开在当前表单中，可以同时看到列表的其余内容和条目摘要，减少弹窗切换。
+- 支持拖拽排序、新增、编辑、取消和删除，`min` 限制下的条目不能删除；校验信息显示在展开的条目内。
+- 展开的条目在切换、保存或删除时写入表单值。若表单由自定义代码提交，需要在提交前调用 `array` 组件实例上的 `commitOpenAccordionItem()` 提交尚未保存的条目，该方法在校验不通过时返回 `false`。
+
+已有的表单不设置 `itemFormMode` 时行为不变。
 :::
 
 #### 示例
