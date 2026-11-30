@@ -5,18 +5,19 @@ description: 使用 AnnotationsForm 根据自定义模型的 group 和 kind 自�
 
 此组件用于提供统一的 [Annotations 表单](../../../../annotations-form.md)，可以根据 `group` 和 `kind` 属性自动渲染对应的表单项。
 
+自 2.28.0 起，自定义注解使用 `array` 组件的折叠面板模式就地编辑，`handleSubmit()` 为异步方法：它会等待内置表单与自定义注解表单提交完成，并先提交尚未保存的注解条目，因此调用方需要 `await`，不再需要额外等待 `nextTick`。
+
 ## 使用示例
 
 ```vue
 <script lang="ts" setup>
-import { ref } from "vue"
+import { ref } from "vue";
 
-const annotationsFormRef = ref()
-const currentAnnotations = ref()
+const annotationsFormRef = ref();
+const currentAnnotations = ref();
 
-function handleSubmit () {
-  annotationsFormRef.value?.handleSubmit();
-  await nextTick();
+async function handleSubmit() {
+  await annotationsFormRef.value?.handleSubmit();
 
   const { customAnnotations, annotations, customFormInvalid, specFormInvalid } =
     annotationsFormRef.value || {};

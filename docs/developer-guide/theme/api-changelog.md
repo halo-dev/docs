@@ -5,6 +5,10 @@ description: 按 Halo 版本记录主题开发 API 的新增与变更，涵盖 U
 
 ## 2.28.0
 
+### 表单定义 > `array` 组件支持折叠面板模式
+
+从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，默认值 `modal` 保持原有行为，设为 `accordion` 时条目改为在当前表单中以内联折叠面板展开编辑，适合在主题设置等表单中就地修改对象数组。详细文档可查阅：[表单定义#array](../../developer-guide/form-schema.md#array)。
+
 ### 文章 Finder API > 新增 `cursor(postName, params)` 方法
 
 在 2.28.0 中，文章 Finder API 新增了 `cursor(postName, params)` 方法，用于按与 `list({...})` 相同的分类、标签、作者、置顶状态和排序条件获取相邻文章。分页参数 `page` 和 `size` 会被忽略，当前文章不在查询结果中时返回空的导航结果。详细文档可查阅：[文章 Finder API#cursor(postName, params)](./finder-apis/post.mdx#cursorpostname-params)。

@@ -5,6 +5,14 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 表单定义 > `array` 组件支持折叠面板模式
+
+从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，用于选择条目子表单的展示方式：默认值 `modal` 保持原有行为，点击条目打开弹窗编辑；设为 `accordion` 时改为在当前表单中以内联折叠面板逐个展开条目，支持拖拽排序、新增、编辑、取消和删除，校验信息显示在展开的条目内。两种模式的数据结构和校验规则一致，未设置该参数的表单不受影响。详细说明请参考[表单定义#array](../form-schema.md#array)。
+
+### AnnotationsForm 的自定义注解改为内联编辑
+
+从 Halo 2.28.0 开始，`AnnotationsForm` 的自定义注解列表使用 `array` 组件的折叠面板模式，直接在表单中展开编辑，不再弹出对话框。`handleSubmit()` 变为异步方法：它会等待两个子表单提交完成，并先提交尚未保存的注解条目，因此调用方应改为 `await annotationsFormRef.value?.handleSubmit()`，不再需要额外等待 `nextTick`。校验失败时 `customFormInvalid` 与 `specFormInvalid` 的用法保持不变。详细说明请参考 [AnnotationsForm](./api-reference/ui/components/annotations-form.md)。
+
 ### 标签支持尺寸、语义色与交互状态
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTag` 新增 `size`（`sm`、`md`、`lg`）、`variant`（`solid`、`soft`），`theme` 新增 `success`、`warning`、`info` 三个取值，并新增 `closable`、`disabled`、`clickable`、`checkable`（配合 `v-model:checked` 或 `defaultChecked`）、`maxWidth`、`title`、`color` 属性。标签改为单行显示，超过 `maxWidth`（默认 `12rem`）或父容器可用宽度时以省略号截断，悬浮被截断的标签时显示完整内容；图标和关闭按钮随尺寸自动缩放，`closable` 提供内置关闭按钮，不再需要手动拼接 `rightIcon`。
