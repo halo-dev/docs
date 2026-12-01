@@ -99,7 +99,15 @@ Console 和用户中心的发布时间、个人访问令牌过期时间等输入
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VPopover`，用于在触发元素旁展开包含表单、输入框或提示内容的浮动面板。它支持 `v-model:open` 受控打开状态、12 种弹出位置、箭头、与触发器等宽以及自定义面板样式。
 
-组件基于 Reka UI 构建，提供碰撞检测、按 Esc 或点击外部关闭、关闭后焦点回到触发器，以及配套的无障碍属性。原有的 `VDropdown` 保持不变，仍用于操作菜单，已有用法无需修改。此外还提供 `closeOnFocusOutside`、`closeOnTriggerDetached` 属性和 `open-auto-focus`、`close-auto-focus` 事件，用于在面板中连续操作、接管焦点交接以及处理触发器被移除的情况。详细文档请参考[浮层](./api-reference/ui/base-components/popover.md)。
+组件基于 Reka UI 构建，提供碰撞检测、按 Esc 或点击外部关闭、关闭后焦点回到触发器，以及配套的无障碍属性。原有的 `VDropdown` 仍用于操作菜单，2.28.0 起改为基于 Reka UI 实现，详见[下拉菜单](./api-reference/ui/base-components/dropdown.md)。此外还提供 `closeOnFocusOutside`、`closeOnTriggerDetached` 属性和 `open-auto-focus`、`close-auto-focus` 事件，用于在面板中连续操作、接管焦点交接以及处理触发器被移除的情况。详细文档请参考[浮层](./api-reference/ui/base-components/popover.md)。
+
+### 下拉菜单改为 Reka UI 实现并支持键盘导航
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VDropdown` 不再重新导出 floating-vue 的 `Dropdown`，改为基于 Reka UI 的 DropdownMenu 实现。导出的 `VDropdown`、`VDropdownItem`、`VDropdownDivider`、`vClosePopper` 指令和 `VDropdownPlacement` 类型保持不变。
+
+菜单现在提供菜单语义和完整键盘操作：`↓`、`↑` 移动，`Home`、`End` 跳到首尾，`Enter` 或空格执行，`Esc` 关闭并把焦点还给触发元素，禁用项会被跳过。`VDropdownItem` 新增 `checkable` 属性，用于一组互斥选项（渲染为单选菜单项并输出 `aria-checked`）；`VDropdown` 新增 `arrow`、`autoHide`、`popperClass`、`unmountOnHide` 属性，并支持在菜单项中嵌套子菜单。
+
+行为变化：`triggers` 默认值由 `hover`、`focus` 改为 `["click"]`，`distance` 默认值由 0 改为 5；floating-vue 特有的 `theme`、`disabled` 属性和 `triggers` 的 `hover`、`focus` 取值不再生效，需要禁用时请直接控制触发元素。弹出层的 `.v-popper__popper`、`.v-popper__inner` class 仍然保留，针对下拉菜单的插件样式无需调整。详细文档请参考[下拉菜单](./api-reference/ui/base-components/dropdown.md)。
 
 ### 新增抽屉组件
 
