@@ -5,6 +5,8 @@ description: 使用 VSwitch 在 Halo 插件中实现布尔值切换，支持禁�
 
 `VSwitch` 用于在两个互斥状态之间切换，例如开启/关闭某个功能。
 
+从 2.28.0 开始，`VSwitch` 新增 `name` 和 `required` 属性，可以将开关状态提交到所属的原生表单。
+
 ## 引入
 
 ```ts
@@ -85,13 +87,47 @@ function handleChange(value: boolean) {
 </template>
 ```
 
+### 参与原生表单
+
+设置 `name` 后，开关会渲染一个隐藏的复选框输入，值随所属表单一起提交：
+
+```vue preview
+<script lang="ts" setup>
+import { ref } from "vue";
+import { Toast, VButton, VSwitch } from "@halo-dev/components";
+
+const form = ref<HTMLFormElement>();
+const enabled = ref(true);
+
+function readFormData() {
+  if (!form.value) {
+    return;
+  }
+
+  const value = new FormData(form.value).get("enabled") ?? "未提交";
+  Toast.success(`enabled: ${value}`);
+}
+</script>
+
+<template>
+  <form ref="form" class="flex items-center gap-3">
+    <VSwitch v-model="enabled" name="enabled" label="启用功能" />
+    <VButton @click="readFormData">读取表单数据</VButton>
+  </form>
+</template>
+```
+
 ## Props
 
-| 属性         | 类型      | 默认值  | 说明                             |
-| ------------ | --------- | ------- | -------------------------------- |
-| `modelValue` | `boolean` | `false` | 是否开启，支持 `v-model`         |
-| `disabled`   | `boolean` | `false` | 是否禁用                         |
-| `loading`    | `boolean` | `false` | 是否显示加载状态，加载时不可操作 |
+| 属性            | 类型                | 默认值      | 说明                                                 |
+| --------------- | ------------------- | ----------- | ---------------------------------------------------- |
+| `modelValue`    | `boolean`           | `false`     | 是否开启，支持 `v-model`                             |
+| `disabled`      | `boolean`           | `false`     | 是否禁用                                             |
+| `loading`       | `boolean`           | `false`     | 是否显示加载状态，加载时不可操作                     |
+| `label`         | `string`            | `undefined` | 开关旁的文本，点击可切换；使用 `#label` 插槽时忽略   |
+| `labelPosition` | `"left" \| "right"` | `"right"`   | 文本在开关的哪一侧                                   |
+| `name`          | `string`            | `undefined` | 提交到所属原生表单的字段名，从 2.28.0 开始支持       |
+| `required`      | `boolean`           | `false`     | 是否必须开启才能提交所属原生表单，从 2.28.0 开始支持 |
 
 ## Emits
 
