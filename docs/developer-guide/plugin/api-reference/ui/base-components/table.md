@@ -141,6 +141,7 @@ const sorting = ref<SortingState>([]);
 <script lang="ts" setup>
 import {
   IconMore,
+  VButton,
   VDropdown,
   VDropdownItem,
   VTable,
@@ -191,13 +192,11 @@ const columns = column.columns([
       </template>
       <template #cell-actions>
         <VDropdown :dispose-timeout="null">
-          <button
-            aria-label="更多操作"
-            class="inline-flex cursor-pointer rounded p-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            type="button"
-          >
-            <IconMore />
-          </button>
+          <VButton label="更多操作" variant="ghost" size="sm">
+            <template #icon>
+              <IconMore />
+            </template>
+          </VButton>
           <template #popper>
             <VDropdownItem>编辑</VDropdownItem>
             <VDropdownItem type="danger">移入回收站</VDropdownItem>
