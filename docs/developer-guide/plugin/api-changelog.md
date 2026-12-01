@@ -113,6 +113,10 @@ Console 和用户中心的发布时间、个人访问令牌过期时间等输入
 
 行为变化：`VPageHeader` 的加载骨架改用 `VSkeleton` 渲染，`--page-header-skeleton` 和 `--page-header-skeleton-highlight` 两个 CSS 变量随之移除，原先覆盖这两个变量的样式需要改为覆盖 `--v-skeleton-bg` 和 `--v-skeleton-highlight`；`loading` 的视觉效果与之前一致。
 
+### 新增分段控件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VSegmentedControl`，用于在少量互斥选项之间切换视图、筛选条件或模式。选项支持文字、图标、图标加文字，`size` 提供 `xs`、`sm`、`md` 三档，`orientation` 支持水平与垂直排列，`block` 让控件占满父容器，`disabled` 可禁用整个控件或单个选项。组件基于 Reka UI 的单选组构建，提供单选组语义、方向键切换、图标选项的 `ariaLabel` 无障碍名称与悬停提示；选中项使用滑动指示器，遵循系统的「减弱动态效果」设置。Halo 控制台的附件库视图切换、仪表盘设计器断点选择、预览弹窗的设备切换，以及用户中心的通知筛选已改用该组件。详细文档请参考[分段控件](./api-reference/ui/base-components/segmented-control.md)。
+
 ### 组件库内置文案跟随界面语言
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的内置文案（分页、表格、确认框、抽屉、标签栏、筛选和日期选择等）跟随 Console 和用户中心的语言，不再固定为中文或英文。组件属性未显式传入文案时使用内置文案，传入时仍然优先。

@@ -51,15 +51,16 @@ import { VButton } from "@halo-dev/components";
 
 ### 导航与布局
 
-| 组件                                  | 说明                             |
-| ------------------------------------- | -------------------------------- |
-| [选项卡 VTabs](./tabs.md)             | 在同一区域切换不同内容           |
-| [折叠面板 VAccordion](./accordion.md) | 展开收起分组内容的面板           |
-| [菜单 VMenu](./menu.md)               | 多级垂直菜单                     |
-| [分页 VPagination](./pagination.md)   | 列表分页与每页条数选择           |
-| [下拉菜单 VDropdown](./dropdown.md)   | 悬浮展开的操作菜单               |
-| [浮层 VPopover](./popover.md)         | 展开包含表单或提示内容的浮动面板 |
-| [抽屉 VDrawer](./drawer.md)           | 从屏幕边缘滑出的次级任务面板     |
+| 组件                                                 | 说明                                     |
+| ---------------------------------------------------- | ---------------------------------------- |
+| [选项卡 VTabs](./tabs.md)                            | 在同一区域切换不同内容                   |
+| [分段控件 VSegmentedControl](./segmented-control.md) | 互斥选项的分段切换，支持图标与滑动指示器 |
+| [折叠面板 VAccordion](./accordion.md)                | 展开收起分组内容的面板                   |
+| [菜单 VMenu](./menu.md)                              | 多级垂直菜单                             |
+| [分页 VPagination](./pagination.md)                  | 列表分页与每页条数选择                   |
+| [下拉菜单 VDropdown](./dropdown.md)                  | 悬浮展开的操作菜单                       |
+| [浮层 VPopover](./popover.md)                        | 展开包含表单或提示内容的浮动面板         |
+| [抽屉 VDrawer](./drawer.md)                          | 从屏幕边缘滑出的次级任务面板             |
 
 ### 反馈
 
