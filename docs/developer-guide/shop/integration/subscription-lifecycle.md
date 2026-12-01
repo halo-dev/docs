@@ -157,16 +157,18 @@ Halo **不保存支付凭据，也不会自动扣款**，任何续费都必须�
 
 Console API（前缀 `https://{host}/apis/console.api.ecommerce.halo.run/v1alpha1`，需要管理员令牌）：
 
-| 方法 | 路径                                                        | 用途                                                                                                    |
-| ---- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| GET  | `/subscriptions?customerId=&productId=&status=&page=&size=` | 订阅列表                                                                                                |
-| GET  | `/subscriptions/{id}`                                       | 订阅详情，含 `effectiveEntitlements` 与 `upcomingRenewal`                                               |
-| GET  | `/subscription-plans/{id}`                                  | 订阅当前计划，用 `planId` 查询，包含 `gracePeriodDays` 等计费配置                                       |
-| GET  | `/customers/{customerId}/entitlements?productId=`           | **权益二次确认**：返回 `{ customerId, productId, entitlements }`，没有生效订阅时 `entitlements` 为 `{}` |
-| GET  | `/subscription-changes?subscriptionId=`                     | 变更流水，含 `orderId`、计价结果与前后快照                                                              |
-| POST | `/subscriptions/{id}/cancel`                                | 运营立即取消                                                                                            |
-| POST | `/orders/{id}/mark-as-paid`                                 | 代付：把续费或变更订单标记为已支付                                                                      |
-| POST | `/orders/{id}/cancel`                                       | 取消未支付的续费或变更订单                                                                              |
+| 方法 | 路径                                                                 | 用途                                                                                                    |
+| ---- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| GET  | `/subscriptions?customerId=&productId=&status=&keyword=&page=&size=` | 订阅列表                                                                                                |
+| GET  | `/subscriptions/{id}`                                                | 订阅详情，含 `effectiveEntitlements` 与 `upcomingRenewal`                                               |
+| GET  | `/subscription-plans/{id}`                                           | 订阅当前计划，用 `planId` 查询，包含 `gracePeriodDays` 等计费配置                                       |
+| GET  | `/customers/{customerId}/entitlements?productId=`                    | **权益二次确认**：返回 `{ customerId, productId, entitlements }`，没有生效订阅时 `entitlements` 为 `{}` |
+| GET  | `/subscription-changes?subscriptionId=`                              | 变更流水，含 `orderId`、计价结果与前后快照                                                              |
+| POST | `/subscriptions/{id}/cancel`                                         | 运营立即取消                                                                                            |
+| POST | `/orders/{id}/mark-as-paid`                                          | 代付：把续费或变更订单标记为已支付                                                                      |
+| POST | `/orders/{id}/cancel`                                                | 取消未支付的续费或变更订单                                                                              |
+
+`keyword` 为可选参数，2.28.0 起支持，大小写不敏感，匹配订阅 ID、客户姓名（名、姓、全名）与邮箱、产品标题快照以及计划名称；可与 `customerId`、`productId`、`status` 组合使用。
 
 客户中心 API（前缀 `https://{host}/apis/uc.api.ecommerce.halo.run/v1alpha1`，需要客户登录态）由 Halo 页面使用，接入方通常不需要直接调用；如需代客户发起，必须在客户登录态下调用：
 
