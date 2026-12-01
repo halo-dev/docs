@@ -10,6 +10,9 @@ description: Halo 商城主题开发相关的 Finder 返回结构、商品永久
 - 商品支持标签：商品响应新增 `tags`（`id`、`name`、`slug`），`/shop/products` 与 `productFinder.list` 新增 `tag` 筛选参数，`/shop/products` 页面新增 `tagOptions` 变量。
 - 标签筛选在多个标签之间是“或”的关系，与其他筛选条件是“且”的关系。
 - 新增主题端 `productTagFinder`，可通过 `productTagFinder.list({page, size})` 分页获取已发布商品的标签及对应商品数量。
+- 商品支持相关商品：商品响应新增 `relatedProductIds`，商品详情页新增 `relatedProducts` 变量，按配置顺序返回已发布的相关商品；该变量在商品没有可展示的相关商品且开启同类目推荐时，返回同一分类下最新发布的 4 个商品。
+- 新增控制台接口 `PUT /products/{id}/related-products`，请求体为 `productIds`（有序，最多 8 个）和 `bidirectional`（是否同步到对方商品），用于单独保存相关商品配置，不影响产品的其他字段。
+- 商店设置新增 `relatedProductsFallbackEnabled`，默认开启，控制没有相关商品时是否展示同类目推荐。
 
 ## Halo 商城版 2.27
 

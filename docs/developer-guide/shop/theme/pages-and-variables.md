@@ -9,18 +9,18 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 
 以下模板路径均相对于主题的 `templates/`：
 
-| 访问路径                                                          | 模板                                 | 页面专属变量                                       |
-| ----------------------------------------------------------------- | ------------------------------------ | -------------------------------------------------- |
-| `/shop`                                                           | 无                                   | 重定向到 `/shop/products`                          |
-| `/shop/products`                                                  | `shop/products.html`                 | `productPage`、`categoryTree`、`tagOptions`        |
-| `/shop/products/{handle}`                                         | `shop/product.html`                  | `product`                                          |
-| `/shop/product/{id}`                                              | `shop/product.html`                  | 兼容数字 ID 入口；有 handle 时重定向到商品永久链接 |
-| `/shop/subscription/{handle}`                                     | `shop/product.html`                  | `product`；仅接受已发布的订阅商品                  |
-| `/shop/cart`                                                      | `shop/cart.html`                     | 无购物车数据变量，由组件请求数据                   |
-| `/shop/checkout/{contextId}`                                      | `shop/checkout.html`                 | `context`、`paymentMethods`、`authenticated`       |
-| `/shop/order/{orderCode}/payments`                                | `shop/payments.html`                 | `orderCode`、`authenticated`                       |
-| `/shop/order/{orderCode}`                                         | `shop/order.html`                    | 见下方订单页面说明                                 |
-| `/shop/order/{orderCode}/payment-sessions/{sessionCode}/redirect` | `shop/payments/alipay-redirect.html` | `redirectionData`，用于支付宝跳转                  |
+| 访问路径                                                          | 模板                                 | 页面专属变量                                         |
+| ----------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------- |
+| `/shop`                                                           | 无                                   | 重定向到 `/shop/products`                            |
+| `/shop/products`                                                  | `shop/products.html`                 | `productPage`、`categoryTree`、`tagOptions`          |
+| `/shop/products/{handle}`                                         | `shop/product.html`                  | `product`、`relatedProducts`                         |
+| `/shop/product/{id}`                                              | `shop/product.html`                  | 兼容数字 ID 入口；有 handle 时重定向到商品永久链接   |
+| `/shop/subscription/{handle}`                                     | `shop/product.html`                  | `product`、`relatedProducts`；仅接受已发布的订阅商品 |
+| `/shop/cart`                                                      | `shop/cart.html`                     | 无购物车数据变量，由组件请求数据                     |
+| `/shop/checkout/{contextId}`                                      | `shop/checkout.html`                 | `context`、`paymentMethods`、`authenticated`         |
+| `/shop/order/{orderCode}/payments`                                | `shop/payments.html`                 | `orderCode`、`authenticated`                         |
+| `/shop/order/{orderCode}`                                         | `shop/order.html`                    | 见下方订单页面说明                                   |
+| `/shop/order/{orderCode}/payment-sessions/{sessionCode}/redirect` | `shop/payments/alipay-redirect.html` | `redirectionData`，用于支付宝跳转                    |
 
 这些路由由商城提供，不需要在主题中另行注册。模板存在也不代表商城已启用；关闭商城时，受商城开关控制的路由会返回 404。
 
@@ -83,20 +83,23 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 
 `product` 是 `ProductResponse`。列表与详情共用该模型，但列表数据不包含完整详情内容；正文、图库与 SKU 应从详情页变量、`getByHandle` 或详情接口获取。
 
-| 字段                                        | 用途                                                          |
-| ------------------------------------------- | ------------------------------------------------------------- |
-| `id`                                        | 商品 ID，用于商品接口和购买组件                               |
-| `handle`、`permalink`                       | 商品标识与后端生成的前台链接，输出链接时优先使用 `permalink`  |
-| `title`、`description`                      | 商品标题与简短介绍，使用 `th:text` 输出                       |
-| `coverImageUrl`、`images`                   | 封面与详情图库；为空时显示占位内容                            |
-| `content`                                   | 商品详情 HTML，可使用 `th:utext` 渲染                         |
-| `productType`                               | 商品类型，包括订阅与外链商品等                                |
-| `specDefinition`                            | 规格定义，`usedForSku` 表示是否参与 SKU 选择                  |
-| `productVariants`                           | SKU 列表，包含价格、规格、库存与购买限制                      |
-| `minPrice`、`maxPrice`                      | 商品价格区间                                                  |
-| `minOriginalPrice`、`maxOriginalPrice`      | 原价区间                                                      |
-| `externalLinkUrl`、`externalLinkButtonText` | 外链商品的目标地址与按钮文案                                  |
-| `tags`                                      | 商品标签列表，每项包含 `id`、`name`、`slug`，自 2.28.0 起提供 |
+| 字段                                        | 用途                                                             |
+| ------------------------------------------- | ---------------------------------------------------------------- |
+| `id`                                        | 商品 ID，用于商品接口和购买组件                                  |
+| `handle`、`permalink`                       | 商品标识与后端生成的前台链接，输出链接时优先使用 `permalink`     |
+| `title`、`description`                      | 商品标题与简短介绍，使用 `th:text` 输出                          |
+| `coverImageUrl`、`images`                   | 封面与详情图库；为空时显示占位内容                               |
+| `content`                                   | 商品详情 HTML，可使用 `th:utext` 渲染                            |
+| `productType`                               | 商品类型，包括订阅与外链商品等                                   |
+| `specDefinition`                            | 规格定义，`usedForSku` 表示是否参与 SKU 选择                     |
+| `productVariants`                           | SKU 列表，包含价格、规格、库存与购买限制                         |
+| `minPrice`、`maxPrice`                      | 商品价格区间                                                     |
+| `minOriginalPrice`、`maxOriginalPrice`      | 原价区间                                                         |
+| `externalLinkUrl`、`externalLinkButtonText` | 外链商品的目标地址与按钮文案                                     |
+| `tags`                                      | 商品标签列表，每项包含 `id`、`name`、`slug`，自 2.28.0 起提供    |
+| `relatedProductIds`                         | 人工配置的相关商品 ID 列表，顺序即前台展示顺序，自 2.28.0 起提供 |
+
+`relatedProducts` 是商品详情页的专属变量，列表元素与 `product` 使用相同的 `ProductResponse` 结构。控制台人工配置了相关商品时，按配置顺序返回，且只包含已发布商品；没有可展示的配置时，若商店开启了同类目推荐，则返回同一分类下最新发布的 4 个商品，否则为空列表。该变量自 Halo 商城版 2.28.0 起提供。
 
 ```html
 <h1 th:text="${product.title}"></h1>
