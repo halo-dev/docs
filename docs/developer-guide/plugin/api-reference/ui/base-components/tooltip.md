@@ -21,7 +21,12 @@ import { IconDeleteBin, VButton, vTooltip } from "@halo-dev/components";
 </script>
 
 <template>
-  <VButton v-tooltip="'删除这条记录'" type="danger" circle aria-label="删除">
+  <VButton
+    v-tooltip="'删除这条记录'"
+    type="danger"
+    shape="circle"
+    aria-label="删除"
+  >
     <IconDeleteBin />
   </VButton>
 </template>
