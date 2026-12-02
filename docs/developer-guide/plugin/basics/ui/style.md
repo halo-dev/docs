@@ -1,0 +1,126 @@
+---
+title: 样式与设计变量
+description: 使用 @halo-dev/design-tokens 的语义化 CSS 变量、Tailwind 工具类和控件尺寸，让插件界面与 Halo Console、用户中心保持一致的配色、边框、圆角和密度
+---
+
+从 2.28.0 开始，Console、用户中心、编辑器和插件共用同一套设计变量，由 `@halo-dev/design-tokens` 提供。插件在构建时只引用变量名，取值由 Halo 宿主在运行时注入，因此宿主调整主题后插件不需要重新构建。
+
+## 引入
+
+安装与 Halo 版本一致的设计变量包：
+
+```bash
+pnpm add -D @halo-dev/design-tokens@2.28.0
+```
+
+宿主已经声明了全部变量，插件的样式入口只需要引入 Tailwind 映射：
+
+```css
+@import "tailwindcss";
+@import "@halo-dev/design-tokens/tailwind.css";
+```
+
+不要再引入 `@halo-dev/design-tokens/tokens.css` 或 `base.css`。前者是宿主声明变量值的地方，后者是宿主的全局基础样式，重复引入会让插件页面脱离宿主主题。只有在 Storybook、独立预览页面等脱离宿主的场景才需要把三个文件一起引入。
+
+使用 UnoCSS 时改为引入 preset：
+
+```ts
+import { defineConfig, presetWind3 } from "unocss";
+import presetHaloDesignTokens from "@halo-dev/design-tokens/unocss";
+
+export default defineConfig({
+  presets: [presetWind3(), presetHaloDesignTokens()],
+});
+```
+
+preset 只生成与 Tailwind 同名的工具类，不重复声明变量，因此仍然依赖宿主注入。该 preset 目前只适配 `presetWind3`，`presetWind4` 的主题键名不同，需要单独映射。
+
+## 使用语义化工具类
+
+优先使用语义化名称，不要写具体的颜色值或灰阶。常用的工具类与变量如下：
+
+| 用途                   | 工具类                      | CSS 变量                          |
+| ---------------------- | --------------------------- | --------------------------------- |
+| 页面背景               | `bg-background`             | `--ui-color-background`           |
+| 卡片、输入框等表面     | `bg-surface`                | `--ui-color-surface`              |
+| 次级表面、表头、悬浮态 | `bg-surface-subtle`         | `--ui-color-surface-subtle`       |
+| 选中态、分段控件轨道   | `bg-surface-muted`          | `--ui-color-surface-muted`        |
+| 弹窗、下拉等浮层       | `bg-surface-elevated`       | `--ui-color-surface-elevated`     |
+| 正文                   | `text-foreground`           | `--ui-color-foreground`           |
+| 次要文字               | `text-foreground-secondary` | `--ui-color-foreground-secondary` |
+| 辅助说明               | `text-foreground-muted`     | `--ui-color-foreground-muted`     |
+| 图标、装饰、禁用文字   | `text-foreground-subtle`    | `--ui-color-foreground-subtle`    |
+| 分隔线                 | `border-border`             | `--ui-color-border`               |
+| 输入框、按钮等控件边框 | `border-input`              | `--ui-color-input`                |
+| 键盘焦点环             | `ring-ring`                 | `--ui-color-ring`                 |
+
+语义色有 `primary`、`neutral`、`danger`、`success`、`warning`、`info` 六种，每种都提供实心底色、前景色和浅色变体：
+
+| 后缀               | 用途                         | 示例                                    |
+| ------------------ | ---------------------------- | --------------------------------------- |
+| 无后缀             | 实心背景                     | `bg-primary`                            |
+| `foreground`       | 实心背景上的文字和图标       | `text-primary-foreground`               |
+| `soft`             | 可叠加在任意表面上的浅色背景 | `bg-primary-soft`                       |
+| `strong`           | 浅色背景上的文字、链接和图标 | `text-primary-strong`                   |
+| `hover` / `active` | 悬停和按下状态               | `bg-primary-hover`、`bg-primary-active` |
+
+实心组件必须显式配对前景色，例如 `bg-primary text-primary-foreground`；浅色背景上的彩色文字使用 `*-strong`，不要使用低对比度的 `*-500` 灰阶。卡片和按钮的圆角统一使用 `rounded-base` 或由其派生的 `rounded-*`，不要写死像素值。
+
+```html
+<div class="rounded-base border-border bg-surface text-foreground border p-4">
+  <h3 class="text-sm font-medium">插件设置</h3>
+  <p class="text-foreground-muted mt-1 text-xs">保存后立即生效。</p>
+  <button
+    class="bg-primary text-primary-foreground mt-3 h-control-md px-control-x-md text-control-md rounded-base"
+  >
+    保存
+  </button>
+</div>
+```
+
+## 控件与标签尺寸
+
+控件尺寸与 Nuxt UI 一样分为 `xs`、`sm`、`md`、`lg`、`xl` 五档，`md` 为默认值。按钮、输入框和选择器在同一档位下高度一致，并排放置时不会出现 1 到 2 像素的错位。标签使用另一套更紧凑的五档尺寸，同样以 `md` 为默认值。
+
+| 档位 | 控件高度 | 标签高度 |
+| ---- | -------- | -------- |
+| `xs` | `24px`   | `16px`   |
+| `sm` | `28px`   | `20px`   |
+| `md` | `32px`   | `24px`   |
+| `lg` | `36px`   | `28px`   |
+| `xl` | `40px`   | `32px`   |
+
+Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
+
+| 分组     | 工具类示例                                           |
+| -------- | ---------------------------------------------------- |
+| 控件尺寸 | `h-control-md`、`px-control-x-md`、`text-control-md` |
+| 控件图标 | `size-control-icon-md`                               |
+| 标签尺寸 | `h-tag-md`、`px-tag-x-md`、`text-tag-md`             |
+| 标签图标 | `size-tag-icon-md`                                   |
+
+`text-control-*` 和 `text-tag-*` 已经包含对应的行高，不需要再写 `leading-*`。页面的普通间距继续使用 Tailwind 默认的 4 像素刻度。不要在组件里写死 `h-9`、`px-3` 这类与控件尺寸相关的值。
+
+## 覆盖变量
+
+需要为插件页面设置自己的品牌色时，在插件页面的根元素上覆盖语义变量：
+
+```css
+.my-plugin-panel {
+  --ui-color-primary: #7c5cff;
+  --ui-radius: 8px;
+}
+```
+
+覆盖可以放在任意容器上，Tailwind 工具类在使用处计算派生颜色，因此容器内的 `bg-primary-soft`、`text-primary-strong` 会一起变化。覆盖状态色时要同时提供对应的前景色，例如 `--ui-color-primary` 与 `--ui-color-primary-foreground`，否则文字和背景可能失去对比度。
+
+只覆盖 `--ui-color-*`、`--ui-radius-*`、`--ui-font-*` 等语义变量。以 `--v-` 开头的是组件内部状态变量，不属于主题接口。
+
+不要依赖 `data-theme="dark"`：Halo 2.28 默认只提供浅色界面，深色配色仅用于开发和后续版本。使用语义变量可以让插件在之后支持深色模式时自动跟随。
+
+`:root` 上原有的 `gray`、`green`、`red` 等灰阶和调色板工具类（如 `text-gray-500`、`bg-gray-50`）是 2.28 的兼容层，会跟随主题，但后续版本会移除。已有插件可以继续使用，新代码请改用语义化名称。
+
+## 相关说明
+
+- 组件的语义色属性与变体见[按钮](../../api-reference/ui/base-components/button.md)、[标签](../../api-reference/ui/base-components/tag.md)和[提示](../../api-reference/ui/base-components/alert.md)。
+- 设计变量的取值、派生规则和迁移约定由 Halo 仓库中的 `ui/docs/design-tokens/README.md` 维护，随 Halo 版本更新。

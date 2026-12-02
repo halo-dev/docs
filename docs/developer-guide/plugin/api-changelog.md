@@ -5,6 +5,22 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 统一设计变量与语义化样式接口
+
+从 Halo 2.28.0 开始，Console、用户中心、编辑器和插件共用 `@halo-dev/design-tokens` 提供的一套设计变量：语义化的 `--ui-*` CSS 变量、对应的 Tailwind/UnoCSS 工具类，以及统一的圆角、字体、阴影和控件尺寸。插件在构建时只引用变量名，具体取值由宿主在运行时注入，因此覆盖变量即可调整外观，不需要重新构建。
+
+插件需要在自己的样式入口引入 `@halo-dev/design-tokens/tailwind.css`，不要引入由宿主提供的 `tokens.css` 和 `base.css`；使用 UnoCSS 时应添加 `@halo-dev/design-tokens/unocss` preset。语义色统一为 `primary`、`neutral`、`danger`、`success`、`warning`、`info` 六种，实心背景需要显式配对 `*-foreground`，浅色背景上的文字使用 `*-strong`。`gray`、`green`、`red` 等灰阶与调色板工具类是 2.28 的兼容层，仍会跟随主题，后续版本会移除。
+
+控件尺寸统一为 `xs`、`sm`、`md`、`lg`、`xl` 五档，`md` 默认高度由 `36px` 调整为 `32px`，按钮、输入框和选择器在同一档位下高度一致；标签使用更紧凑的五档尺寸。界面密度和部分组件的视觉表现会因此变化。详细说明请参考[样式与设计变量](./basics/ui/style.md)。
+
+### 按钮、标签和提示统一使用 color 属性
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VButton`、`VTag` 和 `VAlert` 统一使用 `color` 表示语义颜色，接受 `primary`、`neutral`、`danger`、`success`、`warning`、`info`。`VButton` 的 `variant` 新增 `outline`，`VTag` 的 `variant` 新增 `outline`，颜色与变体的默认值改为按 `color` 决定：`neutral` 使用 `outline`，其他颜色使用 `solid`。
+
+行为变化：`variant` 的默认值不再固定为 `solid`，而是按颜色决定；`VTag` 的默认尺寸由 `sm` 改为 `md`，已有标签会略微变大。原有的 `VButton` 的 `type`、`circle`、`ghost` 和 `VTag`、`VAlert` 的 `theme`、`type` 继续有效，同时传入时 `color` 优先，`default` 和 `secondary` 映射为 `neutral`，`error` 映射为 `danger`。这些旧属性计划在 2.31 移除，开发模式下使用会输出警告。`VTag` 的自定义背景色改用 `customColor`，`color` 传入 CSS 颜色时仍按 `customColor` 处理。
+
+`VAvatar` 和 `VSegmentedControl` 的 `size` 同步扩展到 `xl`（`VSegmentedControl` 同时新增 `lg`）。详细说明请参考[按钮](./api-reference/ui/base-components/button.md)、[标签](./api-reference/ui/base-components/tag.md)、[提示](./api-reference/ui/base-components/alert.md)、[头像](./api-reference/ui/base-components/avatar.md)和[分段控制器](./api-reference/ui/base-components/segmented-control.md)。
+
 ### 表单定义 > `array` 组件支持折叠面板模式
 
 从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，用于选择条目子表单的展示方式：默认值 `modal` 保持原有行为，点击条目打开弹窗编辑；设为 `accordion` 时改为在当前表单中以内联折叠面板逐个展开条目，支持拖拽排序、新增、编辑、取消和删除，校验信息显示在展开的条目内。两种模式的数据结构和校验规则一致，未设置该参数的表单不受影响。详细说明请参考[表单定义#array](../form-schema.md#array)。
@@ -17,7 +33,7 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTag` 新增 `size`（`sm`、`md`、`lg`）、`variant`（`solid`、`soft`），`theme` 新增 `success`、`warning`、`info` 三个取值，并新增 `closable`、`disabled`、`clickable`、`checkable`（配合 `v-model:checked` 或 `defaultChecked`）、`maxWidth`、`title`、`color` 属性。标签改为单行显示，超过 `maxWidth`（默认 `12rem`）或父容器可用宽度时以省略号截断，悬浮被截断的标签时显示完整内容；图标和关闭按钮随尺寸自动缩放，`closable` 提供内置关闭按钮，不再需要手动拼接 `rightIcon`。
 
-行为变化：默认不再显示手型光标和悬停效果，只有设置了 `clickable` 或 `checkable` 的标签才显示指针、可聚焦并响应 `Enter` 和空格；此前依赖点击标签跳转或筛选的插件需要显式设置 `clickable`。`theme`、`rounded` 和 `rightIcon` 插槽保持不变，`styles` 标记为废弃，请改用原生 `style` 属性或 `color`。同时修正了主色标签的文字对比度。详细说明请参考[标签](./api-reference/ui/base-components/tag.md)。
+行为变化：默认不再显示手型光标和悬停效果，只有设置了 `clickable` 或 `checkable` 的标签才显示指针、可聚焦并响应 `Enter` 和空格；此前依赖点击标签跳转或筛选的插件需要显式设置 `clickable`。`theme`、`rounded` 和 `rightIcon` 插槽保持不变，`styles` 标记为废弃，请改用原生 `style` 属性或 `customColor`。同时修正了主色标签的文字对比度。详细说明请参考[标签](./api-reference/ui/base-components/tag.md)。
 
 ### VModal 新增关闭控制、无障碍名称与 CSS 尺寸
 
