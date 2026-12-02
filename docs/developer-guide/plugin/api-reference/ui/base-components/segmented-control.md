@@ -54,7 +54,7 @@ const options = [
 
 ### 尺寸
 
-`size` 提供 `xs`、`sm`、`md` 三档，默认 `md`。`xs` 适合筛选栏等紧凑区域，`md` 与 Console 的常规控件高度一致。
+`size` 提供 `xs`、`sm`、`md`、`lg`、`xl` 五档，默认 `md`；`lg` 和 `xl` 从 2.28.0 开始支持。`xs` 适合筛选栏等紧凑区域，`md` 与 Console 的常规控件高度一致。
 
 ```vue preview
 <script lang="ts" setup>
@@ -285,7 +285,7 @@ const options = [
 | `modelValue`  | `T`（`string \| number`）              | 无，必填       | 当前选中值，支持 `v-model`                                 |
 | `options`     | `readonly SegmentedControlOption<T>[]` | 无，必填       | 选项列表，至少需要一项                                     |
 | `orientation` | `"horizontal" \| "vertical"`           | `"horizontal"` | 选项排列方向                                               |
-| `size`        | `"xs" \| "sm" \| "md"`                 | `"md"`         | 尺寸，`md` 与 Console 的常规控件高度一致                   |
+| `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`         | 尺寸，`md` 与 Console 的常规控件高度一致                   |
 | `block`       | `boolean`                              | `false`        | 是否占满父容器宽度，水平排列时选项等分，垂直排列时选项拉伸 |
 | `disabled`    | `boolean`                              | `false`        | 是否禁用整个控件                                           |
 | `ariaLabel`   | `string`                               | `undefined`    | 单选组的无障碍名称，建议始终提供                           |

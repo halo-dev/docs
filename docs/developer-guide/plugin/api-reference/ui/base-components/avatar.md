@@ -113,23 +113,23 @@ const avatar = "https://www.halo.run/logo";
 
 ## VAvatar Props
 
-| 属性     | 类型                           | 默认值      | 说明                                       |
-| -------- | ------------------------------ | ----------- | ------------------------------------------ |
-| `src`    | `string`                       | `undefined` | 图片地址                                   |
-| `alt`    | `string`                       | `undefined` | 图片替代文本，加载失败时取其首字母作为占位 |
-| `size`   | `"lg" \| "md" \| "sm" \| "xs"` | `"md"`      | 头像尺寸                                   |
-| `width`  | `string`                       | `undefined` | 自定义宽度，优先级高于 `size`              |
-| `height` | `string`                       | `undefined` | 自定义高度，优先级高于 `size`              |
-| `circle` | `boolean`                      | `false`     | 是否显示为圆形                             |
+| 属性     | 类型                                   | 默认值      | 说明                                       |
+| -------- | -------------------------------------- | ----------- | ------------------------------------------ |
+| `src`    | `string`                               | `undefined` | 图片地址                                   |
+| `alt`    | `string`                               | `undefined` | 图片替代文本，加载失败时取其首字母作为占位 |
+| `size`   | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 头像尺寸，`xl` 从 2.28.0 开始支持          |
+| `width`  | `string`                               | `undefined` | 自定义宽度，优先级高于 `size`              |
+| `height` | `string`                               | `undefined` | 自定义高度，优先级高于 `size`              |
+| `circle` | `boolean`                              | `false`     | 是否显示为圆形                             |
 
 ## VAvatarGroup Props
 
-| 属性     | 类型                           | 默认值      | 说明                                      |
-| -------- | ------------------------------ | ----------- | ----------------------------------------- |
-| `size`   | `"lg" \| "md" \| "sm" \| "xs"` | `"md"`      | 组内头像尺寸，会覆盖 `VAvatar` 的同名属性 |
-| `width`  | `string`                       | `undefined` | 组内头像宽度                              |
-| `height` | `string`                       | `undefined` | 组内头像高度                              |
-| `circle` | `boolean`                      | `false`     | 组内头像是否显示为圆形                    |
+| 属性     | 类型                                   | 默认值      | 说明                                      |
+| -------- | -------------------------------------- | ----------- | ----------------------------------------- |
+| `size`   | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 组内头像尺寸，会覆盖 `VAvatar` 的同名属性 |
+| `width`  | `string`                               | `undefined` | 组内头像宽度                              |
+| `height` | `string`                               | `undefined` | 组内头像高度                              |
+| `circle` | `boolean`                              | `false`     | 组内头像是否显示为圆形                    |
 
 ## Slots
 

@@ -1,11 +1,13 @@
 ---
 title: VTag 标签
-description: 使用 VTag 在 Halo 插件中展示分类、状态等标记，支持语义色、尺寸、单行省略、可关闭、可点击与可选中状态
+description: 使用 VTag 在 Halo 插件中展示分类、状态等标记，支持语义色、自定义颜色、尺寸、单行省略、可关闭、可点击与可选中状态
 ---
 
 `VTag` 用于展示分类、状态或属性标记。
 
-从 2.28.0 开始，`VTag` 支持尺寸、`success`、`warning`、`info` 语义色与浅色变体，长文本单行省略并在悬浮时显示完整内容，以及可关闭、可点击、可选中和禁用状态。新增属性都是可选的，已有用法不需要修改。
+从 2.28.0 开始，`VTag` 使用 `color` 表示语义颜色、`variant` 表示实心或浅色样式，并支持五档尺寸、长文本单行省略，以及可关闭、可点击、可选中和禁用状态。
+
+`color` 接受 `primary`、`neutral`、`danger`、`success`、`warning` 和 `info`，不设置时使用 `neutral`。`variant` 接受 `solid`、`outline` 和 `soft`，省略时 `neutral` 使用 `outline`，其他颜色使用 `solid`。默认尺寸从 `sm` 调整为 `md`，因此已有标签会比之前略大。原有的 `theme` 继续有效，计划在 2.31 移除，开发模式下使用会输出警告。
 
 ## 引入
 
@@ -13,11 +15,22 @@ description: 使用 VTag 在 Halo 插件中展示分类、状态等标记，支�
 import { VTag } from "@halo-dev/components";
 ```
 
+`color` 是 2.28.0 起的推荐写法，示例中的旧属性只是为了保持兼容：
+
+```vue
+<template>
+  <VTag>草稿</VTag>
+  <VTag color="primary">已发布</VTag>
+  <VTag color="neutral" variant="solid">置顶</VTag>
+  <VTag custom-color="#FDE68A">自定义颜色</VTag>
+</template>
+```
+
 ## 示例
 
 ### 不同主题
 
-`theme` 决定标签的语义颜色。从 2.28.0 开始新增 `success`、`warning` 和 `info`。
+`theme` 决定标签的语义颜色，从 2.28.0 开始新增 `success`、`warning` 和 `info`。新代码请使用 `color`，`theme` 仅作为兼容属性，计划在 2.31 移除。
 
 ```vue preview
 <script lang="ts" setup>
@@ -60,7 +73,7 @@ import { VSpace, VTag } from "@halo-dev/components";
 
 ### 尺寸
 
-从 2.28.0 开始，`size` 支持 `sm`（默认）、`md`、`lg`，图标和关闭按钮会随尺寸自动缩放。
+从 2.28.0 开始，`size` 支持 `xs`、`sm`、`md`（默认）、`lg` 和 `xl`，图标和关闭按钮会随尺寸自动缩放。
 
 ```vue preview
 <script lang="ts" setup>
@@ -252,7 +265,7 @@ import {
 
 ### 自定义颜色
 
-从 2.28.0 开始，`color` 直接设置背景色，文字颜色按背景亮度自动选择黑或白，浅色和深色背景都能保持可读。无法从取色值计算亮度时退回到 CSS `contrast-color()`。
+从 2.28.0 开始，`customColor` 直接设置背景色，文字颜色按 WCAG 对比度自动选择黑或白，浅色和深色背景都能保持可读；无法从取色值计算对比度时退回到 CSS `contrast-color()`。旧版本中用于该用途的 `color` 仍然兼容，新代码请使用 `customColor`；下面的示例为兼容写法。
 
 ```vue preview
 <script lang="ts" setup>
@@ -277,22 +290,23 @@ import { VSpace, VTag } from "@halo-dev/components";
 
 ## Props
 
-| 属性             | 类型                                                                                    | 默认值      | 说明                                                                 |
-| ---------------- | --------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------- |
-| `theme`          | `"default" \| "primary" \| "secondary" \| "danger" \| "success" \| "warning" \| "info"` | `"default"` | 标签主题，`success`、`warning`、`info` 从 2.28.0 开始支持            |
-| `variant`        | `"solid" \| "soft"`                                                                     | `"solid"`   | 实心背景或浅色背景，从 2.28.0 开始支持                               |
-| `size`           | `"sm" \| "md" \| "lg"`                                                                  | `"sm"`      | 尺寸，图标与关闭按钮随之缩放，从 2.28.0 开始支持                     |
-| `rounded`        | `boolean`                                                                               | `false`     | 是否显示为圆角标签                                                   |
-| `closable`       | `boolean`                                                                               | `false`     | 是否显示内置关闭按钮，从 2.28.0 开始支持                             |
-| `clickable`      | `boolean`                                                                               | `false`     | 是否显示为可点击标签，从 2.28.0 开始支持                             |
-| `checkable`      | `boolean`                                                                               | `false`     | 是否可在点击时切换选中状态，从 2.28.0 开始支持                       |
-| `checked`        | `boolean`                                                                               | `undefined` | 选中状态，传入时为受控模式，配合 `v-model:checked` 使用              |
-| `defaultChecked` | `boolean`                                                                               | `false`     | 非受控模式下的初始选中状态，从 2.28.0 开始支持                       |
-| `disabled`       | `boolean`                                                                               | `false`     | 是否禁用，从 2.28.0 开始支持                                         |
-| `maxWidth`       | `string`                                                                                | `"12rem"`   | 最大宽度，超出时单行省略，同时不会超过父容器宽度，从 2.28.0 开始支持 |
-| `title`          | `string`                                                                                | `undefined` | 悬浮提示内容，省略时仅在文本被截断后显示完整标签                     |
-| `color`          | `string`                                                                                | `undefined` | 自定义背景色，文字颜色按亮度自动选择，从 2.28.0 开始支持             |
-| `styles`         | `CSSProperties`                                                                         | `{}`        | 自定义样式，从 2.28.0 标记为废弃，请改用原生 `style` 属性或 `color`  |
+| 属性             | 类型                                                                                    | 默认值      | 说明                                                                                       |
+| ---------------- | --------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------ |
+| `color`          | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"`                | `"neutral"` | 标签的语义颜色，从 2.28.0 开始支持；传入 CSS 颜色时按 `customColor` 处理                   |
+| `variant`        | `"solid" \| "outline" \| "soft"`                                                        | 按颜色决定  | 实心、描边或浅色背景，从 2.28.0 开始支持                                                   |
+| `size`           | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`                                                  | `"md"`      | 尺寸，图标与关闭按钮随之缩放，从 2.28.0 开始支持                                           |
+| `rounded`        | `boolean`                                                                               | `false`     | 是否显示为圆角标签                                                                         |
+| `closable`       | `boolean`                                                                               | `false`     | 是否显示内置关闭按钮，从 2.28.0 开始支持                                                   |
+| `clickable`      | `boolean`                                                                               | `false`     | 是否显示为可点击标签，从 2.28.0 开始支持                                                   |
+| `checkable`      | `boolean`                                                                               | `false`     | 是否可在点击时切换选中状态，从 2.28.0 开始支持                                             |
+| `checked`        | `boolean`                                                                               | `undefined` | 选中状态，传入时为受控模式，配合 `v-model:checked` 使用                                    |
+| `defaultChecked` | `boolean`                                                                               | `false`     | 非受控模式下的初始选中状态，从 2.28.0 开始支持                                             |
+| `disabled`       | `boolean`                                                                               | `false`     | 是否禁用，从 2.28.0 开始支持                                                               |
+| `maxWidth`       | `string`                                                                                | `"12rem"`   | 最大宽度，超出时单行省略，同时不会超过父容器宽度，从 2.28.0 开始支持                       |
+| `title`          | `string`                                                                                | `undefined` | 悬浮提示内容，省略时仅在文本被截断后显示完整标签                                           |
+| `customColor`    | `string`                                                                                | `undefined` | 自定义背景色，文字颜色按对比度自动选择，从 2.28.0 开始支持                                 |
+| `theme`          | `"default" \| "primary" \| "secondary" \| "danger" \| "success" \| "warning" \| "info"` | `undefined` | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 和 `secondary` 映射为 `neutral` |
+| `styles`         | `CSSProperties`                                                                         | `{}`        | 自定义样式，从 2.28.0 标记为废弃，请改用原生 `style` 属性或 `color`                        |
 
 ## Emits
 

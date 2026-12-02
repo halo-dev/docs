@@ -5,10 +5,21 @@ description: 使用 VAlert 在 Halo 插件页面中展示成功、信息、警�
 
 `VAlert` 用于在页面内展示需要用户注意的信息，提供比 Toast 更持久、比 Dialog 更轻量的提示方式。
 
+从 2.28.0 开始，`VAlert` 使用 `color` 表示语义颜色，接受 `primary`、`neutral`、`danger`、`success`、`warning` 和 `info`，不设置时使用 `neutral`。原有的 `type` 继续有效，计划在 2.31 移除，开发模式下使用会输出警告。
+
 ## 引入
 
 ```ts
 import { VAlert } from "@halo-dev/components";
+```
+
+`color` 是 2.28.0 起的推荐写法，示例中的旧属性只是为了保持兼容：
+
+```vue
+<template>
+  <VAlert color="success" title="已保存" />
+  <VAlert color="danger" title="同步失败" />
+</template>
 ```
 
 ## 示例
@@ -124,12 +135,13 @@ const visible = ref(true);
 
 ## Props
 
-| 属性          | 类型                                                       | 默认值      | 说明                     |
-| ------------- | ---------------------------------------------------------- | ----------- | ------------------------ |
-| `type`        | `"default" \| "success" \| "info" \| "warning" \| "error"` | `"default"` | 提示类型，决定图标和配色 |
-| `title`       | `string`                                                   | `""`        | 标题                     |
-| `description` | `string`                                                   | `""`        | 描述内容                 |
-| `closable`    | `boolean`                                                  | `true`      | 是否显示关闭按钮         |
+| 属性          | 类型                                                                     | 默认值      | 说明                                                                                                 |
+| ------------- | ------------------------------------------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------- |
+| `color`       | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"` | `"neutral"` | 语义颜色，决定图标和配色，从 Halo 2.28.0 开始支持                                                    |
+| `type`        | `"default" \| "success" \| "info" \| "warning" \| "error"`               | `undefined` | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 映射为 `neutral`，`error` 映射为 `danger` |
+| `title`       | `string`                                                                 | `""`        | 标题                                                                                                 |
+| `description` | `string`                                                                 | `""`        | 描述内容                                                                                             |
+| `closable`    | `boolean`                                                                | `true`      | 是否显示关闭按钮                                                                                     |
 
 ## Emits
 
@@ -139,9 +151,9 @@ const visible = ref(true);
 
 ## Slots
 
-| 插槽          | 说明                                     |
-| ------------- | ---------------------------------------- |
-| `icon`        | 自定义图标，默认根据 `type` 显示对应图标 |
-| `title`       | 自定义标题                               |
-| `description` | 自定义描述内容                           |
-| `actions`     | 操作区域，显示在描述下方                 |
+| 插槽          | 说明                                      |
+| ------------- | ----------------------------------------- |
+| `icon`        | 自定义图标，默认根据 `color` 显示对应图标 |
+| `title`       | 自定义标题                                |
+| `description` | 自定义描述内容                            |
+| `actions`     | 操作区域，显示在描述下方                  |
