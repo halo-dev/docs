@@ -3,7 +3,9 @@ title: Tooltip 文字提示
 description: 使用 v-tooltip 指令或 VTooltipComponent 在 Halo 插件中为元素添加悬停提示
 ---
 
-文字提示用于在用户悬停或聚焦元素时，展示简短的说明文字。组件库重新导出了 [floating-vue](https://floating-vue.starpad.dev/) 的 Tooltip 组件和指令。
+文字提示用于在用户悬停或聚焦元素时，展示简短的说明文字。
+
+从 Halo 2.28.0 开始，`VTooltipComponent` 和 `v-tooltip` 基于 [Reka UI](https://reka-ui.com/docs/components/tooltip) 的 Tooltip 实现，不再依赖 floating-vue。组件和指令的导出、`#popper` 插槽、`show()`/`hide()` 方法以及 `shown` 受控状态保持不变，已有用法无需修改。此前的版本重新导出了 [floating-vue](https://floating-vue.starpad.dev/) 的 Tooltip 组件和指令。
 
 ## 引入
 
@@ -78,17 +80,32 @@ import { VButton, VSpace, VTooltipComponent } from "@halo-dev/components";
 
 ## VTooltipComponent Props
 
-`VTooltipComponent` 是 floating-vue 的 `Tooltip` 组件，完整属性请参考 [floating-vue 文档](https://floating-vue.starpad.dev/guide/tooltip.html)。常用属性如下：
+`VTooltipComponent` 的常用属性如下：
 
-| 属性        | 类型       | 默认值               | 说明                                            |
-| ----------- | ---------- | -------------------- | ----------------------------------------------- |
-| `placement` | `string`   | `"top"`              | 提示位置，例如 `top`、`bottom`、`left`、`right` |
-| `triggers`  | `string[]` | `["hover", "focus"]` | 触发方式                                        |
-| `distance`  | `number`   | `0`                  | 提示与元素的间距                                |
-| `disabled`  | `boolean`  | `false`              | 是否禁用提示                                    |
-| `shown`     | `boolean`  | `false`              | 是否显示提示，支持 `v-model:shown`              |
+| 属性        | 类型                       | 默认值                   | 说明                                                                  |
+| ----------- | -------------------------- | ------------------------ | --------------------------------------------------------------------- |
+| `placement` | `string`                   | `"top"`                  | 提示位置，支持 `top`、`bottom`、`left`、`right` 及其 `-start`、`-end` |
+| `distance`  | `number`                   | `5`                      | 提示与元素的间距                                                      |
+| `skidding`  | `number`                   | `0`                      | 沿对齐轴方向的偏移                                                    |
+| `delay`     | `number \| { show, hide }` | `{ show: 200, hide: 0 }` | 显示与隐藏的延迟，单位为毫秒                                          |
+| `disabled`  | `boolean`                  | `false`                  | 是否禁用提示                                                          |
+| `shown`     | `boolean`                  | `false`                  | 是否显示提示，支持 `v-model:shown`                                    |
+
+行为变化：`triggers` 属性为兼容旧代码保留，但 Reka UI 的 Tooltip 只在悬停和聚焦时打开，与其他 floating-vue 特有属性（`autoHide`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout`、`popperTriggers`）一样不再影响行为。需要点击展开的浮层请改用 [VPopover](./popover.md)。
 
 ## 指令
+
+`v-tooltip` 可以直接传字符串作为提示内容，也可以传对象配置 `content`、`html`、`placement`、`delay`、`triggers`、`disabled` 等选项；`html` 为 `true` 时按 HTML 渲染内容，`content` 传函数时会等待它返回的文本或 Promise。
+
+```vue
+<script lang="ts" setup>
+import { IconDeleteBin } from "@halo-dev/components";
+</script>
+
+<template>
+  <IconDeleteBin v-tooltip="{ content: '删除此文档', placement: 'bottom' }" />
+</template>
+```
 
 | 指令        | 示例                     | 说明                 |
 | ----------- | ------------------------ | -------------------- |
