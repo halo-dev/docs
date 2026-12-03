@@ -5,7 +5,7 @@ description: 使用 VTabs、VTabItem 和 VTabbar 在 Halo 插件中切换不同�
 
 选项卡用于在同一区域切换不同的内容。`VTabs` 组合 `VTabItem` 使用，`VTabbar` 则适合只需要标签栏的场景。
 
-从 2.28.0 开始，这三个组件新增了图标、徽标、禁用状态、持久化面板、贴边全宽形态和 `size` 尺寸，并补齐了键盘交互与溢出滚动，已有用法不需要修改。
+从 2.28.0 开始，这三个组件新增了图标、徽标、禁用状态、持久化面板、贴边全宽形态和 `size` 尺寸，并补齐了键盘交互与溢出滚动，已有用法不需要修改。同一个版本里，标签栏样式属性统一为 `variant`，原来的 `type` 标记为弃用但仍保持兼容，计划在 2.31 移除；同时传入两者时以 `variant` 为准，继续使用 `type` 会让控制台输出弃用提示。
 
 ## 引入
 
@@ -49,7 +49,7 @@ const activeId = ref("a");
 </script>
 
 <template>
-  <VTabs v-model:active-id="activeId" type="pills">
+  <VTabs v-model:active-id="activeId" variant="pills">
     <VTabItem id="a" label="文章">文章列表</VTabItem>
     <VTabItem id="b" label="页面">页面列表</VTabItem>
     <VTabItem id="c" label="评论">评论列表</VTabItem>
@@ -123,7 +123,7 @@ const items = [
 </script>
 
 <template>
-  <VTabbar v-model:active-id="activeId" :items="items" type="outline" />
+  <VTabbar v-model:active-id="activeId" :items="items" variant="outline" />
 </template>
 ```
 
@@ -252,7 +252,7 @@ const items = [
         :items="items"
         class="w-full"
         flush
-        type="outline"
+        variant="outline"
       />
     </template>
     当前标签：{{ activeId }}
@@ -275,7 +275,7 @@ const items = [
 | 属性        | 类型                                   | 默认值      | 说明                                        |
 | ----------- | -------------------------------------- | ----------- | ------------------------------------------- |
 | `activeId`  | `number \| string`                     | `undefined` | 当前选中的标签 ID，支持 `v-model:active-id` |
-| `type`      | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                  |
+| `variant`   | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                  |
 | `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 尺寸，透传给内部的 `VTabbar`                |
 | `direction` | `"row" \| "column"`                    | `"row"`     | 标签栏排列方向                              |
 | `idKey`     | `string`                               | `"id"`      | 从 `VTabItem` 中读取 ID 的属性名            |
@@ -300,7 +300,7 @@ const items = [
 | ----------- | -------------------------------------- | ----------- | ------------------------------------------- |
 | `activeId`  | `number \| string`                     | `undefined` | 当前选中的标签 ID，支持 `v-model:active-id` |
 | `items`     | `TabbarItem[]`                         | `undefined` | 标签数据，字段见下方说明                    |
-| `type`      | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                  |
+| `variant`   | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                  |
 | `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 尺寸，标签高度、内边距与字号随之变化        |
 | `direction` | `"row" \| "column"`                    | `"row"`     | 标签栏排列方向                              |
 | `idKey`     | `string`                               | `"id"`      | 读取 ID 的属性名                            |
