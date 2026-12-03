@@ -1,11 +1,11 @@
 ---
 title: VCard 卡片
-description: 使用 VCard 在 Halo 插件界面中组织内容，支持标题、头部操作、工具栏、主体和页脚区域，以及贴边、撑满高度、滚动、悬停与阴影等布局选项
+description: 使用 VCard 在 Halo 插件界面中组织内容，支持标题、头部操作、工具栏、主体和页脚区域，以及贴边、撑满高度、滚动、悬停、阴影与嵌套较弱表面等布局选项
 ---
 
 `VCard` 是一个带边框和阴影的内容容器，用来把相关的内容和操作组织在一起。
 
-从 2.28.0 开始，`VCard` 新增 `#title`、`#toolbar` 插槽和 `flush`、`fullHeight`、`scrollable`、`overflow`、`bodyStyle`、`hoverable`、`shadow`、`as` 属性，默认外观与已有用法完全不变。
+从 2.28.0 开始，`VCard` 新增 `#title`、`#toolbar` 插槽和 `flush`、`fullHeight`、`scrollable`、`overflow`、`bodyStyle`、`variant`、`hoverable`、`shadow`、`as` 属性，默认外观与已有用法完全不变。
 
 ## 引入
 
@@ -151,6 +151,30 @@ import { VCard, VSpace } from "@halo-dev/components";
 </template>
 ```
 
+### 嵌套在卡片中
+
+卡片里再放一张卡片时，内层用 `variant="soft"`：背景比外层浅一档、去掉边框、默认不加阴影，看起来是从属于外层卡片的一块区域，而不是浮在它上面的面板。`variant` 默认是 `outline`，与原来的外观一致。
+
+`soft` 变体下工具栏背景会自动加深一档，保证嵌套时仍有层次；`hoverable` 也不再加深阴影和边框，而是把背景加深一档。
+
+:::warning
+`variant` 需要 Halo 2.28.0 及以上的 `@halo-dev/components`，下面的示例未开启实时预览。
+:::
+
+```vue
+<script lang="ts" setup>
+import { VCard } from "@halo-dev/components";
+</script>
+
+<template>
+  <VCard title="文章">
+    <VCard title="筛选条件" variant="soft">
+      这里放属于当前卡片的次级内容，与外层卡片区分开。
+    </VCard>
+  </VCard>
+</template>
+```
+
 ### 带页脚
 
 ```vue preview
@@ -195,18 +219,19 @@ import { VCard, VTag } from "@halo-dev/components";
 
 ## Props
 
-| 属性         | 类型                             | 默认值      | 说明                                                               |
-| ------------ | -------------------------------- | ----------- | ------------------------------------------------------------------ |
-| `title`      | `string`                         | `undefined` | 卡片标题，渲染为 `h3`                                              |
-| `bodyClass`  | `string \| string[]`             | `undefined` | 应用到卡片主体区域的 class 列表                                    |
-| `bodyStyle`  | `CSSProperties`                  | `undefined` | 应用到卡片主体区域的内联样式，从 2.28.0 开始支持                   |
-| `flush`      | `boolean`                        | `false`     | 去掉主体内边距，从 2.28.0 开始支持                                 |
-| `fullHeight` | `boolean`                        | `false`     | 高度占满父容器，主体在剩余空间中伸缩，从 2.28.0 开始支持           |
-| `scrollable` | `boolean`                        | `false`     | 主体内容超出高度时滚动，从 2.28.0 开始支持                         |
-| `overflow`   | `"hidden" \| "visible"`          | `"hidden"`  | 主体是否允许溢出显示，用于浮层、下拉菜单等场景，从 2.28.0 开始支持 |
-| `hoverable`  | `boolean`                        | `false`     | 悬停时加深边框颜色，`shadow="never"` 时不生效，从 2.28.0 开始支持  |
-| `shadow`     | `"always" \| "hover" \| "never"` | `"always"`  | 阴影显示时机，从 2.28.0 开始支持                                   |
-| `as`         | `string`                         | `"div"`     | 卡片根元素，例如 `"section"`，从 2.28.0 开始支持                   |
+| 属性         | 类型                             | 默认值      | 说明                                                                                           |
+| ------------ | -------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `title`      | `string`                         | `undefined` | 卡片标题，渲染为 `h3`                                                                          |
+| `bodyClass`  | `string \| string[]`             | `undefined` | 应用到卡片主体区域的 class 列表                                                                |
+| `bodyStyle`  | `CSSProperties`                  | `undefined` | 应用到卡片主体区域的内联样式，从 2.28.0 开始支持                                               |
+| `flush`      | `boolean`                        | `false`     | 去掉主体内边距，从 2.28.0 开始支持                                                             |
+| `fullHeight` | `boolean`                        | `false`     | 高度占满父容器，主体在剩余空间中伸缩，从 2.28.0 开始支持                                       |
+| `scrollable` | `boolean`                        | `false`     | 主体内容超出高度时滚动，从 2.28.0 开始支持                                                     |
+| `overflow`   | `"hidden" \| "visible"`          | `"hidden"`  | 主体是否允许溢出显示，用于浮层、下拉菜单等场景，从 2.28.0 开始支持                             |
+| `variant`    | `"outline" \| "soft"`            | `"outline"` | 表面样式，`soft` 用于嵌套在外层卡片或面板内的次级内容，从 2.28.0 开始支持                      |
+| `hoverable`  | `boolean`                        | `false`     | 悬停时加深边框颜色，`soft` 变体下改为加深背景，`shadow="never"` 时不生效，从 2.28.0 开始支持   |
+| `shadow`     | `"always" \| "hover" \| "never"` | `undefined` | 阴影显示时机，覆盖变体的默认值（`outline` 为 `always`，`soft` 为 `never`），从 2.28.0 开始支持 |
+| `as`         | `string`                         | `"div"`     | 卡片根元素，例如 `"section"`，从 2.28.0 开始支持                                               |
 
 ## Slots
 
