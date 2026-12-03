@@ -31,6 +31,12 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 已有的 `title`、`#icon`、`#actions` 用法保持不变，不传新属性时渲染结果与之前一致；操作区域在 640px 以下会移到标题下方单独一行。由于标题语义从 `h2` 变为 `h1`，依赖原标签层级选择器的自定义样式需要调整。详细说明请参考[页头](./api-reference/ui/base-components/header.md)。
 
+### 新增页面外壳组件 VPageShell
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 提供 `VPageShell`，用于统一页面的页头、内容间距与高度行为：`header` 插槽放置 `VPageHeader`，默认插槽放置页面内容；`fill` 让页面占满外层布局提供的可用高度，`bleed` 去掉内容区域的页面内边距。Console 和用户中心的页面已改用该组件，常规页面在小于 768px 时使用 12px 页面边距，768px 及以上使用 16px。
+
+已有仅使用 `VPageHeader` 的插件页面不受影响，可以继续使用，也可以改为 `VPageShell` 包裹以获得统一的页面边距。详细说明请参考[页面外壳](./api-reference/ui/base-components/page-shell.md)。
+
 ### 状态点新增进行中与信息状态、尺寸和无障碍说明
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VStatusDot` 新增 `info` 与 `processing` 两种状态，其中 `processing` 自动带呼吸动画；新增 `size`（`sm`、`md`）、`color`、`label` 和 `title` 属性。`color` 通过 `--status-dot-color` 变量覆盖状态颜色，自定义主题可以在外层覆盖同一变量；`label` 同时作为无障碍名称和悬停提示，仅在没有可见文字时输出到 DOM。

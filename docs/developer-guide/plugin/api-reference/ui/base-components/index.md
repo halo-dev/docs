@@ -39,6 +39,7 @@ import { VButton } from "@halo-dev/components";
 | [卡片 VCard](./card.md)                   | 带标题、工具栏和页脚的内容容器     |
 | [描述列表 VDescription](./description.md) | 以键值对形式展示详情               |
 | [页头 VPageHeader](./header.md)           | 页面标题与操作区域                 |
+| [页面外壳 VPageShell](./page-shell.md)    | 统一的页头、页面边距与全高布局     |
 | [标签 VTag](./tag.md)                     | 状态或分类标记                     |
 | [状态点 VStatusDot](./status.md)          | 表示运行状态的小圆点               |
 | [头像 VAvatar](./avatar.md)               | 用户或应用头像，支持头像组         |
