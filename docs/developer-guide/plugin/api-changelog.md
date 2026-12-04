@@ -119,6 +119,12 @@ Console 和用户中心的发布时间、个人访问令牌过期时间等输入
 
 行为变化：`triggers` 默认值由 `hover`、`focus` 改为 `["click"]`，`distance` 默认值由 0 改为 5；floating-vue 特有的 `theme`、`disabled` 属性和 `triggers` 的 `hover`、`focus` 取值不再生效，需要禁用时请直接控制触发元素。弹出层的 `.v-popper__popper`、`.v-popper__inner` class 仍然保留，针对下拉菜单的插件样式无需调整。详细文档请参考[下拉菜单](./api-reference/ui/base-components/dropdown.md)。
 
+### 文字提示改为 Reka UI 实现
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTooltipComponent` 和 `v-tooltip` 指令不再基于 floating-vue，改为基于 Reka UI 的 Tooltip 实现。组件和指令的导出、`#popper` 插槽、`show()`/`hide()` 方法、`shown` 受控状态以及 `update:shown`、`show`、`hide` 事件保持不变，已有用法无需修改。
+
+行为变化：`distance` 默认值由 0 改为 5。`triggers` 与 `autoHide`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout`、`popperTriggers` 等 floating-vue 特有属性为兼容旧代码保留，但不再影响组件行为：提示在悬停和聚焦时显示，需要点击展开的浮层请改用 `VPopover`；`v-tooltip` 指令的 `triggers` 仍然生效。提示浮层只在打开时挂载，关闭后不再在 `document.body` 留下 teleport 锚点。详细文档请参考[文字提示](./api-reference/ui/base-components/tooltip.md)。
+
 ### 新增抽屉组件
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VDrawer`，用于从屏幕边缘展开次级任务和上下文面板，适合在不离开当前列表或编辑页的情况下修改某一条内容的设置。它支持四个方向、像素或 CSS 长度的尺寸、模态与非模态模式、内嵌悬浮样式，以及底部抽屉的吸附点和拖拽关闭。
