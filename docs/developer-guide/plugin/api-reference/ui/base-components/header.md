@@ -5,7 +5,7 @@ description: 使用 VPageHeader 在 Halo 插件页面顶部展示标题、副标
 
 `VPageHeader` 用于页面顶部，展示页面标题、图标、副标题、标签和操作区域，通常作为插件独立页面的第一个元素。
 
-从 2.28.0 开始，页头改为语义化结构：根元素渲染为 `<header>`，标题渲染为 `h1`；新增 `subtitle`、`sticky`、`bordered`、`loading`、`truncate` 属性和 `title`、`subtitle`、`tags`、`center` 插槽。已有 `title`、`#icon`、`#actions` 用法保持不变，不传新属性时渲染结果与之前一致。
+从 2.28.0 开始，页头改为语义化结构：根元素渲染为 `<header>`，标题渲染为 `h1`；新增 `subtitle`、`sticky`、`bordered`、`loading`、`truncate` 属性和 `title`、`subtitle`、`tags`、`center` 插槽。已有 `title`、`#icon`、`#actions` 用法保持不变，但页头默认会显示一条底部分隔线；页面自己已经画了分隔线时，传 `:bordered="false"` 关闭。
 
 ## 引入
 
@@ -24,6 +24,14 @@ import { VPageHeader } from "@halo-dev/components";
 
 <template>
   <VPageHeader title="文章管理" />
+</template>
+```
+
+页头默认在底部画一条分隔线，颜色由边框色和页面背景色各取一半混合而来，在浅色和深色主题下都比纯边框色更柔和。页面内容区本身已经提供了分隔线时（例如全屏编辑器），传 `:bordered="false"` 关闭，避免出现两条相邻的分隔线。
+
+```vue
+<template>
+  <VPageHeader title="Markdown 编辑器" :bordered="false" />
 </template>
 ```
 
@@ -181,14 +189,14 @@ import { VPageHeader } from "@halo-dev/components";
 
 ## Props
 
-| 属性       | 类型      | 默认值      | 说明                                                                                |
-| ---------- | --------- | ----------- | ----------------------------------------------------------------------------------- |
-| `title`    | `string`  | `undefined` | 页面标题，使用 `title` 插槽时忽略                                                   |
-| `subtitle` | `string`  | `undefined` | 标题下方的次要信息，使用 `subtitle` 插槽时忽略，从 2.28.0 开始支持                  |
-| `sticky`   | `boolean` | `false`     | 滚动时吸附在视口顶部，会同时启用 `bordered`，开始吸附后显示阴影，从 2.28.0 开始支持 |
-| `bordered` | `boolean` | `false`     | 显示底部分隔线，设置 `sticky` 时自动启用，从 2.28.0 开始支持                        |
-| `loading`  | `boolean` | `false`     | 用骨架替换标题和副标题，并使操作区域不可交互，从 2.28.0 开始支持                    |
-| `truncate` | `boolean` | `true`      | 标题和副标题只显示一行并截断，传 `false` 时换行显示，从 2.28.0 开始支持             |
+| 属性       | 类型      | 默认值      | 说明                                                                              |
+| ---------- | --------- | ----------- | --------------------------------------------------------------------------------- |
+| `title`    | `string`  | `undefined` | 页面标题，使用 `title` 插槽时忽略                                                 |
+| `subtitle` | `string`  | `undefined` | 标题下方的次要信息，使用 `subtitle` 插槽时忽略，从 2.28.0 开始支持                |
+| `sticky`   | `boolean` | `false`     | 滚动时吸附在视口顶部，吸附后显示阴影，且始终显示底部分隔线，从 2.28.0 开始支持    |
+| `bordered` | `boolean` | `true`      | 显示底部分隔线，默认开启，页面自己已有分隔线时传 `false` 关闭，从 2.28.0 开始支持 |
+| `loading`  | `boolean` | `false`     | 用骨架替换标题和副标题，并使操作区域不可交互，从 2.28.0 开始支持                  |
+| `truncate` | `boolean` | `true`      | 标题和副标题只显示一行并截断，传 `false` 时换行显示，从 2.28.0 开始支持           |
 
 ## Slots
 
@@ -213,11 +221,11 @@ import { VPageHeader } from "@halo-dev/components";
 
 页头在根元素上暴露以下变量，可以按页面单独覆盖，例如 `<VPageHeader style="--page-header-border: #d0d5dd">`，改动只影响这一个页头。
 
-| 变量                   | 默认值    | 说明           |
-| ---------------------- | --------- | -------------- |
-| `--page-header-bg`     | `#fff`    | 页头背景色     |
-| `--page-header-text`   | `#1f2937` | 标题文字颜色   |
-| `--page-header-subtle` | `#6b7280` | 副标题文字颜色 |
-| `--page-header-border` | `#e5e7eb` | 底部分隔线颜色 |
+| 变量                   | 默认值                    | 说明           |
+| ---------------------- | ------------------------- | -------------- |
+| `--page-header-bg`     | `#fff`                    | 页头背景色     |
+| `--page-header-text`   | `#1f2937`                 | 标题文字颜色   |
+| `--page-header-subtle` | `#6b7280`                 | 副标题文字颜色 |
+| `--page-header-border` | 边框色与背景色各 50% 混合 | 底部分隔线颜色 |
 
 从 2.28.0 开始，加载骨架改用[骨架屏](./skeleton.md)组件渲染，`--page-header-skeleton` 和 `--page-header-skeleton-highlight` 两个变量已移除，需要调整骨架颜色时改为覆盖 `--v-skeleton-bg` 和 `--v-skeleton-highlight`。

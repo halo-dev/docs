@@ -31,9 +31,9 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ### 页头组件改为语义化结构并新增加载、吸顶与副标题
 
-从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VPageHeader` 根元素由 `div` 改为 `<header>`，标题由 `h2` 改为 `h1`；新增 `subtitle`、`sticky`、`bordered`、`loading`、`truncate` 属性和 `title`、`subtitle`、`tags` 插槽。`loading` 用骨架替换标题并在操作区域上设置 `inert`；`sticky` 依赖窗口滚动吸附在视口顶部，并自动启用 `bordered`；`truncate` 默认为 `true`，标题和副标题保持单行省略，传 `false` 时换行。
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VPageHeader` 根元素由 `div` 改为 `<header>`，标题由 `h2` 改为 `h1`；新增 `subtitle`、`sticky`、`bordered`、`loading`、`truncate` 属性和 `title`、`subtitle`、`tags` 插槽。`loading` 用骨架替换标题并在操作区域上设置 `inert`；`sticky` 依赖窗口滚动吸附在视口顶部，开始吸附后显示阴影；`bordered` 默认为 `true`，页头默认带一条柔和的底部分隔线，设置 `sticky` 时也始终显示；`truncate` 默认为 `true`，标题和副标题保持单行省略，传 `false` 时换行。
 
-已有的 `title`、`#icon`、`#actions` 用法保持不变，不传新属性时渲染结果与之前一致；操作区域在 640px 以下会移到标题下方单独一行。由于标题语义从 `h2` 变为 `h1`，依赖原标签层级选择器的自定义样式需要调整。详细说明请参考[页头](./api-reference/ui/base-components/header.md)。
+已有的 `title`、`#icon`、`#actions` 用法保持不变，但页头现在默认显示底部分隔线；页面内容区自己已经提供分隔线时（例如全屏编辑器），传 `:bordered="false"` 关闭，避免出现两条相邻的分隔线。操作区域在 640px 以下会移到标题下方单独一行。由于标题语义从 `h2` 变为 `h1`，依赖原标签层级选择器的自定义样式需要调整。详细说明请参考[页头](./api-reference/ui/base-components/header.md)。
 
 ### 新增页面外壳组件 VPageShell
 
