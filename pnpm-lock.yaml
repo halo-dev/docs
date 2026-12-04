@@ -180,8 +180,8 @@ importers:
         version: 1.0.3(@rspress/core@2.1.4(@rspack/core@2.2.8(@swc/helpers@0.5.23))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
     devDependencies:
       '@halo-dev/components':
-        specifier: https://pkg.pr.new/@halo-dev/components@d9a3237216fd0a715431318b34c834a36c11f2f5
-        version: https://pkg.pr.new/@halo-dev/components@d9a3237216fd0a715431318b34c834a36c11f2f5(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))
+        specifier: https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6
+        version: https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))
       '@iconify-json/mingcute':
         specifier: ^1.2.8
         version: 1.2.8
@@ -449,12 +449,12 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@d9a3237216fd0a715431318b34c834a36c11f2f5':
-    resolution: {integrity: sha512-ELXjHfah0rIQdmCPfQUMjAAWFrIFMDdXbaPbrAarreO3WMU7V7tDiD/oaQgn6cFY6RnRLVN2bCNf03VjcbKmtQ==, tarball: https://pkg.pr.new/@halo-dev/components@d9a3237216fd0a715431318b34c834a36c11f2f5}
+  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6':
+    resolution: {integrity: sha512-Y2iIMWM50dPANmc5rUe1NVu/oUViuHtAjch3a+R1bHVVUxnDCULzuV2zIukb7nWNJNFsltuBaIDB4iikvb43Jg==, tarball: https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6}
     version: 2.28.0
     peerDependencies:
       vue: ^3.5.x
-      vue-router: ~5.1.0
+      vue-router: ~5.6.1
 
   '@iconify-json/mingcute@1.2.8':
     resolution: {integrity: sha512-J8VXpRwTpx5yzOzyhx3T4IXnfXIKTWFl3rZ9okcW4c+NMMuwkLvdmM4rkjB83tnYIhg5+kkeMpmw8tvSnxd4rQ==}
@@ -1831,15 +1831,6 @@ packages:
   flexsearch@0.8.212:
     resolution: {integrity: sha512-wSyJr1GUWoOOIISRu+X2IXiOcVfg9qqBRyCPRUdLMIGJqPzMo+jMRlvE83t14v1j0dRMEaBbER/adQjp6Du2pw==}
 
-  floating-vue@5.4.0:
-    resolution: {integrity: sha512-hb5y5N8sXs9Dy4iZfWBKLzf3FkUkqhbkQREhRulAEvIihMlSGxc/7pXGrIDetoqXm/RRHNVjvN6lql9IhMM+tQ==}
-    peerDependencies:
-      '@nuxt/kit': ^3.2.0 || ^4.0.0 || ^5.0.0-0
-      vue: ^3.2.0
-    peerDependenciesMeta:
-      '@nuxt/kit':
-        optional: true
-
   gensync@1.0.0-beta.2:
     resolution: {integrity: sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==}
     engines: {node: '>=6.9.0'}
@@ -2522,10 +2513,10 @@ packages:
   rehype-recma@1.0.0:
     resolution: {integrity: sha512-lqA4rGUf1JmacCNWWZx0Wv1dHqMwxzsDWYMTowuplHF3xH0N/MmrZ/G3BDZnzAkRmxDadujCjaKM2hqYdCBOGw==}
 
-  reka-ui@2.11.0:
-    resolution: {integrity: sha512-ilkpm4bIAol4jwzm4tpm3WVcffyGOpqksNZL1k1qO9QmIwAA+q8jroxjkUGLEn/GddfdExFfvofWfQiKZszUeQ==}
+  reka-ui@2.12.0:
+    resolution: {integrity: sha512-MRH1Pn913Ddh/3z9AklI5AykWAkeCCkNcBBDRomCF6jW4liVlXUWwXLFYi8IgXWt7OAPO1wmOBMEvuO2Rgp9cw==}
     peerDependencies:
-      vue: '>= 3.4.0'
+      vue: '>= 3.5.22'
 
   remark-cjk-friendly-gfm-strikethrough@2.3.3:
     resolution: {integrity: sha512-UBujdRd1TTgr79iPdXhCnB9ag7kaM54FBCzTa/jLCNfZFGPyZCZb8G6yoCA0k4M3HTKDvilIVKvPxU6K/05dDw==}
@@ -3293,17 +3284,14 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.45(typescript@6.0.3)
 
-  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@d9a3237216fd0a715431318b34c834a36c11f2f5(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))':
+  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))':
     dependencies:
       '@internationalized/date': 3.12.4
       '@tanstack/vue-table': 9.3.1(vue@3.5.45(typescript@6.0.3))
       '@tanstack/vue-virtual': 3.13.52(vue@3.5.45(typescript@6.0.3))
-      floating-vue: 5.4.0(vue@3.5.45(typescript@6.0.3))
-      reka-ui: 2.11.0(vue@3.5.45(typescript@6.0.3))
+      reka-ui: 2.12.0(vue@3.5.45(typescript@6.0.3))
       vue: 3.5.45(typescript@6.0.3)
       vue-router: 5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3))
-    transitivePeerDependencies:
-      - '@nuxt/kit'
 
   '@iconify-json/mingcute@1.2.8':
     dependencies:
@@ -4636,11 +4624,6 @@ snapshots:
 
   flexsearch@0.8.212: {}
 
-  floating-vue@5.4.0(vue@3.5.45(typescript@6.0.3)):
-    dependencies:
-      '@floating-ui/dom': 1.8.0
-      vue: 3.5.45(typescript@6.0.3)
-
   gensync@1.0.0-beta.2: {}
 
   get-east-asian-width@1.6.0: {}
@@ -5801,7 +5784,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  reka-ui@2.11.0(vue@3.5.45(typescript@6.0.3)):
+  reka-ui@2.12.0(vue@3.5.45(typescript@6.0.3)):
     dependencies:
       '@floating-ui/vue': 2.0.1(vue@3.5.45(typescript@6.0.3))
       '@internationalized/date': 3.12.4
