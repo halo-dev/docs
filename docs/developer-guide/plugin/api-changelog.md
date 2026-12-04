@@ -9,7 +9,7 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 从 Halo 2.28.0 开始，Console、用户中心、编辑器和插件共用 `@halo-dev/design-tokens` 提供的一套设计变量：语义化的 `--ui-*` CSS 变量、对应的 Tailwind/UnoCSS 工具类，以及统一的圆角、字体、阴影和控件尺寸。插件在构建时只引用变量名，具体取值由宿主在运行时注入，因此覆盖变量即可调整外观，不需要重新构建。
 
-插件需要在自己的样式入口引入 `@halo-dev/design-tokens/tailwind.css`，不要引入由宿主提供的 `tokens.css` 和 `base.css`；使用 UnoCSS 时应添加 `@halo-dev/design-tokens/unocss` preset。语义色统一为 `primary`、`neutral`、`danger`、`success`、`warning`、`info` 六种，实心背景需要显式配对 `*-foreground`，浅色背景上的文字使用 `*-strong`。`gray`、`green`、`red` 等灰阶与调色板工具类是 2.28 的兼容层，仍会跟随主题，后续版本会移除。
+插件需要在自己的样式入口引入 `@halo-dev/design-tokens/tailwind.css`，不要引入由宿主提供的 `tokens.css` 和 `base.css`；使用 UnoCSS 时应添加 `@halo-dev/design-tokens/unocss` preset，使用 `presetWind4` 时传入 `{ preset: "wind4" }` 切换到对应的主题键映射，两种映射生成相同的工具类名称。UnoCSS 的 `dark` 变体需要指向 `[data-theme="dark"]`，否则 `dark:` 不会匹配宿主主题。语义色统一为 `primary`、`neutral`、`danger`、`success`、`warning`、`info` 六种，实心背景需要显式配对 `*-foreground`，浅色背景上的文字使用 `*-strong`。`gray`、`green`、`red` 等灰阶与调色板工具类是 2.28 的兼容层，仍会跟随主题，后续版本会移除。
 
 控件尺寸统一为 `xs`、`sm`、`md`、`lg`、`xl` 五档，`md` 默认高度由 `36px` 调整为 `32px`，按钮、输入框和选择器在同一档位下高度一致；标签使用更紧凑的五档尺寸。界面密度和部分组件的视觉表现会因此变化。详细说明请参考[样式与设计变量](./basics/ui/style.md)。
 

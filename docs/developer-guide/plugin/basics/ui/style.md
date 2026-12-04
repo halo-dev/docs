@@ -22,18 +22,46 @@ pnpm add -D @halo-dev/design-tokens@2.28.0
 
 不要再引入 `@halo-dev/design-tokens/tokens.css` 或 `base.css`。前者是宿主声明变量值的地方，后者是宿主的全局基础样式，重复引入会让插件页面脱离宿主主题。只有在 Storybook、独立预览页面等脱离宿主的场景才需要把三个文件一起引入。
 
-使用 UnoCSS 时改为引入 preset：
+使用 UnoCSS 时改为引入 preset。Halo 以 `data-theme` 标记主题，不使用 `.dark` 类，因此需要把 `dark` 变体指向 `[data-theme="dark"]`，否则 `dark:` 会生成永远不会匹配的 `.dark` 选择器：
 
 ```ts
 import { defineConfig, presetWind3 } from "unocss";
 import presetHaloDesignTokens from "@halo-dev/design-tokens/unocss";
 
 export default defineConfig({
-  presets: [presetWind3(), presetHaloDesignTokens()],
+  presets: [
+    presetWind3({
+      dark: {
+        dark: '[data-theme="dark"]',
+      },
+    }),
+    presetHaloDesignTokens(),
+  ],
 });
 ```
 
-preset 只生成与 Tailwind 同名的工具类，不重复声明变量，因此仍然依赖宿主注入。该 preset 目前只适配 `presetWind3`，`presetWind4` 的主题键名不同，需要单独映射。
+使用 `presetWind4` 时，为 preset 传入 `{ preset: "wind4" }` 切换到 Wind4 的主题键映射，并关闭 UnoCSS 的 reset：宿主已经提供全局重置，插件不应影响宿主和其他插件的样式。
+
+```ts
+import { defineConfig, presetWind4 } from "unocss";
+import presetHaloDesignTokens from "@halo-dev/design-tokens/unocss";
+
+export default defineConfig({
+  presets: [
+    presetWind4({
+      dark: {
+        dark: '[data-theme="dark"]',
+      },
+      preflights: {
+        reset: false,
+      },
+    }),
+    presetHaloDesignTokens({ preset: "wind4" }),
+  ],
+});
+```
+
+两种映射生成相同的工具类名称，默认仍为 Wind3。preset 只生成与 Tailwind 同名的工具类，不重复声明变量，因此仍然依赖宿主注入。
 
 ## 使用语义化工具类
 
