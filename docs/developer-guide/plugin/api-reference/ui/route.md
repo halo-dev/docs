@@ -114,9 +114,12 @@ interface RouteMeta {
     icon?: Component; // 菜单图标，类型为 Vue 组件，推荐使用 https://github.com/unplugin/unplugin-icons
     priority: number; // 菜单项排序，数字越小越靠前
     mobile?: boolean; // 是否在移动端显示
+    manualExpand?: boolean; // 点击菜单项时是否只跳转、不展开子菜单
   };
 }
 ```
+
+`manualExpand` 从 Halo 2.28.0 开始可用，仅对有子菜单的菜单项生效。设置为 `true` 时，单击菜单项会跳转到该菜单项自身的页面，而不会展开或收起子菜单，子菜单可以通过菜单项右侧的展开按钮或双击菜单项标题切换；进入该菜单项下的子路由时，子菜单仍会自动展开。默认值为 `false`，即点击菜单项时同时展开子菜单，已有插件的菜单项行为不变。
 
 ```ts
 export type CoreMenuGroupId =
