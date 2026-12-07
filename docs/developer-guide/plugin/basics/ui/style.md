@@ -151,6 +151,22 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 
 `text-control-*` 和 `text-tag-*` 已经包含对应的行高，不需要再写 `leading-*`。页面的普通间距继续使用 Tailwind 默认的 4 像素刻度。不要在组件里写死 `h-9`、`px-3` 这类与控件尺寸相关的值。
 
+## 圆角
+
+圆角由基础变量 `--ui-radius` 派生，默认值为 6px，各档位按固定比例计算：
+
+| 工具类                       | 默认值 | 与基础值的关系 |
+| ---------------------------- | ------ | -------------- |
+| `rounded-xs`                 | 2px    | 三分之一       |
+| `rounded-sm`                 | 4px    | 三分之二       |
+| `rounded-base`、`rounded-md` | 6px    | 一倍（基础值） |
+| `rounded-lg`                 | 8px    | 三分之四倍     |
+| `rounded-xl`                 | 12px   | 两倍           |
+| `rounded-2xl`                | 16px   | 三分之八倍     |
+| `rounded-3xl`                | 24px   | 四倍           |
+
+卡片、按钮、输入框等外层容器使用 `rounded-base`，内部元素按需选择更小的档位。优先使用工具类，不要写死像素值。基础值不能被 3 整除时会出现小数，例如把 `--ui-radius` 设为 8px，`rounded-sm` 为 5.33px、`rounded-lg` 为 10.67px；需要整数档位时使用能被 3 整除的基础值。
+
 ## 覆盖变量
 
 需要为插件页面设置自己的品牌色时，在插件页面的根元素上覆盖语义变量：
@@ -158,11 +174,20 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 ```css
 .my-plugin-panel {
   --ui-color-primary: #7c5cff;
-  --ui-radius: 8px;
 }
 ```
 
 覆盖可以放在任意容器上，Tailwind 工具类在使用处计算派生颜色，因此容器内的 `bg-primary-soft`、`text-primary-strong` 会一起变化。覆盖状态色时要同时提供对应的前景色，例如 `--ui-color-primary` 与 `--ui-color-primary-foreground`，否则文字和背景可能失去对比度。
+
+圆角的计算方式与颜色不同：`--ui-radius-*` 在声明 `--ui-radius` 的位置一次性算好。容器内只设置 `--ui-radius` 时，只有 `rounded-base` 会变化，继承来的 `rounded-sm`、`rounded-lg` 等仍是原值。需要整体调整圆角时在 `:root` 上覆盖：
+
+```css
+:root {
+  --ui-radius: 8px;
+}
+```
+
+如果只能在容器内覆盖，需要同时重新声明要使用的派生档位，例如 `--ui-radius-sm`、`--ui-radius-lg`。
 
 只覆盖 `--ui-color-*`、`--ui-radius-*`、`--ui-font-*` 等语义变量。以 `--v-` 开头的是组件内部状态变量，不属于主题接口。
 
