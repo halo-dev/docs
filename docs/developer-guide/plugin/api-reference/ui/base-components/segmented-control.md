@@ -52,6 +52,36 @@ const options = [
 </template>
 ```
 
+### 带计数的选项
+
+`badge` 在选项文字后显示一个圆角标签，可以是数量或短文本，适合展示文章状态的数量。值为 `undefined`、`null` 或空字符串时不显示。
+
+```vue
+<script lang="ts" setup>
+import { VSegmentedControl } from "@halo-dev/components";
+import { ref } from "vue";
+
+const status = ref("");
+
+const options = [
+  { value: "", label: "全部", badge: 12 },
+  { value: "published", label: "已发布", badge: 8 },
+  { value: "draft", label: "草稿", badge: 0 },
+  { value: "scheduled", label: "计划发布", badge: "新" },
+];
+</script>
+
+<template>
+  <VSegmentedControl
+    v-model="status"
+    aria-label="内容状态"
+    :options="options"
+  />
+</template>
+```
+
+计数只用于展示，不会成为选项名称的一部分；选项的无障碍名称仍是 `label`，读屏软件不会逐个播报 `badge` 的内容。
+
 ### 尺寸
 
 `size` 提供 `xs`、`sm`、`md` 三档，默认 `md`。`xs` 适合筛选栏等紧凑区域，`md` 与 Console 的常规控件高度一致。
@@ -294,13 +324,14 @@ const options = [
 
 `options` 的每一项支持以下字段：
 
-| 字段        | 类型        | 默认值      | 说明                                                            |
-| ----------- | ----------- | ----------- | --------------------------------------------------------------- |
-| `value`     | `T`         | 无，必填    | 选项值，支持字符串和数字，空字符串与 `0` 也是有效值             |
-| `label`     | `string`    | `undefined` | 可见文字；省略时选项只显示图标，此时必须提供 `ariaLabel`        |
-| `icon`      | `Component` | `undefined` | 图标组件，可以使用 `@halo-dev/components` 导出的图标            |
-| `disabled`  | `boolean`   | `false`     | 是否禁用该选项                                                  |
-| `ariaLabel` | `string`    | `undefined` | 选项的无障碍名称，仅在未设置 `label` 时使用，并同时作为悬停提示 |
+| 字段        | 类型               | 默认值      | 说明                                                            |
+| ----------- | ------------------ | ----------- | --------------------------------------------------------------- |
+| `value`     | `T`                | 无，必填    | 选项值，支持字符串和数字，空字符串与 `0` 也是有效值             |
+| `label`     | `string`           | `undefined` | 可见文字；省略时选项只显示图标，此时必须提供 `ariaLabel`        |
+| `icon`      | `Component`        | `undefined` | 图标组件，可以使用 `@halo-dev/components` 导出的图标            |
+| `badge`     | `string \| number` | `undefined` | 选项文字后的圆角标签，可用于显示数量或短文本，对辅助技术隐藏    |
+| `disabled`  | `boolean`          | `false`     | 是否禁用该选项                                                  |
+| `ariaLabel` | `string`           | `undefined` | 选项的无障碍名称，仅在未设置 `label` 时使用，并同时作为悬停提示 |
 
 ## Emits
 
@@ -324,6 +355,7 @@ interface SegmentedControlOption<
   value: T;
   label?: string;
   icon?: Component;
+  badge?: string | number;
   disabled?: boolean;
   ariaLabel?: string;
 }

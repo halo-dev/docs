@@ -91,9 +91,11 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 Halo 与插件在重启、启停或升级时可以从索引快照恢复 Extension 索引，减少大型数据集下的启动耗时。快照保存在工作目录的 `indices/snapshots` 下，缺失、损坏或不兼容时自动全量重建，无需手动维护。该能力不改变现有的索引声明方式，也不要求提升插件或主题的 `spec.requires`；自定义索引构建器需要按上述规则处理版本。详细说明请参考[自定义模型 > 索引版本与启动快照](./api-reference/server/extension.md#index-version-and-snapshots)。
 
-### 新增通用筛选下拉组件
+### 新增通用筛选栏与列表工具栏组件
 
-从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VFilterDropdown` 和 `VFilterDropdownGroup`，用于构建列表筛选栏，支持本地与远程搜索、分组、树形选项、滚动加载和一键清空。原先在 Console 中全局注册的 `FilterDropdown` 和 `FilterCleanButton` 仍然保留，已有插件无需修改；新插件建议使用新组件。详细文档请参考[筛选下拉](./api-reference/ui/base-components/filter-dropdown.md)。
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VFilterBar`、`VFilterBarItem`、`useFilterBarEntry` 和 `VListToolbar`：`VFilterBar` 组合多个筛选控件，在任意筛选有值时提供一键清除，宽度不足时收纳为统一筛选面板；`VFilterBarItem` 和 `useFilterBarEntry` 用于把自定义控件接入筛选栏；`VListToolbar` 把列表的全选、搜索、批量操作、筛选和刷新放在同一行，并根据可用宽度调整布局。
+
+同一版本新增的 `VFilterDropdown` 和 `VFilterDateRangeDropdown` 放进 `VFilterBar` 后自动注册为筛选项，使用紧凑触发器，未选择时只显示标签、选择后以胶囊样式显示当前值，并新增 `deselectable`、`ariaLabel` 属性，`variant` 新增 `plain`。之前 2.28.0 预发布期间提供的 `VFilterDropdownGroup` 已被 `VFilterBar` 取代，类型 `FilterDropdownGroupSpacing` 随之更名为 `FilterBarSpacing`；`VFilterDropdown` 未选择时也不再显示清除选项的文字。原先在 Console 中全局注册的 `FilterDropdown` 和 `FilterCleanButton` 仍然保留，已有插件无需修改；新插件建议使用新组件。详细文档请参考[筛选栏](./api-reference/ui/base-components/filter-bar.md)、[筛选下拉](./api-reference/ui/base-components/filter-dropdown.md)和[列表工具栏](./api-reference/ui/base-components/list-toolbar.md)。
 
 ### 新增日期选择组件
 
@@ -139,7 +141,7 @@ Console 和用户中心的发布时间、个人访问令牌过期时间等输入
 
 ### 新增分段控件
 
-从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VSegmentedControl`，用于在少量互斥选项之间切换视图、筛选条件或模式。选项支持文字、图标、图标加文字，`size` 提供 `xs`、`sm`、`md` 三档，`orientation` 支持水平与垂直排列，`block` 让控件占满父容器，`disabled` 可禁用整个控件或单个选项。组件基于 Reka UI 的单选组构建，提供单选组语义、方向键切换、图标选项的 `ariaLabel` 无障碍名称与悬停提示；选中项使用滑动指示器，遵循系统的「减弱动态效果」设置。Halo 控制台的附件库视图切换、仪表盘设计器断点选择、预览弹窗的设备切换，以及用户中心的通知筛选已改用该组件。详细文档请参考[分段控件](./api-reference/ui/base-components/segmented-control.md)。
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VSegmentedControl`，用于在少量互斥选项之间切换视图、筛选条件或模式。选项支持文字、图标、图标加文字，并新增 `badge` 字段在选项旁显示数量或短标签，`size` 提供 `xs`、`sm`、`md` 三档，`orientation` 支持水平与垂直排列，`block` 让控件占满父容器，`disabled` 可禁用整个控件或单个选项。组件基于 Reka UI 的单选组构建，提供单选组语义、方向键切换、图标选项的 `ariaLabel` 无障碍名称与悬停提示；选中项使用滑动指示器，遵循系统的「减弱动态效果」设置。Halo 控制台的附件库视图切换、仪表盘设计器断点选择、预览弹窗的设备切换，以及用户中心的通知筛选已改用该组件。详细文档请参考[分段控件](./api-reference/ui/base-components/segmented-control.md)。
 
 ### 组件库内置文案跟随界面语言
 

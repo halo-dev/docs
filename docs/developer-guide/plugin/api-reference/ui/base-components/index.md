@@ -78,7 +78,9 @@ import { VButton } from "@halo-dev/components";
 | ------------------------------------------------ | ---------------------------------------------------- |
 | [表格 VTable](./table.md)                        | 多列数据表格，支持排序、选择、展开、多级表头与固定列 |
 | [实体 VEntity](./entity.md)                      | 列表中的一行数据                                     |
-| [筛选下拉 VFilterDropdown](./filter-dropdown.md) | 列表筛选栏中的下拉筛选，支持搜索、分组与一键清空     |
+| [筛选下拉 VFilterDropdown](./filter-dropdown.md) | 列表筛选栏中的下拉筛选，支持搜索、分组与远程加载     |
+| [筛选栏 VFilterBar](./filter-bar.md)             | 组合列表筛选控件，窄屏收纳与一键清除                 |
+| [列表工具栏 VListToolbar](./list-toolbar.md)     | 列表顶部的全选、搜索、批量操作与筛选                 |
 
 ### 其他
 
