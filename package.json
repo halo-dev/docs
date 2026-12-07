@@ -1,0 +1,48 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rs doc build",
+    "check": "rs lint --fix && rs fmt",
+    "check:ci": "rs lint && rs fmt --check",
+    "dev": "rs doc",
+    "format": "rs fmt",
+    "prepare": "rs hooks",
+    "preview": "rs doc preview"
+  },
+  "dependencies": {
+    "@rspress/core": "^2.1.4",
+    "rspress-plugin-file-tree": "^1.0.7",
+    "rspress-plugin-google-analytics": "^1.0.1",
+    "rspress-plugin-mermaid": "^1.0.3"
+  },
+  "devDependencies": {
+    "@halo-dev/components": "https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6",
+    "@iconify-json/mingcute": "^1.2.8",
+    "@iconify-json/ph": "^1.2.2",
+    "@iconify-json/simple-icons": "^1.2.99",
+    "@rsbuild/plugin-sass": "^2.0.1",
+    "@rsbuild/plugin-vue": "^2.0.1",
+    "@rspress/plugin-preview": "2.1.3",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vueuse/core": "^14.4.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "rstack": "^0.8.0",
+    "typescript": "^6.0.3",
+    "unplugin-icons": "^24.0.0",
+    "vue": "^3.5.45",
+    "vue-router": "5.1.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.4.2",
+      "onFail": "download"
+    }
+  }
+}

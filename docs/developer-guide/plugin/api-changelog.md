@@ -1,0 +1,436 @@
+---
+title: API 变更日志
+description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单组件和依赖升级等变更，识别兼容性影响并完成插件迁移
+---
+
+## 2.28.0
+
+### UI 路由菜单支持手动展开子菜单
+
+从 Halo 2.28.0 开始，插件路由的 `meta.menu` 新增 `manualExpand` 字段，用于让单击菜单项时只跳转、不展开子菜单。设置为 `true` 时，单击菜单项会跳转到该菜单项自身的页面，不会展开或收起子菜单，子菜单可以通过右侧的展开按钮或双击菜单项标题切换；进入其子路由时子菜单仍会自动展开。默认值为 `false`，未设置该字段的菜单保持原有行为。详细说明请参考[路由定义](./api-reference/ui/route.md)。
+
+### 表单定义 > `array` 组件支持折叠面板模式
+
+从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，用于选择条目子表单的展示方式：默认值 `modal` 保持原有行为，点击条目打开弹窗编辑；设为 `accordion` 时改为在当前表单中以内联折叠面板逐个展开条目，支持拖拽排序、新增、编辑、取消和删除，校验信息显示在展开的条目内。两种模式的数据结构和校验规则一致，未设置该参数的表单不受影响。详细说明请参考[表单定义#array](../form-schema.md#array)。
+
+### AnnotationsForm 的自定义注解改为内联编辑
+
+从 Halo 2.28.0 开始，`AnnotationsForm` 的自定义注解列表使用 `array` 组件的折叠面板模式，直接在表单中展开编辑，不再弹出对话框。`handleSubmit()` 变为异步方法：它会等待两个子表单提交完成，并先提交尚未保存的注解条目，因此调用方应改为 `await annotationsFormRef.value?.handleSubmit()`，不再需要额外等待 `nextTick`。校验失败时 `customFormInvalid` 与 `specFormInvalid` 的用法保持不变。详细说明请参考 [AnnotationsForm](./api-reference/ui/components/annotations-form.md)。
+
+### 标签支持尺寸、语义色与交互状态
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTag` 新增 `size`（`sm`、`md`、`lg`）、`variant`（`solid`、`soft`），`theme` 新增 `success`、`warning`、`info` 三个取值，并新增 `closable`、`disabled`、`clickable`、`checkable`（配合 `v-model:checked` 或 `defaultChecked`）、`maxWidth`、`title`、`color` 属性。标签改为单行显示，超过 `maxWidth`（默认 `12rem`）或父容器可用宽度时以省略号截断，悬浮被截断的标签时显示完整内容；图标和关闭按钮随尺寸自动缩放，`closable` 提供内置关闭按钮，不再需要手动拼接 `rightIcon`。
+
+行为变化：默认不再显示手型光标和悬停效果，只有设置了 `clickable` 或 `checkable` 的标签才显示指针、可聚焦并响应 `Enter` 和空格；此前依赖点击标签跳转或筛选的插件需要显式设置 `clickable`。`theme`、`rounded` 和 `rightIcon` 插槽保持不变，`styles` 标记为废弃，请改用原生 `style` 属性或 `color`。同时修正了主色标签的文字对比度。详细说明请参考[标签](./api-reference/ui/base-components/tag.md)。
+
+### VModal 新增关闭控制、无障碍名称与 CSS 尺寸
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VModal` 新增 `ariaLabel`、`closeOnEsc`、`showClose`、`closeLabel`、`beforeClose` 和 `unmountOnHide` 属性：可以隐藏内置关闭按钮或禁止 Esc 关闭，用 `closeLabel` 改写关闭按钮的无障碍名称，用 `ariaLabel` 为没有可见标题的弹窗提供无障碍名称，用异步 `beforeClose` 拦截关闭。`width` 和 `height` 现在也接受 CSS 长度字符串，例如 `calc(100vh - 12rem)`；数字仍按像素处理。
+
+原有属性、插槽、`close` 事件和 `close()` 方法保持不变，已有用法无需修改，但有两处行为差异：打开时初始焦点落在弹窗容器而不是第一个可聚焦元素，而且弹窗自身的 `aria-*` 与 `role` 属性会应用到内容元素。同时修复了弹窗内滚动条溢出圆角的问题。详细说明请参考 [VModal 弹窗](./api-reference/ui/base-components/modal.md)。
+
+### 页头组件改为语义化结构并新增加载、吸顶与副标题
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VPageHeader` 根元素由 `div` 改为 `<header>`，标题由 `h2` 改为 `h1`；新增 `subtitle`、`sticky`、`bordered`、`loading`、`truncate` 属性和 `title`、`subtitle`、`tags` 插槽。`loading` 用骨架替换标题并在操作区域上设置 `inert`；`sticky` 依赖窗口滚动吸附在视口顶部，开始吸附后显示阴影；`bordered` 默认为 `true`，页头默认带一条柔和的底部分隔线，设置 `sticky` 时也始终显示；`truncate` 默认为 `true`，标题和副标题保持单行省略，传 `false` 时换行。
+
+已有的 `title`、`#icon`、`#actions` 用法保持不变，但页头现在默认显示底部分隔线；页面内容区自己已经提供分隔线时（例如全屏编辑器），传 `:bordered="false"` 关闭，避免出现两条相邻的分隔线。操作区域在 640px 以下会移到标题下方单独一行。由于标题语义从 `h2` 变为 `h1`，依赖原标签层级选择器的自定义样式需要调整。详细说明请参考[页头](./api-reference/ui/base-components/header.md)。
+
+### 新增页面外壳组件 VPageShell
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 提供 `VPageShell`，用于统一页面的页头、内容间距与高度行为：`header` 插槽放置 `VPageHeader`，默认插槽放置页面内容；`fill` 让页面占满外层布局提供的可用高度，`bleed` 去掉内容区域的页面内边距。Console 和用户中心的页面已改用该组件，常规页面在小于 768px 时使用 12px 页面边距，768px 及以上使用 16px。
+
+已有仅使用 `VPageHeader` 的插件页面不受影响，可以继续使用，也可以改为 `VPageShell` 包裹以获得统一的页面边距。详细说明请参考[页面外壳](./api-reference/ui/base-components/page-shell.md)。
+
+### 状态点新增进行中与信息状态、尺寸和无障碍说明
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VStatusDot` 新增 `info` 与 `processing` 两种状态，其中 `processing` 自动带呼吸动画；新增 `size`（`sm`、`md`）、`color`、`label` 和 `title` 属性。`color` 通过 `--status-dot-color` 变量覆盖状态颜色，自定义主题可以在外层覆盖同一变量；`label` 同时作为无障碍名称和悬停提示，仅在没有可见文字时输出到 DOM。
+
+行为变化：圆点本身改为对辅助技术隐藏（`aria-hidden`），状态需要由可见文字、`label` 或调用方的 `v-tooltip` 传达；警告状态的颜色提高了对比度；动画遵循系统的「减弱动态效果」设置。原先用 `success` 加 `animate` 表示「进行中」的写法仍然可用，建议改用语义更准确的 `processing`。详细说明请参考[状态点](./api-reference/ui/base-components/status.md)。
+
+### 间距组件支持自定义间距与布局属性
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VSpace` 新增 `justify`、`wrap`、`block`、`fill` 和 `as` 属性；`spacing` 现在也接受自定义像素数字或 `[水平, 垂直]` 数组，并新增 `xl`（24 像素）和 `2xl`（32 像素）两个预设；`align` 新增 `baseline`。间距改为通过 `--v-space-gap-x` 和 `--v-space-gap-y` 两个 CSS 变量设置，在外部覆盖间距时不再需要 `!important`。默认值与已有的类名保持不变，不传这些属性时渲染结果与之前一致。详细说明请参考[间距](./api-reference/ui/base-components/space.md)。
+
+### 轻提示组件重做并扩展 API
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `Toast` 基于 Reka UI 重做，所有提示共用一个通知区域：多条提示依次堆叠、不再互相遮挡，按内容收缩宽度并在窄屏换行；类型和内容相同的提示会合并并显示重复次数；同时最多显示 5 条，超出时关闭最旧的一条。自动关闭会在鼠标悬停、键盘焦点进入通知区域或窗口失去焦点时暂停，离开后按剩余时间继续；错误提示会被读屏软件立即播报；按 `F8` 可把焦点移到通知区域，按 `Esc` 或向右滑动可关闭提示。通知区域固定在顶部居中；显示时长、同时条数上限和快捷键为固定行为，单条提示的时长仍可通过 `duration` 设置。
+
+公开 API 只做新增，不替换原有用法：新增 `Toast.loading`、`Toast.promise`、`Toast.update`、`Toast.dismiss` 和 `Toast.clear`，以及 `title`、`icon`、`action`、`customClass`、`key`、`grouping`、`status`、`count` 属性。原有 `Toast.success/info/warning/error(content, props?)` 签名和 `ToastInstance` 保持不变，已有调用无需修改。`duration` 传 `0` 或负数时不自动关闭；`frozenOnHover` 保留但不再生效，现在始终在悬停或聚焦时暂停倒计时；`ToastInstance.vnode` 标记为废弃。详细说明请参考[轻提示](./api-reference/ui/base-components/toast.md)。
+
+### 按钮新增变体、形状、无障碍名称与自定义根元素
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VButton` 新增 `variant`（`solid`、`soft`、`ghost`）、`shape`（`default`、`circle`、`round`）、`label` 和 `as` 属性。`label` 同时用作无障碍名称和悬停提示；`as` 可以把按钮渲染为链接等其他元素，此时不渲染 `type`，禁用状态改用 `aria-disabled` 并阻止点击。`circle` 和 `ghost` 标记为废弃但继续可用，且优先级高于 `shape` 和 `variant`。
+
+仅含图标的按钮（只有 `icon` 插槽或加载状态、没有文本内容）自动改为正方形布局并去掉左右内边距，开发环境下缺少无障碍名称时会输出警告。同时 `VModal` 的 `actions` 插槽不再为裸 `<span>` 元素提供样式，也不再在悬停头部时隐藏操作项，插件应改用 `VButton`，否则操作项会失去按钮外观。详细说明请参考[按钮](./api-reference/ui/base-components/button.md)和[VModal 弹窗](./api-reference/ui/base-components/modal.md)。
+
+### 确认对话框支持尺寸、更多关闭控制与自定义内容
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `Dialog` 与 `VDialog` 新增 `size`（`sm`、`md`、`lg`）、`width`、`icon`、`showClose`、`closeOnEsc`、`layerClosable` 属性，`VDialog` 提供 `default`、`icon`、`description`、`footer` 插槽。函数式调用现在返回 `{ close, destroy }` 实例，并新增 `Dialog.destroyAll()`。
+
+行为变化：确认操作进行中（`onConfirm` 返回的 Promise 未结束时）不能再通过 Esc、遮罩、取消按钮或关闭按钮关闭对话框；`onConfirm` 被 reject 时对话框保持打开，方便用户重试；`onCancel` 不会在程序调用 `close()` 时触发。已有的属性和函数式用法保持兼容。详细说明请参考[Dialog 确认对话框](./api-reference/ui/base-components/dialog.md)。
+
+### 选项卡支持图标、徽标、禁用状态与持久化面板
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTabItem` 新增 `icon`、`badge`、`disabled`、`ariaLabel` 和 `persistent` 属性，`VTabs` 与 `VTabbar` 新增 `flush` 属性，用于卡片头部的贴边全宽形态；`VTabbar` 的 `items` 现在直接接受带这些字段的对象。同时补齐了选项卡的键盘交互与 ARIA 语义，标签溢出时改为横向手势滚动、普通垂直滚轮仍然滚动页面。
+
+原有用法不需要修改，默认渲染保持不变。详细说明请参考[选项卡](./api-reference/ui/base-components/tabs.md)。
+
+### 描述列表新增布局与展示选项
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VDescription` 新增 `columns`、`layout`、`size`、`bordered`、`title`、`divider`、`hover`、`separator`、`emptyText`、`labelWidth` 和 `align` 属性，`VDescriptionItem` 新增 `span`、`labelWidth`、`align`、`emptyText` 属性，`label` 变为可选。不传这些属性时渲染结果与之前一致，已有用法无需修改。同时修复了横向布局在大屏下内容区留白和长链接撑破单元格的问题。详细文档请参考[描述列表](./api-reference/ui/base-components/description.md)。
+
+### 移除 openapi4j 依赖
+
+从 Halo 2.28.0 开始，Halo 不再依赖已归档的 `org.openapi4j:openapi-schema-validator`（该库自 2021 年起不再维护，且仅支持 Jackson 2），Extension Schema 校验改用 `com.networknt:json-schema-validator`。因此 `run.halo.app:api` 不再传递引入 `org.openapi4j.*`。
+
+如果插件直接使用了 `org.openapi4j.*`，需要在 `build.gradle` 中自行声明依赖和版本，或迁移到其他 OpenAPI / JSON Schema 校验库。仅通过 Extension API 读写数据的插件不受影响。该变更不改变 HTTP 接口和 Extension 数据格式，不要求提升 `spec.requires`。
+
+### 索引支持语义版本和启动快照
+
+从 Halo 2.28.0 开始，使用 `IndexSpecs.single()` 或 `IndexSpecs.multi()` 声明的索引支持 `.version(int)`，默认版本为 `1`。当索引函数的取值语义发生变化时，插件必须递增该版本，否则 Halo 可能复用旧的启动快照，返回与数据库不一致的查询结果。
+
+Halo 与插件在重启、启停或升级时可以从索引快照恢复 Extension 索引，减少大型数据集下的启动耗时。快照保存在工作目录的 `indices/snapshots` 下，缺失、损坏或不兼容时自动全量重建，无需手动维护。该能力不改变现有的索引声明方式，也不要求提升插件或主题的 `spec.requires`；自定义索引构建器需要按上述规则处理版本。详细说明请参考[自定义模型 > 索引版本与启动快照](./api-reference/server/extension.md#index-version-and-snapshots)。
+
+### 新增通用筛选栏与列表工具栏组件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VFilterBar`、`VFilterBarItem`、`useFilterBarEntry` 和 `VListToolbar`：`VFilterBar` 组合多个筛选控件，在任意筛选有值时提供一键清除，宽度不足时收纳为统一筛选面板；`VFilterBarItem` 和 `useFilterBarEntry` 用于把自定义控件接入筛选栏；`VListToolbar` 把列表的全选、搜索、批量操作、筛选和刷新放在同一行，并根据可用宽度调整布局。
+
+同一版本新增的 `VFilterDropdown` 和 `VFilterDateRangeDropdown` 放进 `VFilterBar` 后自动注册为筛选项，使用紧凑触发器，未选择时只显示标签、选择后以胶囊样式显示当前值，并新增 `deselectable`、`ariaLabel` 属性，`variant` 新增 `plain`。之前 2.28.0 预发布期间提供的 `VFilterDropdownGroup` 已被 `VFilterBar` 取代，类型 `FilterDropdownGroupSpacing` 随之更名为 `FilterBarSpacing`；`VFilterDropdown` 未选择时也不再显示清除选项的文字。原先在 Console 中全局注册的 `FilterDropdown` 和 `FilterCleanButton` 仍然保留，已有插件无需修改；新插件建议使用新组件。详细文档请参考[筛选栏](./api-reference/ui/base-components/filter-bar.md)、[筛选下拉](./api-reference/ui/base-components/filter-dropdown.md)和[列表工具栏](./api-reference/ui/base-components/list-toolbar.md)。
+
+### 新增日期选择组件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增日期、日期时间和日期范围选择组件：`VDatePickerPanel`、`VDateTimePickerPanel`、`VDateRangePickerPanel`、`VDateTimeRangePickerPanel`，以及在面板外提供触发器的 `VDatePickerDropdown`、`VDateRangePickerDropdown` 和筛选栏变体 `VFilterDateRangeDropdown`。所有值都是普通字符串（`YYYY-MM-DD`、`YYYY-MM-DDTHH:mm` 或 `{ start?, end? }`），调用方不需要依赖 `@internationalized/date`。
+
+Console 和用户中心的发布时间、个人访问令牌过期时间等输入框已改用这些组件，修复了 Firefox 无法选择时间的问题。表单 Schema 中也可以使用新增的 `datepicker` 和 `datetimepicker` 输入类型，详细说明请参考[日期选择](./api-reference/ui/base-components/date-picker.md)和[表单定义 > datepicker](../form-schema.md#datepicker)。
+
+### 新增通用表格组件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VTable` 和 `createTableColumnHelper`，用于展示多列数据，支持列定义、列级排序、行选择、展开行、多级表头、固定列、列宽调整和虚拟滚动。组件基于 TanStack Table 构建，依赖已打包进组件库，插件不需要额外安装。原先的 `VEntity` 系列组件保持不变，卡片式单列列表仍可使用；需要横向对比多个字段时可以使用新组件。详细文档请参考[表格](./api-reference/ui/base-components/table.md)。
+
+### 新增浮层组件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VPopover`，用于在触发元素旁展开包含表单、输入框或提示内容的浮动面板。它支持 `v-model:open` 受控打开状态、12 种弹出位置、箭头、与触发器等宽以及自定义面板样式。
+
+组件基于 Reka UI 构建，提供碰撞检测、按 Esc 或点击外部关闭、关闭后焦点回到触发器，以及配套的无障碍属性。原有的 `VDropdown` 仍用于操作菜单，2.28.0 起改为基于 Reka UI 实现，详见[下拉菜单](./api-reference/ui/base-components/dropdown.md)。此外还提供 `closeOnFocusOutside`、`closeOnTriggerDetached` 属性和 `open-auto-focus`、`close-auto-focus` 事件，用于在面板中连续操作、接管焦点交接以及处理触发器被移除的情况。详细文档请参考[浮层](./api-reference/ui/base-components/popover.md)。
+
+### 下拉菜单改为 Reka UI 实现并支持键盘导航
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VDropdown` 不再重新导出 floating-vue 的 `Dropdown`，改为基于 Reka UI 的 DropdownMenu 实现。导出的 `VDropdown`、`VDropdownItem`、`VDropdownDivider`、`vClosePopper` 指令和 `VDropdownPlacement` 类型保持不变。
+
+菜单现在提供菜单语义和完整键盘操作：`↓`、`↑` 移动，`Home`、`End` 跳到首尾，`Enter` 或空格执行，`Esc` 关闭并把焦点还给触发元素，禁用项会被跳过。`VDropdownItem` 新增 `checkable` 属性，用于一组互斥选项（渲染为单选菜单项并输出 `aria-checked`）；`VDropdown` 新增 `arrow`、`autoHide`、`popperClass`、`unmountOnHide` 属性，并支持在菜单项中嵌套子菜单。
+
+行为变化：`triggers` 默认值由 `hover`、`focus` 改为 `["click"]`，`distance` 默认值由 0 改为 5；floating-vue 特有的 `theme`、`disabled` 属性和 `triggers` 的 `hover`、`focus` 取值不再生效，需要禁用时请直接控制触发元素。弹出层的 `.v-popper__popper`、`.v-popper__inner` class 仍然保留，针对下拉菜单的插件样式无需调整。详细文档请参考[下拉菜单](./api-reference/ui/base-components/dropdown.md)。
+
+### 文字提示改为 Reka UI 实现
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTooltipComponent` 和 `v-tooltip` 指令不再基于 floating-vue，改为基于 Reka UI 的 Tooltip 实现。组件和指令的导出、`#popper` 插槽、`show()`/`hide()` 方法、`shown` 受控状态以及 `update:shown`、`show`、`hide` 事件保持不变，已有用法无需修改。
+
+行为变化：`distance` 默认值由 0 改为 5。`triggers` 与 `autoHide`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout`、`popperTriggers` 等 floating-vue 特有属性为兼容旧代码保留，但不再影响组件行为：提示在悬停和聚焦时显示，需要点击展开的浮层请改用 `VPopover`；`v-tooltip` 指令的 `triggers` 仍然生效。提示浮层只在打开时挂载，关闭后不再在 `document.body` 留下 teleport 锚点。详细文档请参考[文字提示](./api-reference/ui/base-components/tooltip.md)。
+
+### 新增抽屉组件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VDrawer`，用于从屏幕边缘展开次级任务和上下文面板，适合在不离开当前列表或编辑页的情况下修改某一条内容的设置。它支持四个方向、像素或 CSS 长度的尺寸、模态与非模态模式、内嵌悬浮样式，以及底部抽屉的吸附点和拖拽关闭。
+
+组件基于 Reka UI 的 Dialog 原语构建（Reka UI 没有独立的 Drawer 原语），提供遮罩点击、Esc、关闭按钮和异步 `beforeClose` 组成的关闭流程，焦点陷阱与关闭后的焦点还原由 Reka UI 负责。`VModal` 保持不变，居中的对话框仍使用它；已有用法无需修改。详细文档请参考[抽屉](./api-reference/ui/base-components/drawer.md)。
+
+### 新增骨架屏组件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VSkeleton` 和 `VSkeletonText`，用于在数据加载时展示内容轮廓。`VSkeleton` 支持 `rect`、`text`、`circle` 三种形状，`shimmer`、`pulse`、`none` 三种动画，`width`、`height` 接受像素数字或 CSS 长度，可通过 `as` 指定根元素；默认样式使用零特异性选择器，普通 Tailwind 类即可覆盖尺寸和圆角。`VSkeletonText` 在其上组合出多行文字占位，支持行数、逐行宽度和行距。骨架块对辅助技术隐藏，并遵循系统的「减弱动态效果」设置。详细文档请参考[骨架屏](./api-reference/ui/base-components/skeleton.md)。
+
+行为变化：`VPageHeader` 的加载骨架改用 `VSkeleton` 渲染，`--page-header-skeleton` 和 `--page-header-skeleton-highlight` 两个 CSS 变量随之移除，原先覆盖这两个变量的样式需要改为覆盖 `--v-skeleton-bg` 和 `--v-skeleton-highlight`；`loading` 的视觉效果与之前一致。
+
+### 新增分段控件
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VSegmentedControl`，用于在少量互斥选项之间切换视图、筛选条件或模式。选项支持文字、图标、图标加文字，并新增 `badge` 字段在选项旁显示数量或短标签，`size` 提供 `xs`、`sm`、`md` 三档，`orientation` 支持水平与垂直排列，`block` 让控件占满父容器，`disabled` 可禁用整个控件或单个选项。组件基于 Reka UI 的单选组构建，提供单选组语义、方向键切换、图标选项的 `ariaLabel` 无障碍名称与悬停提示；选中项使用滑动指示器，遵循系统的「减弱动态效果」设置。Halo 控制台的附件库视图切换、仪表盘设计器断点选择、预览弹窗的设备切换，以及用户中心的通知筛选已改用该组件。详细文档请参考[分段控件](./api-reference/ui/base-components/segmented-control.md)。
+
+### 组件库内置文案跟随界面语言
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的内置文案（分页、表格、确认框、抽屉、标签栏、筛选和日期选择等）跟随 Console 和用户中心的语言，不再固定为中文或英文。组件属性未显式传入文案时使用内置文案，传入时仍然优先。
+
+## 2.27.0
+
+### UI 构建工具移除旧入口，构建工具依赖改为可选
+
+`@halo-dev/ui-plugin-bundler-kit@2.27.0` 移除了包根入口及 `HaloUIPluginBundlerKit`。原先从包根入口导入 `viteConfig` 或 `rsbuildConfig` 的项目，需要分别改为从 `@halo-dev/ui-plugin-bundler-kit/vite` 或 `@halo-dev/ui-plugin-bundler-kit/rsbuild` 导入；使用 `HaloUIPluginBundlerKit` 的旧项目需要迁移到对应预配置。具体步骤请参考 [UI 构建迁移](./basics/ui/build.mdx#migration)。
+
+Vite、Rsbuild 及各自的 Vue 插件均改为可选 peer 依赖。升级时请显式安装所选构建工具及其 Vue 插件，无需安装另一套工具链。已有 IIFE 产物在 Halo 2.x 中仍可加载；此变更不要求提高插件或主题的 `spec.requires`。
+
+### 移除旧缩略图扩展点
+
+移除了自 2.22.0 起废弃的 `ThumbnailProvider` 接口及 `thumbnail-provider` 扩展点。仍使用旧接口的插件需要迁移到 `AttachmentHandler.getThumbnailLinks()`，并调整扩展注册，具体说明请参考[附件存储策略扩展点](./extension-points/server/attachment.md)。主题使用的缩略图 Finder 和 HTTP API 不受此变更影响。
+
+## 2.26.0
+
+### UI 构建工具新增独立入口
+
+`@halo-dev/ui-plugin-bundler-kit@2.26.0` 新增 Vite 和 Rsbuild 专用入口。Vite 项目应从 `@halo-dev/ui-plugin-bundler-kit/vite` 导入 `viteConfig`，Rsbuild 项目应从 `@halo-dev/ui-plugin-bundler-kit/rsbuild` 导入 `rsbuildConfig`。包根入口中的同名导出仍可在 2.26.0 中使用，但已标记为过时，并计划在 2.27.0 中移除。迁移示例请参考 [UI 构建](./basics/ui/build.mdx)。
+
+### UI 扩展支持 ESM 和异步分块
+
+从 Halo 2.26.0 开始，插件和已激活主题的 Console / UC UI 扩展可以使用 ESM 构建和加载，并支持异步 JavaScript、CSS 和其他静态资源分块。Halo 2.x 会继续兼容已有的 IIFE 产物，无需为兼容新版本而重新构建旧插件。
+
+将 `@halo-dev/ui-plugin-bundler-kit` 升级到 2.26.0 后，`viteConfig` 和 `rsbuildConfig` 默认根据 `plugin.yaml` 的 `spec.requires` 自动选择格式。简单的 `requires: ">=2.26.0"` 会选择 ESM；暂时无法迁移的项目可以显式设置 `format: "iife"`。默认 ESM preset 会为入口、启动样式和异步资源使用内容哈希文件名，`ui-plugin.json` 会记录实际启动资源路径；清单、入口、样式、分块和静态资源必须作为一个完整目录打包。详细文档请参考 [UI 构建](./basics/ui/build.mdx#output-format)。
+
+ESM 插件可以从 Halo 共享运行时导入 Vue、Vue Router、Pinia、Axios、FormKit 和公开的 Halo UI 包，其他依赖默认保留在插件自己的构建产物中。共享包的完整列表、兼容性诊断和自定义配置边界请参考 [共享运行时依赖](./basics/ui/build.mdx#shared-runtime-dependencies)。
+
+### 查询 UI provider 的注册状态
+
+`@halo-dev/ui-shared@2.26.0` 新增 `stores.uiPlugins()`，用于查询插件或已激活主题的 UI provider 是否被发现、是否已经成功注册以及当前状态。它替代了 `window.PluginName` 和 `window.enabledUiPlugins` 等依赖 IIFE 全局变量的检测方式。详细文档请参考 [共享工具库 > uiPlugins](./api-reference/ui/shared.md#uiplugins)。
+
+### 编辑器扩展支持注册快捷键描述
+
+`@halo-dev/richtext-editor@2.26.0` 新增 `defineHaloKeyboardShortcuts()`，插件可以在 Tiptap 的 `addKeyboardShortcuts` 中同时注册快捷键命令和用户可见的描述，并通过 `shortcutId` 将同一条描述关联到工具栏、Slash Command 或悬浮菜单。详细文档请参考 [默认编辑器 > 快捷键扩展](./extension-points/ui/default-editor-extension-create.md#6-快捷键扩展)。
+
+### 编辑器扩展支持声明运行期元数据
+
+`@halo-dev/richtext-editor@2.26.0` 新增 `addHaloEditorMetadata()` 和 `createHaloEditorManifest()`。插件可以为 Tiptap Node、Mark 和 Extension 声明组件用法、属性、结构关系及 HTML 示例，并从最终 Editor 实例生成稳定的运行期 Manifest。详细文档请参考 [默认编辑器 > 编辑器扩展运行期元数据](./extension-points/ui/default-editor-extension-create.md#7-编辑器扩展运行期元数据)。
+
+## 2.25.0
+
+### 表单定义 > `select` 选项支持图标和描述
+
+在 2.25.0 中，`select` 表单类型的选项对象新增了 `icon` 与 `description` 字段，可在下拉选项中展示图标和辅助说明；使用远程动态数据源时，也可以通过 `requestOption.iconField` 与 `requestOption.descriptionField` 映射响应字段。详细文档可查阅：[表单定义#select](../../developer-guide/form-schema.md#select)。
+
+### 支持插件注册自定义 FormKit 输入组件
+
+在 2.25.0 中，插件可以通过 UI 入口文件的 `formkit.inputs` 注册自定义 FormKit 输入组件，并在插件提供的 FormKit Schema 中通过 `$formkit` 使用。详细文档可查阅：[FormKit 扩展](./api-reference/ui/formkit.md)。
+
+如果插件使用 `@formkit/vue` 创建 input definition，需要将 `@halo-dev/ui-plugin-bundler-kit` 升级到 2.25.0 或更高版本，并将 `plugin.yaml` 中的 `spec.requires` 提升到 `>=2.25.0`。
+
+### 表单定义 > `secret` 表单类型新增 `descriptionPreset` 参数
+
+在 2.25.0 中，`secret` 表单类型新增了 `descriptionPreset` 参数，用于在创建密钥时预填备注。详细文档可查阅：[表单定义#secret](../../developer-guide/form-schema.md#secret)。
+
+## 2.23.0
+
+### Spring Boot 依赖升级可能导致插件无法正常启动
+
+在 2.23.0 中，我们升级了 Spring Boot 版本至 4.x，该版本包含一些破坏性更新，可能会导致插件无法正常启动，因此建议插件开发者尽快升级 Halo 依赖，`build.gradle` 修改示例如下：
+
+```groovy
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('run.halo.tools.platform:plugin:2.23.0')
+}
+
+halo {
+    version = '2.23.0'
+}
+```
+
+`plugin.yaml` 中的 `spec.requires` 字段也需要提升至 `>=2.23.0`，示例如下：
+
+```yaml
+spec:
+  requires: ">=2.23.0"
+```
+
+尝试构建并解决编译错误即可。如果使用了 Spring 相关的组件或者 API，请参考 [Spring Boot 4.x 的升级指南](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide)进行适配。
+
+### 表单定义 > Iconify 表单类型新增 `sizing` 参数
+
+在 2.23.0 中，Iconify 表单类型默认不再显示图标大小选项，如果需要让用户设置图标大小，可以配置 `sizing` 参数，详细文档可查阅：[表单定义#Iconify](../../developer-guide/form-schema.md#iconify)
+
+## 2.22.8
+
+### 表单定义 > 新增 `toggle` 组件
+
+在 2.22.8 中，我们为 FormKit 表单新增了 `toggle` 组件，这是一个可以对一组图片、颜色或文字等进行选择切换的组件，详细文档可查阅：[表单定义#toggle](../../developer-guide/form-schema.md#toggle)
+
+## 2.22.5
+
+### SpringDoc 依赖更新可能导致插件无法启动
+
+在 2.22.5 中，我们更新了 SpringDoc 依赖至 [2.8.15](https://github.com/springdoc/springdoc-openapi/releases/tag/v2.8.15) 版本，该版本[修复](https://github.com/springdoc/springdoc-openapi/pull/3183)了 OpenAPI 文档生成中的一些问题（例如嵌套路由无须定义文档），且为破坏性更新，这可能会导致插件无法正常启动。
+
+因此，建议插件开发者尽快升级 Halo 依赖，`build.gradle` 修改示例如下：
+
+```groovy
+dependencies {
+    implementation platform('run.halo.tools.platform:plugin:2.22.5')
+
+    ...
+}
+```
+
+`plugin.yaml` 中的 `spec.requires` 字段也需要提升至 `>=2.22.5`，示例如下：
+
+```yaml
+spec:
+  requires: ">=2.22.5"
+```
+
+尝试构建并解决编译错误即可。
+
+## 2.22.1
+
+### 表单定义 > 新增 `switch` 组件
+
+在 2.22.1 中，我们为 FormKit 表单新增了 `switch` 组件，用于定义一个功能的开关，详细文档可查阅：[表单定义#switch](../../developer-guide/form-schema.md#switch)
+
+## 2.22.0
+
+### 自定义模型索引 API 更新
+
+在 2.22.0 中，我们重构了自定义模型索引和查询 API，插件中直接使用索引 API 的代码建议进行以下调整：
+
+1. 使用 `IndexSpecs.single(name, keyType)` 和 `IndexSpecs.multi(name, keyType)` 声明索引，替代 `IndexAttributeFactory.simpleAttribute()`、`IndexAttributeFactory.multiValueAttribute()` 和直接创建 `new IndexSpec()` 的旧写法。
+2. 索引值类型不再局限于字符串，可以使用 `String`、`Boolean`、`Integer`、`Long`、`Instant` 等实现 `Comparable` 的类型。
+3. 使用 `Queries` 创建 `FieldSelector` 查询条件，替代已过时的 `QueryFactory`。
+4. `ReactiveExtensionClient` 和 `ExtensionClient` 新增了 `listAllNames`、`listTopNames`、`listNamesBy` 和 `countBy` 等查询方法，直接使用 `indexedQueryEngine()` 的方式已过时。
+
+详细文档可查阅：[自定义模型使用索引](./api-reference/server/extension.md#using-indexes) 和 [ExtensionClient 查询](./api-reference/server/extension-client.md#query)。
+
+### `@halo-dev/console-shared` 改名
+
+从 Halo 2.11 支持个人中心以后，插件的 UI 项目能同时扩展 Console 和 UC，所以为了避免歧义，我们在 Halo 2.22 中将 UI 的 `@halo-dev/console-shared` 依赖更名为 `@halo-dev/ui-shared`，虽然在 Halo 中兼容了旧版依赖，但仍然推荐使用新版依赖，迁移方案：
+
+```bash
+pnpm uninstall @halo-dev/console-shared
+pnpm install @halo-dev/ui-shared
+```
+
+然后在插件项目全局搜索 `@halo-dev/console-shared` 并替换为 `@halo-dev/ui-shared` 即可，同时需要将 `plugin.yaml` 的 `spec.requires` 字段修改为 `>=2.22.0`。
+
+### `@halo-dev/ui-shared` 工具库
+
+在 2.22.0 中，Halo 在 `@halo-dev/ui-shared` 包中提供一些常用工具，用于减少部分业务的开发工作量，目前提供：
+
+1. `stores`
+   1. `currentUser`：用于获取当前用户信息
+   2. `globalInfo`：用于获取网站一些公开的信息，比如外部访问地址
+2. utils
+   1. `date`：时间日期格式化工具
+   2. `permission`：用户权限检查工具
+   3. `id`：uuid 生成工具
+   4. `attachment`：附件相关工具，比如获取附件缩略图地址
+3. events
+   1. `core:plugin:configMap:updated`：用于监听插件配置变更
+
+详细文档可查阅：[共享工具库](./api-reference/ui/shared.md)
+
+### UI 扩展点 > 附件选择选项卡类型更新
+
+在 2.22.0 中，我们为 `AttachmentLike` 复合类型添加了 `mediaType` 字段，用于区分文件类型，方便在插入到文章时显示正确的媒体类型，如不填写，所选择的文件将作为链接插入到编辑器，所以实现了此扩展点的插件都需要进行改动，具体步骤：
+
+1. 升级依赖
+
+   ```bash
+   pnpm install @halo-dev/ui-shared@2.22.0
+   ```
+
+2. 提升 [plugin.yaml#spec.requires](./basics/manifest.md#字段详解) 版本为 `>=2.22.0`。
+3. 按照[最新文档](./extension-points/ui/attachment-selector-create.md)修改插件代码
+
+### 表单定义 > 新增 Iconify 图标选择器
+
+在 2.22.0 中，我们为 FormKit 表单提供了通用的图标选择器，基于 [Iconify](https://icon-sets.iconify.design/)，详细文档可查阅：[表单定义#Iconify](../../developer-guide/form-schema.md#iconify)
+
+### 表单定义 > 新增 `array` 组件
+
+在 2.22.0 中，我们为 FormKit 表单新增了 `array` 组件，用于定义一组数据，并计划使用 `array` 组件替换原有的 `repeater` 组件。详细文档可查阅：[表单定义#array](../../developer-guide/form-schema.md#array)
+
+### 编辑器 > BubbleMenu 扩展点改动
+
+在 Halo 2.22.0 中，我们升级了编辑器的 Tiptap 版本至 3.x，由于 Tiptap 在 3.x 中做了一些破坏性更新且 Halo 也遵循其更新，因此如果插件扩展了编辑器，并使用了 BubbleMenu 扩展点，则需要根据以下方式进行更新升级。
+
+1. 使用 `options` 代替 `tippyOptions`。
+
+```diff
+- tippyOptions: {
+-  fixed: false,
+- },
++ options: {
++  strategy:"absolute",
++ },
+```
+
+2. 使用 `getReferencedVirtualElement` 代替 `getRenderContainer`。
+
+```diff
+- getRenderContainer: (node: HTMLElement) => {
+-   let container = node;
+-   if (container.nodeName === "#text") {
+-     container = node.parentElement as HTMLElement;
+-   }
+-   while (
+-     container &&
+-     container.classList &&
+-    !container.classList.contains("column")
+-   ) {
+-     container = container.parentElement as HTMLElement;
+-   }
+-   return container;
+- },
++ getReferencedVirtualElement() {
++  const editor = this.editor;
++   if (!editor) {
++     return null;
++   }
++  const parentNode = findParentNode(
++     (node) => node.type.name === Column.name
++   )(editor.state.selection);
++   if (parentNode) {
++     const domRect = posToDOMRect(
++       editor.view,
++       parentNode.pos,
++       parentNode.pos + parentNode.node.nodeSize
++     );
++     return {
++       getBoundingClientRect: () => domRect,
++       getClientRects: () => [domRect],
++     };
++   }
++   return null;
++ },
+```
+
+3. 移除 `defaultAnimation`。
+
+```diff
+- defaultAnimation: false,
+```
+
+此外，扩展其他 Node 中 `BubbleMenu` 的旧方式将会失效，例如 [编辑器超链接卡片](https://github.com/halo-sigs/plugin-editor-hyperlink-card/blob/dbec29e91fb22863b6baee03db8ae5509eded8e0/ui/src/editor/text-bubble-extension.ts) 扩展了 Text Node 的 `BubbleMenu`。 此版本中引入了 `extendsKey` 字段，用于扩展已有的 `BubbleMenu`。**需要已有的 `BubbleMenu` 设置了 PluginKey**。
+用法如下：
+
+```ts
+Extension.create({
+    name: "expandTextBubbleMenu",
+    addOptions() {
+      return {
+        getBubbleMenu() {
+          return {
+            // 目标 BubbleMenu 的 PluginKey。当前版本会导出 Halo UI Editor 中的所有 PluginKey。
+            extendsKey: TEXT_BUBBLE_MENU_KEY,
+            items: [
+              {
+                priority: 10,
+                // 具有同一个 key 的 items 将会被覆盖
+                key: "textItem1",
+                props: { title: "ExpandText" },
+              },
+            ],
+          };
+        },
+      };
+    },
+  }),
+```
+
+有关 `BubbleMenu` 扩展的详细文档可查阅：[悬浮菜单扩展](./extension-points/ui/default-editor-extension-create.md#4-悬浮菜单扩展)
+
+### 编辑器 > 新增 getDraggableMenuItems 扩展点
+
+在 Halo 2.22.0 中，我们为编辑器增加了拖拽菜单的功能，同时支持插件动态扩展拖拽菜单。与此同时，旧的 `getDraggable` 扩展点被移除，取而代之的是 `getDraggableMenuItems` 扩展点。
+
+可直接移除 `getDraggable` 扩展点，不再使用，也无需考虑兼容性问题。
+
+关于 `getDraggableMenuItems` 扩展点的详细文档可查阅：[拖拽菜单扩展](./extension-points/ui/default-editor-extension-create.md#5-拖拽菜单扩展)
+
+### 表单定义 > 重构 `attachment` 表单类型
+
+在 Halo 2.22 中，我们重构了原有的 attachment 表单类型，支持了预览和直接上传文件，并将旧版的表单类型更名为了 [attachmentInput](../form-schema.md#attachmentinput)

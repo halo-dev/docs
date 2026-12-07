@@ -1,0 +1,18 @@
+[
+  "route",
+  "api-request",
+  "formkit",
+  "shared",
+  {
+    "type": "dir",
+    "name": "base-components",
+    "label": "基础组件",
+    "collapsed": true
+  },
+  {
+    "type": "dir",
+    "name": "components",
+    "label": "业务组件",
+    "collapsed": true
+  }
+]
