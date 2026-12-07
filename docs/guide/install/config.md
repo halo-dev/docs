@@ -88,11 +88,13 @@ spring:
 
 通常用于开发环境的配置：
 
-| 配置路径                   | 说明                   | 默认值 |
-| -------------------------- | ---------------------- | ------ |
-| `halo.ui.proxy.endpoint`   | 开发环境的 UI 代理地址 | --     |
-| `halo.ui.proxy.enabled`    | 是否启用 UI 代理地址   | --     |
-| `halo.plugin.runtime-mode` | 插件的运行模式         | --     |
+| 配置路径                   | 说明           | 默认值 |
+| -------------------------- | -------------- | ------ |
+| `halo.plugin.runtime-mode` | 插件的运行模式 | --     |
+
+:::info 已移除的 UI 代理配置
+从 Halo 2.28 开始，Console 和 UC 由后端在同一端口提供，开发环境不再启动独立的 UI 开发服务器，`halo.ui.proxy.enabled` 和 `halo.ui.proxy.endpoint` 已被移除，配置后不会生效。开发时请参考[开发环境运行](../../developer-guide/core/run.mdx)使用 `-PuiDev` 构建诊断版 UI。
+:::
 
 ### Web 框架本身的配置
 
