@@ -21,6 +21,8 @@ description: Halo 文章编辑发布：编辑器、分类标签、定时发布�
 
 :::info 获取其他文章编辑器
 Halo 支持通过插件来拓展文章编辑器，目前除了 Halo 内置的编辑器，应用市场中还有其他的编辑器可用：[https://www.halo.run/store/apps?tag=editor](https://www.halo.run/store/apps?tag=editor)
+
+从 Halo 2.28 开始，新安装的实例会默认安装并启用 ByteMD（Markdown 编辑器）插件，无需额外安装。
 :::
 
 ## 文章设置
