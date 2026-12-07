@@ -71,8 +71,8 @@ export default defineConfig({
 | ---------------------- | --------------------------- | --------------------------------- |
 | 页面背景               | `bg-background`             | `--ui-color-background`           |
 | 卡片、输入框等表面     | `bg-surface`                | `--ui-color-surface`              |
-| 次级表面、表头、悬浮态 | `bg-surface-subtle`         | `--ui-color-surface-subtle`       |
-| 选中态、分段控件轨道   | `bg-surface-muted`          | `--ui-color-surface-muted`        |
+| 静态次级表面、表头     | `bg-surface-subtle`         | `--ui-color-surface-subtle`       |
+| 静态弱化层、分段轨道   | `bg-surface-muted`          | `--ui-color-surface-muted`        |
 | 弹窗、下拉等浮层       | `bg-surface-elevated`       | `--ui-color-surface-elevated`     |
 | 正文                   | `text-foreground`           | `--ui-color-foreground`           |
 | 次要文字               | `text-foreground-secondary` | `--ui-color-foreground-secondary` |
@@ -105,6 +105,28 @@ export default defineConfig({
   </button>
 </div>
 ```
+
+## 交互状态
+
+从 2.28.0 开始，中性表面按静态层、悬停、选中、按下和非交互填充分开提供工具类，不要再用静态表面或边框色表达交互状态：
+
+| 用途                                          | 工具类                      |
+| --------------------------------------------- | --------------------------- |
+| 凸起或有边框表面的悬停                        | `bg-surface-hover-subtle`   |
+| 标准悬停                                      | `bg-surface-hover`          |
+| 静止填充已是 `bg-surface-muted` 的控件悬停    | `bg-surface-hover-strong`   |
+| 持续选中、当前状态                            | `bg-surface-selected`       |
+| 中性可交互表面的按下                          | `bg-surface-pressed`        |
+| 悬停填充已是 `bg-surface-hover-strong` 的按下 | `bg-surface-pressed-strong` |
+| 非交互填充                                    | `bg-surface-fill`           |
+
+区分规则：
+
+- 悬停、选中、按下分别使用 `surface-hover*`、`surface-selected`、`surface-pressed*`，三者不要互相代替。`surface-pressed` 只表示按下，不表示选中。
+- 选中项在悬停时保持选中背景；展开或打开状态的触发器使用 `bg-surface-selected`，让它与未激活状态有区别。
+- `surface-subtle`、`surface-muted` 只用于静态层；计数徽标、开关轨道、指示点这类非交互填充使用 `surface-fill`。
+- 分隔线和边框使用 `border-*`，不要拿 `border` 或 `foreground-*` 当交互态背景色。
+- 默认情况下交互色与静态灰阶共用同一档色值，主题可以单独调整 `surface-hover*`、`surface-selected` 和 `surface-pressed*`。
 
 ## 控件与标签尺寸
 
