@@ -1,11 +1,11 @@
 ---
 title: VSegmentedControl 分段控件
-description: 使用 VSegmentedControl 在 Halo 插件中实现互斥的分段切换，支持水平与垂直排列、xs/sm/md 尺寸、整行宽度、图标选项和禁用状态
+description: 使用 VSegmentedControl 在 Halo 插件中实现互斥的分段切换，支持水平与垂直排列、选项内容对齐、xs/sm/md 尺寸、整行宽度、图标选项和禁用状态
 ---
 
 分段控件把少量互斥选项放在同一组中，用于切换视图、筛选条件或模式。与选项卡不同，它始终只有一个选中值，视觉上更像一组按钮。
 
-从 2.28.0 开始，`@halo-dev/components` 提供 `VSegmentedControl`。组件基于 Reka UI 的单选组构建，选中项由滑动指示器标出。
+从 2.28.0 开始，`@halo-dev/components` 提供 `VSegmentedControl`。组件基于 Reka UI 的单选组构建，选中项由滑动指示器标出。同一个版本里，组件支持通过 `itemAlign` 对齐每个选项内部的图标与文字，垂直排列时默认左对齐。
 
 Halo 控制台的附件库视图切换、仪表盘设计器断点选择、预览弹窗设备切换，以及用户中心的通知筛选已经使用该组件。
 
@@ -165,6 +165,52 @@ const options = [
 </template>
 ```
 
+### 选项内容对齐
+
+`itemAlign` 控制每个选项内部图标和文字的对齐方式，可选 `start`、`center`、`end`。默认值随排列方向变化：水平排列（`orientation="horizontal"`，默认）居中，垂直排列左对齐，因此垂直分段控件的选项内容会靠左排列，不再出现内容居中、两侧留白不均。需要保持居中时显式传入 `item-align="center"`。
+
+```vue
+<script lang="ts" setup>
+import { VSegmentedControl } from "@halo-dev/components";
+import { ref } from "vue";
+
+const start = ref("general");
+const end = ref("general");
+
+const options = [
+  { value: "general", label: "基本设置" },
+  { value: "seo", label: "搜索引擎优化" },
+];
+</script>
+
+<template>
+  <div class="flex flex-wrap items-start gap-6">
+    <div class="w-48 space-y-2">
+      <span class="text-xs text-gray-500">start</span>
+      <VSegmentedControl
+        v-model="start"
+        aria-label="设置分类（start）"
+        :options="options"
+        orientation="vertical"
+        item-align="start"
+        block
+      />
+    </div>
+    <div class="w-48 space-y-2">
+      <span class="text-xs text-gray-500">end</span>
+      <VSegmentedControl
+        v-model="end"
+        aria-label="设置分类（end）"
+        :options="options"
+        orientation="vertical"
+        item-align="end"
+        block
+      />
+    </div>
+  </div>
+</template>
+```
+
 ### 图标选项
 
 选项可以同时显示图标和文字，也可以只显示图标。仅显示图标时必须提供 `ariaLabel`，它会作为无障碍名称，并同时用作悬停提示。
@@ -287,6 +333,7 @@ const options = [
 | `orientation` | `"horizontal" \| "vertical"`           | `"horizontal"` | 选项排列方向                                               |
 | `size`        | `"xs" \| "sm" \| "md"`                 | `"md"`         | 尺寸，`md` 与 Console 的常规控件高度一致                   |
 | `block`       | `boolean`                              | `false`        | 是否占满父容器宽度，水平排列时选项等分，垂直排列时选项拉伸 |
+| `itemAlign`   | `"start" \| "center" \| "end"`         | 见说明         | 选项内容对齐，垂直排列默认 `start`，水平排列默认 `center`  |
 | `disabled`    | `boolean`                              | `false`        | 是否禁用整个控件                                           |
 | `ariaLabel`   | `string`                               | `undefined`    | 单选组的无障碍名称，建议始终提供                           |
 
@@ -317,6 +364,7 @@ const options = [
 type SegmentedControlValue = string | number;
 type SegmentedControlOrientation = "horizontal" | "vertical";
 type SegmentedControlSize = "xs" | "sm" | "md";
+type SegmentedControlItemAlign = "start" | "center" | "end";
 
 interface SegmentedControlOption<
   T extends SegmentedControlValue = SegmentedControlValue,

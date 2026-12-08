@@ -75,6 +75,12 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 原有用法不需要修改，默认渲染保持不变。详细说明请参考[选项卡](./api-reference/ui/base-components/tabs.md)。
 
+### 选项卡与分段控件支持选项内容对齐
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTabs`、`VTabbar` 和 `VSegmentedControl` 新增 `itemAlign` 属性（`start`、`center`、`end`），用于统一对齐每个标签或选项内部的图标、文字和徽标，并导出 `TabsItemAlign` 与 `SegmentedControlItemAlign` 两个类型。
+
+默认值随排列方向变化：水平方向的标签栏和分段控件保持居中，`direction="column"` 的标签栏与 `orientation="vertical"` 的分段控件改为左对齐。此前垂直排列的内容居中且两侧留白不均，需要保持原样时显式传入 `item-align="center"`。`centered` 仍然控制整条标签栏在容器中的位置，与 `itemAlign` 相互独立。详细说明请参考[选项卡](./api-reference/ui/base-components/tabs.md)和[分段控件](./api-reference/ui/base-components/segmented-control.md)。
+
 ### 描述列表新增布局与展示选项
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VDescription` 新增 `columns`、`layout`、`size`、`bordered`、`title`、`divider`、`hover`、`separator`、`emptyText`、`labelWidth` 和 `align` 属性，`VDescriptionItem` 新增 `span`、`labelWidth`、`align`、`emptyText` 属性，`label` 变为可选。不传这些属性时渲染结果与之前一致，已有用法无需修改。同时修复了横向布局在大屏下内容区留白和长链接撑破单元格的问题。详细文档请参考[描述列表](./api-reference/ui/base-components/description.md)。
