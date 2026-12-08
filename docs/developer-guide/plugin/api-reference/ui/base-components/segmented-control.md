@@ -1,11 +1,11 @@
 ---
 title: VSegmentedControl 分段控件
-description: 使用 VSegmentedControl 在 Halo 插件中实现互斥的分段切换，支持水平与垂直排列、选项内容对齐、xs/sm/md 尺寸、整行宽度、图标选项和禁用状态
+description: 使用 VSegmentedControl 在 Halo 插件中实现互斥的分段切换，支持水平与垂直排列、选项内容对齐、轨道内边距、xs/sm/md 尺寸、整行宽度、图标选项和禁用状态
 ---
 
 分段控件把少量互斥选项放在同一组中，用于切换视图、筛选条件或模式。与选项卡不同，它始终只有一个选中值，视觉上更像一组按钮。
 
-从 2.28.0 开始，`@halo-dev/components` 提供 `VSegmentedControl`。组件基于 Reka UI 的单选组构建，选中项由滑动指示器标出。同一个版本里，组件支持通过 `itemAlign` 对齐每个选项内部的图标与文字，垂直排列时默认左对齐。
+从 2.28.0 开始，`@halo-dev/components` 提供 `VSegmentedControl`。组件基于 Reka UI 的单选组构建，选中项由滑动指示器标出。同一个版本里，组件支持通过 `itemAlign` 对齐每个选项内部的图标与文字，垂直排列时默认左对齐，并可通过 `trackPadding` 调整胶囊与轨道之间的留白。
 
 Halo 控制台的附件库视图切换、仪表盘设计器断点选择、预览弹窗设备切换，以及用户中心的通知筛选已经使用该组件。
 
@@ -211,6 +211,58 @@ const options = [
 </template>
 ```
 
+### 轨道内边距
+
+`trackPadding` 以像素为单位设置轨道四周的内边距，即胶囊与轨道之间的留白。默认值随尺寸变化：`xs` 为 2px、`sm` 为 3px、`md` 为 4px。胶囊高度由轨道高度减去两侧内边距得出，因此调整内边距不会改变控件的外框高度，与 `VButton`、`VTabs` 等控件的高度保持一致。负值按 0 处理。
+
+```vue
+<script lang="ts" setup>
+import { VSegmentedControl } from "@halo-dev/components";
+import { ref } from "vue";
+
+const compact = ref("all");
+const defaultPadding = ref("all");
+const roomy = ref("all");
+
+const options = [
+  { value: "all", label: "全部" },
+  { value: "published", label: "已发布" },
+  { value: "draft", label: "草稿" },
+];
+</script>
+
+<template>
+  <div class="flex flex-col items-start gap-4">
+    <div class="flex items-center gap-3">
+      <span class="w-20 text-xs text-gray-500">2px</span>
+      <VSegmentedControl
+        v-model="compact"
+        aria-label="内容状态（2px 轨道内边距）"
+        :options="options"
+        :track-padding="2"
+      />
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-20 text-xs text-gray-500">默认</span>
+      <VSegmentedControl
+        v-model="defaultPadding"
+        aria-label="内容状态（默认轨道内边距）"
+        :options="options"
+      />
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-20 text-xs text-gray-500">6px</span>
+      <VSegmentedControl
+        v-model="roomy"
+        aria-label="内容状态（6px 轨道内边距）"
+        :options="options"
+        :track-padding="6"
+      />
+    </div>
+  </div>
+</template>
+```
+
 ### 图标选项
 
 选项可以同时显示图标和文字，也可以只显示图标。仅显示图标时必须提供 `ariaLabel`，它会作为无障碍名称，并同时用作悬停提示。
@@ -326,16 +378,17 @@ const options = [
 
 ## Props
 
-| 属性          | 类型                                   | 默认值         | 说明                                                       |
-| ------------- | -------------------------------------- | -------------- | ---------------------------------------------------------- |
-| `modelValue`  | `T`（`string \| number`）              | 无，必填       | 当前选中值，支持 `v-model`                                 |
-| `options`     | `readonly SegmentedControlOption<T>[]` | 无，必填       | 选项列表，至少需要一项                                     |
-| `orientation` | `"horizontal" \| "vertical"`           | `"horizontal"` | 选项排列方向                                               |
-| `size`        | `"xs" \| "sm" \| "md"`                 | `"md"`         | 尺寸，`md` 与 Console 的常规控件高度一致                   |
-| `block`       | `boolean`                              | `false`        | 是否占满父容器宽度，水平排列时选项等分，垂直排列时选项拉伸 |
-| `itemAlign`   | `"start" \| "center" \| "end"`         | 见说明         | 选项内容对齐，垂直排列默认 `start`，水平排列默认 `center`  |
-| `disabled`    | `boolean`                              | `false`        | 是否禁用整个控件                                           |
-| `ariaLabel`   | `string`                               | `undefined`    | 单选组的无障碍名称，建议始终提供                           |
+| 属性           | 类型                                   | 默认值         | 说明                                                                                 |
+| -------------- | -------------------------------------- | -------------- | ------------------------------------------------------------------------------------ |
+| `modelValue`   | `T`（`string \| number`）              | 无，必填       | 当前选中值，支持 `v-model`                                                           |
+| `options`      | `readonly SegmentedControlOption<T>[]` | 无，必填       | 选项列表，至少需要一项                                                               |
+| `orientation`  | `"horizontal" \| "vertical"`           | `"horizontal"` | 选项排列方向                                                                         |
+| `size`         | `"xs" \| "sm" \| "md"`                 | `"md"`         | 尺寸，`md` 与 Console 的常规控件高度一致                                             |
+| `block`        | `boolean`                              | `false`        | 是否占满父容器宽度，水平排列时选项等分，垂直排列时选项拉伸                           |
+| `itemAlign`    | `"start" \| "center" \| "end"`         | 见说明         | 选项内容对齐，垂直排列默认 `start`，水平排列默认 `center`                            |
+| `trackPadding` | `number`                               | 见说明         | 轨道内边距（像素），默认 `xs` 2px、`sm` 3px、`md` 4px，负值按 0 处理，不改变外框高度 |
+| `disabled`     | `boolean`                              | `false`        | 是否禁用整个控件                                                                     |
+| `ariaLabel`    | `string`                               | `undefined`    | 单选组的无障碍名称，建议始终提供                                                     |
 
 ## 选项
 

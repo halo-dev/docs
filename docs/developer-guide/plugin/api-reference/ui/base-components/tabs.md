@@ -61,7 +61,7 @@ const activeId = ref("a");
 
 ### 不同尺寸
 
-`size` 提供 `xs`、`sm`、`md`、`lg`、`xl` 五档，默认 `md`，与 `VButton`、`VSegmentedControl` 等共享控件使用同一套尺寸刻度。标签高度、左右内边距、间距、字号和溢出滚动按钮都会随之变化。`VTabs` 会把 `size` 透传给内部的 `VTabbar`。
+`size` 提供 `xs`、`sm`、`md`、`lg`、`xl` 五档，默认 `md`，与 `VButton`、`VSegmentedControl` 等共享控件使用同一套尺寸刻度。标签高度、左右内边距、间距、字号和溢出滚动按钮都会随之变化。`VTabs` 会把 `size` 透传给内部的 `VTabbar`。同一尺寸下，`default`、`pills`、`outline` 三种样式的标签栏外框高度一致，可以与按钮和分段控件并排对齐；`outline` 的胶囊在轨道四周留出相同的内边距，与 `VSegmentedControl` 的轨道几何一致。
 
 ```vue preview
 <script lang="ts" setup>

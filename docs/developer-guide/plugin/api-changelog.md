@@ -81,6 +81,12 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 默认值随排列方向变化：水平方向的标签栏和分段控件保持居中，`direction="column"` 的标签栏与 `orientation="vertical"` 的分段控件改为左对齐。此前垂直排列的内容居中且两侧留白不均，需要保持原样时显式传入 `item-align="center"`。`centered` 仍然控制整条标签栏在容器中的位置，与 `itemAlign` 相互独立。详细说明请参考[选项卡](./api-reference/ui/base-components/tabs.md)和[分段控件](./api-reference/ui/base-components/segmented-control.md)。
 
+### 选项卡与分段控件的高度对齐，分段控件新增轨道内边距
+
+从 Halo 2.28.0 开始，`VTabbar`、`VTabs` 的三种样式与 `VSegmentedControl` 在每个尺寸下使用相同的外框高度（控件高度加 4px）：`default` 样式补上了标签上方缺失的留白，`outline` 样式与分段控件一样在轨道四周留出相同的内边距，内部胶囊相应变小。依赖旧外框高度的布局会有 2～4px 的位移。
+
+`VSegmentedControl` 同时新增 `trackPadding` 属性，以像素为单位设置轨道内边距，默认值随尺寸为 `xs` 2px、`sm` 3px、`md` 4px，负值按 0 处理。胶囊高度由轨道高度减去两侧内边距得出，调整内边距不会改变控件的外框高度。详细说明请参考[选项卡](./api-reference/ui/base-components/tabs.md)和[分段控件](./api-reference/ui/base-components/segmented-control.md)。
+
 ### 描述列表新增布局与展示选项
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VDescription` 新增 `columns`、`layout`、`size`、`bordered`、`title`、`divider`、`hover`、`separator`、`emptyText`、`labelWidth` 和 `align` 属性，`VDescriptionItem` 新增 `span`、`labelWidth`、`align`、`emptyText` 属性，`label` 变为可选。不传这些属性时渲染结果与之前一致，已有用法无需修改。同时修复了横向布局在大屏下内容区留白和长链接撑破单元格的问题。详细文档请参考[描述列表](./api-reference/ui/base-components/description.md)。
