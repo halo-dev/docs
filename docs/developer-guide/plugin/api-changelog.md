@@ -19,9 +19,13 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ### 标签支持尺寸、语义色与交互状态
 
-从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTag` 新增 `size`（`sm`、`md`、`lg`）、`variant`（`solid`、`soft`），`theme` 新增 `success`、`warning`、`info` 三个取值，并新增 `closable`、`disabled`、`clickable`、`checkable`（配合 `v-model:checked` 或 `defaultChecked`）、`maxWidth`、`title`、`color` 属性。标签改为单行显示，超过 `maxWidth`（默认 `12rem`）或父容器可用宽度时以省略号截断，悬浮被截断的标签时显示完整内容；图标和关闭按钮随尺寸自动缩放，`closable` 提供内置关闭按钮，不再需要手动拼接 `rightIcon`。
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTag` 新增 `size`（`sm`、`md`、`lg`）、`variant`（`solid`、`soft`），`theme` 新增 `success`、`warning`、`info` 三个取值，并新增 `closable`、`disabled`、`clickable`、`checkable`（配合 `v-model:checked` 或 `defaultChecked`）、`maxWidth`、`title`、`color` 属性。标签改为单行显示，超过 `maxWidth`（默认 `12rem`）或父容器可用宽度时以省略号截断，悬浮被截断的标签时显示完整内容；图标和关闭按钮随尺寸自动缩放，`closable` 提供内置关闭按钮，不再需要手动拼接 `rightIcon`。此外新增 `dot` 属性，在标签文字前显示一个跟随标签主题色的状态圆点。
 
 行为变化：默认不再显示手型光标和悬停效果，只有设置了 `clickable` 或 `checkable` 的标签才显示指针、可聚焦并响应 `Enter` 和空格；此前依赖点击标签跳转或筛选的插件需要显式设置 `clickable`。`theme`、`rounded` 和 `rightIcon` 插槽保持不变，`styles` 标记为废弃，请改用原生 `style` 属性或 `color`。同时修正了主色标签的文字对比度。详细说明请参考[标签](./api-reference/ui/base-components/tag.md)。
+
+### 新增徽标组件 VBadge
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 提供 `VBadge`，用于展示计数、短文本、状态点或图标徽标。不传默认插槽时独立显示，传入默认插槽时叠加在被包裹元素的右上角，适合放在头像、按钮或图标上。`count` 大于 `max`（默认 `99`）时显示为 `99+`，完整数值保留给读屏软件；计数为 `0` 时默认隐藏，`showZero` 可以强制显示。`color` 支持 `primary`、`neutral`、`success`、`warning`、`info`、`danger`，`variant` 支持 `solid`、`soft`、`outline`，`size` 支持 `xs`、`sm`、`md`，另有 `dot`、`rounded` 和叠加场景使用的 `ring`。`VTabbar` 和 `VSegmentedControl` 的 `badge` 字段类型与用法保持不变，只是渲染改为使用该组件。详细说明请参考[徽标](./api-reference/ui/base-components/badge.md)。
 
 ### VModal 新增关闭控制、无障碍名称与 CSS 尺寸
 

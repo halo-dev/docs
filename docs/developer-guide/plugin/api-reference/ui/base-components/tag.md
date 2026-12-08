@@ -250,6 +250,24 @@ import {
 </template>
 ```
 
+### 状态点
+
+从 2.28.0 开始，`dot` 在标签文字前显示一个小圆点，颜色跟随标签的主题（`theme` 或 `color`），尺寸随 `size` 变化，适合「状态 + 文字」的紧凑标记。
+
+```vue
+<script lang="ts" setup>
+import { VSpace, VTag } from "@halo-dev/components";
+</script>
+
+<template>
+  <VSpace>
+    <VTag dot theme="success">运行中</VTag>
+    <VTag dot theme="warning">待审核</VTag>
+    <VTag dot variant="soft" theme="danger">已停止</VTag>
+  </VSpace>
+</template>
+```
+
 ### 自定义颜色
 
 从 2.28.0 开始，`color` 直接设置背景色，文字颜色按背景亮度自动选择黑或白，浅色和深色背景都能保持可读。无法从取色值计算亮度时退回到 CSS `contrast-color()`。
@@ -283,6 +301,7 @@ import { VSpace, VTag } from "@halo-dev/components";
 | `variant`        | `"solid" \| "soft"`                                                                     | `"solid"`   | 实心背景或浅色背景，从 2.28.0 开始支持                               |
 | `size`           | `"sm" \| "md" \| "lg"`                                                                  | `"sm"`      | 尺寸，图标与关闭按钮随之缩放，从 2.28.0 开始支持                     |
 | `rounded`        | `boolean`                                                                               | `false`     | 是否显示为圆角标签                                                   |
+| `dot`            | `boolean`                                                                               | `false`     | 是否在文字前显示状态圆点，从 2.28.0 开始支持                         |
 | `closable`       | `boolean`                                                                               | `false`     | 是否显示内置关闭按钮，从 2.28.0 开始支持                             |
 | `clickable`      | `boolean`                                                                               | `false`     | 是否显示为可点击标签，从 2.28.0 开始支持                             |
 | `checkable`      | `boolean`                                                                               | `false`     | 是否可在点击时切换选中状态，从 2.28.0 开始支持                       |
