@@ -41,6 +41,7 @@ import { VButton } from "@halo-dev/components";
 | [页头 VPageHeader](./header.md)           | 页面标题与操作区域                 |
 | [页面外壳 VPageShell](./page-shell.md)    | 统一的页头、页面边距与全高布局     |
 | [标签 VTag](./tag.md)                     | 状态或分类标记                     |
+| [徽标 VBadge](./badge.md)                 | 计数、文本、状态点与图标徽标       |
 | [状态点 VStatusDot](./status.md)          | 表示运行状态的小圆点               |
 | [头像 VAvatar](./avatar.md)               | 用户或应用头像，支持头像组         |
 | [空状态 VEmpty](./empty.md)               | 无数据时的占位提示                 |
