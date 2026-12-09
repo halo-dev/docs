@@ -1,16 +1,16 @@
 ---
 title: VFilterDropdown 筛选下拉
-description: 使用 VFilterDropdown 和 VFilterDropdownGroup 在 Halo 插件中构建列表筛选栏，支持本地与远程搜索、分组、树形选项、滚动加载和一键清空
+description: 使用 VFilterDropdown 在 Halo 插件中构建列表页的下拉筛选，支持本地与远程搜索、分组、树形选项和滚动加载，并可与 VFilterBar 组成筛选栏
 ---
 
-筛选下拉用于列表页的筛选栏，点击触发器后在面板中选择筛选项。`VFilterDropdown` 支持本地搜索、远程搜索、分组、树形选项和滚动加载，`VFilterDropdownGroup` 用于组合多个筛选下拉，并提供一键清空。
+筛选下拉用于列表页的筛选栏，点击触发器后在面板中选择筛选项。`VFilterDropdown` 支持本地搜索、远程搜索、分组、树形选项和滚动加载。把多个筛选下拉放进 [VFilterBar](./filter-bar.md)，可以共享一键清除，并在窄屏自动收纳为统一筛选面板。
 
 **引入版本**：2.28.0
 
 ## 引入
 
 ```ts
-import { VFilterDropdown, VFilterDropdownGroup } from "@halo-dev/components";
+import { VFilterDropdown } from "@halo-dev/components";
 ```
 
 ## 示例
@@ -36,13 +36,13 @@ const options = [
 </template>
 ```
 
-未选择时触发器显示 `状态`，选择后显示 `状态：已发布`。再次选择已选中的选项会清除选择。
+未选择时触发器只显示 `状态`，选择后标签后面以胶囊样式显示 `已发布`。再次选择已选中的选项会清除选择，可以通过 `deselectable` 关闭这个行为。
 
 ### 清除选项与一键清空
 
-```vue preview
+```vue
 <script lang="ts" setup>
-import { VFilterDropdown, VFilterDropdownGroup } from "@halo-dev/components";
+import { VFilterBar, VFilterDropdown } from "@halo-dev/components";
 import { ref } from "vue";
 
 const status = ref<string>();
@@ -50,7 +50,7 @@ const sort = ref<string>();
 </script>
 
 <template>
-  <VFilterDropdownGroup clear-label="清除筛选">
+  <VFilterBar clear-label="清除筛选">
     <VFilterDropdown
       v-model="status"
       label="状态"
@@ -71,22 +71,50 @@ const sort = ref<string>();
         { label: '创建时间升序', value: 'metadata.creationTimestamp,asc' },
       ]"
     />
-  </VFilterDropdownGroup>
+  </VFilterBar>
 </template>
 ```
 
-启用 `showClearOption` 后，面板顶部会出现清除选项，选择它会将值置为 `undefined`；未选择时触发器会显示清除选项的文字，例如 `状态：全部`。`VFilterDropdownGroup` 会自动感知组内筛选下拉的状态，在有筛选条件时显示清除按钮，点击后清除组内所有筛选下拉，并触发 `clear` 事件。
+启用 `showClearOption` 后，面板顶部会出现清除选项，选择它会将值置为 `undefined`。`VFilterBar` 会自动感知内部筛选下拉的状态，在有筛选条件时显示清除按钮，点击后清除所有筛选下拉，并触发 `clear` 事件；清除按钮、窄屏收纳等行为见[筛选栏](./filter-bar.md)。
 
-如果页面中还有不属于 `VFilterDropdown` 的筛选控件，可以通过 `hasExternalFilters` 让组把它们也计入筛选状态，并在 `clear` 事件中重置这些控件：
+如果页面中还有不属于 `VFilterDropdown` 的筛选控件，可以通过筛选栏的 `hasExternalFilters` 把它们的值也计入筛选状态，并在 `clear` 事件中重置这些控件：
 
 ```vue
-<VFilterDropdownGroup
+<VFilterBar
   :has-external-filters="!!selectedUser"
   @clear="selectedUser = undefined"
 >
   <!-- 筛选下拉 -->
-</VFilterDropdownGroup>
+</VFilterBar>
 ```
+
+### 在筛选栏中使用
+
+`VFilterDropdown` 放进 `VFilterBar` 后自动注册为筛选栏的一项，不需要额外配置：
+
+```vue
+<script lang="ts" setup>
+import { VFilterBar, VFilterDropdown } from "@halo-dev/components";
+import { ref } from "vue";
+
+const status = ref<string>();
+</script>
+
+<template>
+  <VFilterBar>
+    <VFilterDropdown
+      v-model="status"
+      label="状态"
+      :options="[
+        { label: '已发布', value: 'published' },
+        { label: '草稿', value: 'draft' },
+      ]"
+    />
+  </VFilterBar>
+</template>
+```
+
+此时触发器改为紧凑样式，`variant` 被忽略；宽度小于 1024px 时行内触发器隐藏，改由筛选栏的统一面板展示该筛选项。触发器自带无障碍名称，格式为「标签 + 当前值」，设置 `ariaLabel` 只在筛选栏外生效。
 
 ### 搜索、分组与树形选项
 
@@ -272,26 +300,28 @@ const options = [
 
 ## VFilterDropdown Props
 
-| 属性                | 类型                          | 默认值           | 说明                                                             |
-| ------------------- | ----------------------------- | ---------------- | ---------------------------------------------------------------- |
-| `label`             | `string`                      | 无，必填         | 触发器上的文字                                                   |
-| `modelValue`        | `string \| number \| boolean` | `undefined`      | 当前选中的值，支持 `v-model`                                     |
-| `options`           | `FilterDropdownItem[]`        | `[]`             | 面板中的选项，支持选项和分组                                     |
-| `title`             | `string`                      | -                | 面板顶部的标题                                                   |
-| `searchable`        | `boolean`                     | `false`          | 显示搜索框并在本地过滤选项                                       |
-| `remoteSearch`      | `boolean`                     | `false`          | 不在本地过滤，输入时防抖触发 `search` 事件                       |
-| `searchPlaceholder` | `string`                      | `undefined`      | 搜索框占位文字，未设置时使用组件库内置文案                       |
-| `searchDelay`       | `number`                      | `300`            | `search` 事件的防抖延迟，单位毫秒                                |
-| `emptyText`         | `string`                      | `undefined`      | 无选项时的提示文字，未设置时使用组件库内置文案                   |
-| `loading`           | `boolean`                     | `false`          | 是否正在加载选项，配合 `hasMore` 使用                            |
-| `hasMore`           | `boolean`                     | `false`          | 是否还有更多选项，为 `true` 时滚动到底部会触发 `load-more`       |
-| `disabled`          | `boolean`                     | `false`          | 是否禁用                                                         |
-| `showClearOption`   | `boolean`                     | `false`          | 在面板顶部显示清除选项                                           |
-| `clearLabel`        | `string`                      | `undefined`      | 清除选项的文字，未设置时使用组件库内置文案                       |
-| `selectedLabel`     | `string`                      | -                | 选中项不在 `options` 中时，触发器显示的文字                      |
-| `placement`         | `VDropdownPlacement`          | `"bottom-start"` | 面板出现的位置，可选值参考 [VDropdown](./dropdown.md)            |
-| `panelWidth`        | `string`                      | -                | 面板宽度，例如 `20rem`；默认根据内容在 12rem 到 20rem 之间自适应 |
-| `variant`           | `"default" \| "outline"`      | `"default"`      | 触发器的样式                                                     |
+| 属性                | 类型                                | 默认值           | 说明                                                               |
+| ------------------- | ----------------------------------- | ---------------- | ------------------------------------------------------------------ |
+| `label`             | `string`                            | 无，必填         | 触发器上的文字                                                     |
+| `modelValue`        | `string \| number \| boolean`       | `undefined`      | 当前选中的值，支持 `v-model`                                       |
+| `options`           | `FilterDropdownItem[]`              | `[]`             | 面板中的选项，支持选项和分组                                       |
+| `title`             | `string`                            | -                | 面板顶部的标题                                                     |
+| `searchable`        | `boolean`                           | `false`          | 显示搜索框并在本地过滤选项                                         |
+| `remoteSearch`      | `boolean`                           | `false`          | 不在本地过滤，输入时防抖触发 `search` 事件                         |
+| `searchPlaceholder` | `string`                            | `undefined`      | 搜索框占位文字，未设置时使用组件库内置文案                         |
+| `searchDelay`       | `number`                            | `300`            | `search` 事件的防抖延迟，单位毫秒                                  |
+| `emptyText`         | `string`                            | `undefined`      | 无选项时的提示文字，未设置时使用组件库内置文案                     |
+| `loading`           | `boolean`                           | `false`          | 是否正在加载选项，配合 `hasMore` 使用                              |
+| `hasMore`           | `boolean`                           | `false`          | 是否还有更多选项，为 `true` 时滚动到底部会触发 `load-more`         |
+| `disabled`          | `boolean`                           | `false`          | 是否禁用                                                           |
+| `showClearOption`   | `boolean`                           | `false`          | 在面板顶部显示清除选项                                             |
+| `clearLabel`        | `string`                            | `undefined`      | 清除选项的文字，未设置时使用组件库内置文案                         |
+| `selectedLabel`     | `string`                            | -                | 选中项不在 `options` 中时，触发器显示的文字                        |
+| `ariaLabel`         | `string`                            | `undefined`      | 触发器的无障碍名称；在筛选栏外默认使用可见文字，在筛选栏内自动生成 |
+| `placement`         | `VDropdownPlacement`                | `"bottom-start"` | 面板出现的位置，可选值参考 [VDropdown](./dropdown.md)              |
+| `panelWidth`        | `string`                            | -                | 面板宽度，例如 `20rem`；默认根据内容在 12rem 到 20rem 之间自适应   |
+| `variant`           | `"default" \| "outline" \| "plain"` | `"default"`      | 触发器的样式；在筛选栏内被忽略                                     |
+| `deselectable`      | `boolean`                           | `true`           | 再次选择已选中的选项时是否清除选择                                 |
 
 ## VFilterDropdown 事件
 
@@ -320,35 +350,7 @@ const options = [
 | `show()` | 手动展开面板 |
 | `hide()` | 手动收起面板 |
 
-## VFilterDropdownGroup Props
-
-| 属性                 | 类型                           | 默认值      | 说明                                             |
-| -------------------- | ------------------------------ | ----------- | ------------------------------------------------ |
-| `clearLabel`         | `string`                       | `undefined` | 清除按钮的无障碍标签，未设置时使用组件库内置文案 |
-| `hasExternalFilters` | `boolean`                      | `false`     | 组外是否有生效的筛选条件                         |
-| `spacing`            | `"xs" \| "sm" \| "md" \| "lg"` | `"sm"`      | 筛选组件之间的间距                               |
-
-## VFilterDropdownGroup 事件
-
-| 事件    | 参数 | 说明                                                                             |
-| ------- | ---- | -------------------------------------------------------------------------------- |
-| `clear` | -    | 清除完成后触发，无论清除的是组内筛选下拉还是调用方处理的外部筛选，都会触发此事件 |
-
-## VFilterDropdownGroup 插槽
-
-| 插槽      | 参数                  | 说明           |
-| --------- | --------------------- | -------------- |
-| `default` | -                     | 筛选下拉       |
-| `clear`   | `clear`、`hasFilters` | 自定义清除按钮 |
-
-## VFilterDropdownGroup 暴露的属性与方法
-
-通过模板引用访问：
-
-| 属性/方法    | 说明                 |
-| ------------ | -------------------- |
-| `hasFilters` | 是否有生效的筛选条件 |
-| `clearAll()` | 清除组内所有筛选下拉 |
+多个筛选下拉需要共享一键清除和窄屏收纳时，把它们放进 [VFilterBar](./filter-bar.md)。
 
 ## 选项结构
 

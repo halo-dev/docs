@@ -20,6 +20,8 @@
   "pagination",
   "dropdown",
   "filter-dropdown",
+  "filter-bar",
+  "list-toolbar",
   "date-picker",
   "modal",
   "dialog",
