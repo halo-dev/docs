@@ -21,6 +21,12 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 `VAvatar` 和 `VSegmentedControl` 的 `size` 同步扩展到 `xl`（`VSegmentedControl` 同时新增 `lg`）。详细说明请参考[按钮](./api-reference/ui/base-components/button.md)、[标签](./api-reference/ui/base-components/tag.md)、[提示](./api-reference/ui/base-components/alert.md)、[头像](./api-reference/ui/base-components/avatar.md)和[分段控制器](./api-reference/ui/base-components/segmented-control.md)。
 
+### 提示组件改为柔和底色外观并新增描边变体
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VAlert` 新增 `variant`（`soft`、`outline`），默认 `soft`：使用对应语义色的浅色背景，不再显示整圈边框；`outline` 使用常规背景加 1px 语义色描边，适合需要与页面内容区分、但又不希望过重的提示。同时调整了图标尺寸、标题与描述的层级关系以及操作区间距，关闭按钮由 `div[role="button"]` 改为原生 `<button>`，并带有可见的键盘焦点环。
+
+行为变化：默认外观由带边框的提示块变为无边框的柔和底色，依赖旧边框或内部结构的自定义样式需要调整；属性、插槽和 `close` 事件保持兼容，`type` 仍可用，同时传入时 `color` 优先。详细说明请参考[提示](./api-reference/ui/base-components/alert.md)。
+
 ### 表单定义 > `array` 组件支持折叠面板模式
 
 从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，用于选择条目子表单的展示方式：默认值 `modal` 保持原有行为，点击条目打开弹窗编辑；设为 `accordion` 时改为在当前表单中以内联折叠面板逐个展开条目，支持拖拽排序、新增、编辑、取消和删除，校验信息显示在展开的条目内。两种模式的数据结构和校验规则一致，未设置该参数的表单不受影响。详细说明请参考[表单定义#array](../form-schema.md#array)。

@@ -1,11 +1,13 @@
 ---
 title: VAlert 提示
-description: 使用 VAlert 在 Halo 插件页面中展示成功、信息、警告和错误等提示信息，支持关闭、自定义图标和操作按钮
+description: 使用 VAlert 在 Halo 插件页面中展示成功、信息、警告和错误等提示信息，提供柔和与描边两种外观，支持关闭、自定义图标和操作按钮
 ---
 
 `VAlert` 用于在页面内展示需要用户注意的信息，提供比 Toast 更持久、比 Dialog 更轻量的提示方式。
 
 从 2.28.0 开始，`VAlert` 使用 `color` 表示语义颜色，接受 `primary`、`neutral`、`danger`、`success`、`warning` 和 `info`，不设置时使用 `neutral`。原有的 `type` 继续有效，计划在 2.31 移除，开发模式下使用会输出警告。
+
+同一版本起，提示默认使用柔和底色外观（`variant="soft"`），即对应语义色的浅色背景，不再显示整圈边框；设置 `variant="outline"` 可改为常规背景加 1px 语义色描边。
 
 ## 引入
 
@@ -73,6 +75,28 @@ import { VAlert, VSpace } from "@halo-dev/components";
 </template>
 ```
 
+### 外观变体
+
+`variant` 控制提示的视觉强度，默认为 `soft`：
+
+```vue
+<template>
+  <VSpace direction="column" align="stretch">
+    <VAlert
+      color="info"
+      title="默认外观"
+      description="使用对应语义色的浅色背景，适合页面内的常规提示。"
+    />
+    <VAlert
+      color="info"
+      variant="outline"
+      title="描边外观"
+      description="常规背景加一圈细描边，适合需要强调边界的内容。"
+    />
+  </VSpace>
+</template>
+```
+
 ### 带操作按钮
 
 ```vue preview
@@ -135,13 +159,14 @@ const visible = ref(true);
 
 ## Props
 
-| 属性          | 类型                                                                     | 默认值      | 说明                                                                                                 |
-| ------------- | ------------------------------------------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------- |
-| `color`       | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"` | `"neutral"` | 语义颜色，决定图标和配色，从 Halo 2.28.0 开始支持                                                    |
-| `type`        | `"default" \| "success" \| "info" \| "warning" \| "error"`               | `undefined` | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 映射为 `neutral`，`error` 映射为 `danger` |
-| `title`       | `string`                                                                 | `""`        | 标题                                                                                                 |
-| `description` | `string`                                                                 | `""`        | 描述内容                                                                                             |
-| `closable`    | `boolean`                                                                | `true`      | 是否显示关闭按钮                                                                                     |
+| 属性          | 类型                                                                     | 默认值      | 说明                                                                                                    |
+| ------------- | ------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------- |
+| `color`       | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"` | `"neutral"` | 语义颜色，决定图标和配色，从 Halo 2.28.0 开始支持                                                       |
+| `type`        | `"default" \| "success" \| "info" \| "warning" \| "error"`               | `undefined` | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 映射为 `neutral`，`error` 映射为 `danger`    |
+| `variant`     | `"soft" \| "outline"`                                                    | `"soft"`    | 外观强度：`soft` 使用语义色的浅色背景，`outline` 使用常规背景加 1px 语义色描边，从 Halo 2.28.0 开始支持 |
+| `title`       | `string`                                                                 | `""`        | 标题                                                                                                    |
+| `description` | `string`                                                                 | `""`        | 描述内容                                                                                                |
+| `closable`    | `boolean`                                                                | `true`      | 是否显示关闭按钮                                                                                        |
 
 ## Emits
 
