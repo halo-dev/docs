@@ -5,6 +5,12 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 新增批量操作栏组件 VActionBar
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 提供 `VActionBar`，用于在选中列表条目后显示悬浮在页面底部的批量操作栏。默认插槽放置操作按钮，`count` 和 `allSelected` 控制左侧的选中数量与全选切换，`summary` 插槽可以替换左侧内容；`close` 事件在点击关闭按钮或按 `Escape` 时触发，`toggle-select-all` 在全选切换时触发。`teleportTo` 可以改变挂载目标，列表位于弹窗内时指向弹窗内容即可让操作栏留在该弹窗的焦点范围内，此时 `contained` 默认为 `true`；`hideOnModal` 控制有弹窗打开时是否隐藏操作栏。
+
+`VListToolbar` 同时新增 `batchActionsPlacement` 与 `actionBarTeleportTo` 属性，以及 `clear-selection` 事件：把 `batchActionsPlacement` 设为 `action-bar` 后，选中条目时保留搜索和筛选，批量操作改为显示在 `VActionBar` 中。`ListToolbarAction` 新增 `variant` 和 `icon` 字段。默认值仍为 `inline`，原有用法不需要修改。详细说明请参考[批量操作栏](./api-reference/ui/base-components/action-bar.md)和[列表工具栏](./api-reference/ui/base-components/list-toolbar.md)。
+
 ### UI 路由菜单支持手动展开子菜单
 
 从 Halo 2.28.0 开始，插件路由的 `meta.menu` 新增 `manualExpand` 字段，用于让单击菜单项时只跳转、不展开子菜单。设置为 `true` 时，单击菜单项会跳转到该菜单项自身的页面，不会展开或收起子菜单，子菜单可以通过右侧的展开按钮或双击菜单项标题切换；进入其子路由时子菜单仍会自动展开。默认值为 `false`，未设置该字段的菜单保持原有行为。详细说明请参考[路由定义](./api-reference/ui/route.md)。
