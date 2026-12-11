@@ -1,11 +1,13 @@
 ---
 title: VTabs 选项卡
-description: 使用 VTabs、VTabItem 和 VTabbar 在 Halo 插件中切换不同内容区域，支持多种样式、尺寸、排列方向、图标徽标、禁用状态、持久化面板、贴边全宽与居中、等宽布局
+description: 使用 VTabs、VTabItem 和 VTabbar 在 Halo 插件中切换不同内容区域，支持多种样式、尺寸、排列方向、选项内容对齐、图标徽标、禁用状态、持久化面板、贴边全宽与居中、等宽布局
 ---
 
 选项卡用于在同一区域切换不同的内容。`VTabs` 组合 `VTabItem` 使用，`VTabbar` 则适合只需要标签栏的场景。
 
 从 2.28.0 开始，这三个组件新增了图标、徽标、禁用状态、持久化面板、贴边全宽形态、`size` 尺寸以及居中、等宽布局，并补齐了键盘交互与溢出滚动，已有用法不需要修改。同一个版本里，标签栏样式属性统一为 `variant`，原来的 `type` 标记为弃用但仍保持兼容，计划在 2.31 移除；同时传入两者时以 `variant` 为准，继续使用 `type` 会让控制台输出弃用提示。
+
+同一个版本里，`VTabs` 与 `VTabbar` 新增 `itemAlign` 属性，用于对齐每个标签内部的图标、文字和徽标。垂直排列（`direction="column"`）的标签默认改为左对齐，水平排列仍然居中；需要保留垂直居中的外观时显式传入 `item-align="center"`。
 
 ## 引入
 
@@ -59,7 +61,7 @@ const activeId = ref("a");
 
 ### 不同尺寸
 
-`size` 提供 `xs`、`sm`、`md`、`lg`、`xl` 五档，默认 `md`，与 `VButton`、`VSegmentedControl` 等共享控件使用同一套尺寸刻度。标签高度、左右内边距、间距、字号和溢出滚动按钮都会随之变化。`VTabs` 会把 `size` 透传给内部的 `VTabbar`。
+`size` 提供 `xs`、`sm`、`md`、`lg`、`xl` 五档，默认 `md`，与 `VButton`、`VSegmentedControl` 等共享控件使用同一套尺寸刻度。标签高度、左右内边距、间距、字号和溢出滚动按钮都会随之变化。`VTabs` 会把 `size` 透传给内部的 `VTabbar`。同一尺寸下，`default`、`pills`、`outline` 三种样式的标签栏外框高度一致，可以与按钮和分段控件并排对齐；`outline` 的胶囊在轨道四周留出相同的内边距，与 `VSegmentedControl` 的轨道几何一致。
 
 ```vue preview
 <script lang="ts" setup>
@@ -146,6 +148,47 @@ const activeId = ref("general");
     <VTabItem id="general" label="基本设置">基本设置内容</VTabItem>
     <VTabItem id="advanced" label="高级设置">高级设置内容</VTabItem>
   </VTabs>
+</template>
+```
+
+### 选项内容对齐
+
+`itemAlign` 控制每个标签内部图标、文字和徽标的对齐方式，可选 `start`、`center`、`end`。默认值随排列方向变化：水平排列（`direction="row"`，默认）居中，垂直排列左对齐，避免垂直标签在较宽的标签栏里内容居中、两侧留白不均。`centered` 控制的是整条标签栏在容器中的位置，与 `itemAlign` 相互独立，两者可以同时使用。`VTabs` 会把 `itemAlign` 透传给内部的 `VTabbar`。
+
+```vue
+<script lang="ts" setup>
+import { ref } from "vue";
+import { VTabbar } from "@halo-dev/components";
+
+const activeId = ref("general");
+
+const items = [
+  { id: "general", label: "基本设置" },
+  { id: "seo", label: "SEO 设置" },
+];
+</script>
+
+<template>
+  <div class="flex flex-wrap items-start gap-6">
+    <div class="w-48 space-y-2">
+      <span class="text-xs text-gray-500">start</span>
+      <VTabbar
+        v-model:active-id="activeId"
+        :items="items"
+        direction="column"
+        item-align="start"
+      />
+    </div>
+    <div class="w-48 space-y-2">
+      <span class="text-xs text-gray-500">end</span>
+      <VTabbar
+        v-model:active-id="activeId"
+        :items="items"
+        direction="column"
+        item-align="end"
+      />
+    </div>
+  </div>
 </template>
 ```
 
@@ -317,17 +360,18 @@ const items = [
 
 ## VTabs Props
 
-| 属性        | 类型                                   | 默认值      | 说明                                           |
-| ----------- | -------------------------------------- | ----------- | ---------------------------------------------- |
-| `activeId`  | `number \| string`                     | `undefined` | 当前选中的标签 ID，支持 `v-model:active-id`    |
-| `variant`   | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                     |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 尺寸，透传给内部的 `VTabbar`                   |
-| `direction` | `"row" \| "column"`                    | `"row"`     | 标签栏排列方向                                 |
-| `idKey`     | `string`                               | `"id"`      | 从 `VTabItem` 中读取 ID 的属性名               |
-| `labelKey`  | `string`                               | `"label"`   | 从 `VTabItem` 中读取标签文字的属性名           |
-| `flush`     | `boolean`                              | `false`     | 贴边全宽形态，透传给内部的 `VTabbar`           |
-| `centered`  | `boolean`                              | `false`     | 标签未填满标签栏时居中，透传给内部的 `VTabbar` |
-| `stretch`   | `boolean`                              | `false`     | 标签等宽占满整行，透传给内部的 `VTabbar`       |
+| 属性        | 类型                                   | 默认值      | 说明                                                      |
+| ----------- | -------------------------------------- | ----------- | --------------------------------------------------------- |
+| `activeId`  | `number \| string`                     | `undefined` | 当前选中的标签 ID，支持 `v-model:active-id`               |
+| `variant`   | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                                |
+| `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 尺寸，透传给内部的 `VTabbar`                              |
+| `direction` | `"row" \| "column"`                    | `"row"`     | 标签栏排列方向                                            |
+| `itemAlign` | `"start" \| "center" \| "end"`         | 见说明      | 标签内容对齐，垂直排列默认 `start`，水平排列默认 `center` |
+| `idKey`     | `string`                               | `"id"`      | 从 `VTabItem` 中读取 ID 的属性名                          |
+| `labelKey`  | `string`                               | `"label"`   | 从 `VTabItem` 中读取标签文字的属性名                      |
+| `flush`     | `boolean`                              | `false`     | 贴边全宽形态，透传给内部的 `VTabbar`                      |
+| `centered`  | `boolean`                              | `false`     | 标签未填满标签栏时居中，透传给内部的 `VTabbar`            |
+| `stretch`   | `boolean`                              | `false`     | 标签等宽占满整行，透传给内部的 `VTabbar`                  |
 
 ## VTabItem Props
 
@@ -343,18 +387,19 @@ const items = [
 
 ## VTabbar Props
 
-| 属性        | 类型                                   | 默认值      | 说明                                        |
-| ----------- | -------------------------------------- | ----------- | ------------------------------------------- |
-| `activeId`  | `number \| string`                     | `undefined` | 当前选中的标签 ID，支持 `v-model:active-id` |
-| `items`     | `TabbarItem[]`                         | `undefined` | 标签数据，字段见下方说明                    |
-| `variant`   | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                  |
-| `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 尺寸，标签高度、内边距与字号随之变化        |
-| `direction` | `"row" \| "column"`                    | `"row"`     | 标签栏排列方向                              |
-| `idKey`     | `string`                               | `"id"`      | 读取 ID 的属性名                            |
-| `labelKey`  | `string`                               | `"label"`   | 读取标签文字的属性名                        |
-| `flush`     | `boolean`                              | `false`     | 贴边全宽形态，自行处理顶部圆角与内边距      |
-| `centered`  | `boolean`                              | `false`     | 标签未填满标签栏时居中                      |
-| `stretch`   | `boolean`                              | `false`     | 标签等宽占满整行，文字过长时省略            |
+| 属性        | 类型                                   | 默认值      | 说明                                                      |
+| ----------- | -------------------------------------- | ----------- | --------------------------------------------------------- |
+| `activeId`  | `number \| string`                     | `undefined` | 当前选中的标签 ID，支持 `v-model:active-id`               |
+| `items`     | `TabbarItem[]`                         | `undefined` | 标签数据，字段见下方说明                                  |
+| `variant`   | `"default" \| "pills" \| "outline"`    | `"default"` | 标签栏样式                                                |
+| `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 尺寸，标签高度、内边距与字号随之变化                      |
+| `direction` | `"row" \| "column"`                    | `"row"`     | 标签栏排列方向                                            |
+| `itemAlign` | `"start" \| "center" \| "end"`         | 见说明      | 标签内容对齐，垂直排列默认 `start`，水平排列默认 `center` |
+| `idKey`     | `string`                               | `"id"`      | 读取 ID 的属性名                                          |
+| `labelKey`  | `string`                               | `"label"`   | 读取标签文字的属性名                                      |
+| `flush`     | `boolean`                              | `false`     | 贴边全宽形态，自行处理顶部圆角与内边距                    |
+| `centered`  | `boolean`                              | `false`     | 标签未填满标签栏时居中                                    |
+| `stretch`   | `boolean`                              | `false`     | 标签等宽占满整行，文字过长时省略                          |
 
 `TabbarItem` 常用的字段有 `id`、`label`、`icon`、`badge`、`disabled` 和 `ariaLabel`，含义与 `VTabItem` 的同名属性一致；`id` 与 `label` 之外的字段都可以省略。
 
