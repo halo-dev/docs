@@ -68,6 +68,7 @@ Halo 会自动为插件加载的资源添加 `plugin.halo.run/plugin-name` 标�
 | `--ui-color-border`、`--ui-color-input`、`--ui-color-ring`                         | 边框、输入框和焦点环                                 |
 | `--ui-color-primary`、`--ui-color-primary-foreground`                              | 品牌主色及其前景色                                   |
 | `--ui-color-danger`、`--ui-color-success`、`--ui-color-warning`、`--ui-color-info` | 状态色，每个状态色都需要同时提供对应的 `-foreground` |
+| `--ui-opacity-disabled`                                                            | 禁用控件的统一不透明度，默认 `0.5`                   |
 
 修改状态色时，需要同时设置它的 `-foreground`，否则文字或图标可能无法在背景上保持可读。主题可以覆盖圆角、字体、阴影等非颜色变量，但不应覆盖结构性变量，例如页面内边距。
 
