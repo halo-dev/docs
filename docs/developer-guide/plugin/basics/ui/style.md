@@ -142,14 +142,19 @@ export default defineConfig({
 
 Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 
-| 分组     | 工具类示例                                           |
-| -------- | ---------------------------------------------------- |
-| 控件尺寸 | `h-control-md`、`px-control-x-md`、`text-control-md` |
-| 控件图标 | `size-control-icon-md`                               |
-| 标签尺寸 | `h-tag-md`、`px-tag-x-md`、`text-tag-md`             |
-| 标签图标 | `size-tag-icon-md`                                   |
+| 分组       | 工具类示例                                           |
+| ---------- | ---------------------------------------------------- |
+| 控件尺寸   | `h-control-md`、`px-control-x-md`、`text-control-md` |
+| 控件图标   | `size-control-icon-md`                               |
+| 控件间距   | `gap-control-gap-md`                                 |
+| 标签尺寸   | `h-tag-md`、`px-tag-x-md`、`text-tag-md`             |
+| 标签图标   | `size-tag-icon-md`                                   |
+| 标签间距   | `gap-tag-gap-md`                                     |
+| 页面内边距 | `px-page-inline`、`py-page-block`                    |
 
-`text-control-*` 和 `text-tag-*` 已经包含对应的行高，不需要再写 `leading-*`。页面的普通间距继续使用 Tailwind 默认的 4 像素刻度。不要在组件里写死 `h-9`、`px-3` 这类与控件尺寸相关的值。
+`text-control-*` 和 `text-tag-*` 已经包含对应的行高，不需要再写 `leading-*`。控件和标签的图标与文字间距使用 `gap-control-gap-*`、`gap-tag-gap-*`，页面外壳的横向和纵向内边距使用 `px-page-inline`、`py-page-block`。页面内边距跟随响应式变量，同一个类在紧凑和常规断点下都会生效。页面的普通间距继续使用 Tailwind 默认的 4 像素刻度。不要在组件里写死 `h-9`、`px-3` 这类与控件尺寸相关的值。
+
+禁用态统一使用 `disabled:opacity-disabled`，默认不透明度为 `0.5`，不要再用 `opacity-40` 到 `opacity-70` 这类临时取值；主题可以覆盖 `--ui-opacity-disabled` 统一调整所有禁用控件。
 
 ## 圆角
 
@@ -177,7 +182,7 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 }
 ```
 
-覆盖可以放在任意容器上，Tailwind 工具类在使用处计算派生颜色，因此容器内的 `bg-primary-soft`、`text-primary-strong` 会一起变化。覆盖状态色时要同时提供对应的前景色，例如 `--ui-color-primary` 与 `--ui-color-primary-foreground`，否则文字和背景可能失去对比度。
+覆盖可以放在任意容器上，Tailwind 工具类在使用处计算派生颜色，因此容器内的 `bg-primary-soft`、`text-primary-strong` 会一起变化。焦点环 `--ui-color-ring` 从 `--ui-color-primary-strong` 派生，主色变化后焦点环也会跟着变化，并保持和表面至少 3:1 的对比度。覆盖状态色时要同时提供对应的前景色，例如 `--ui-color-primary` 与 `--ui-color-primary-foreground`，否则文字和背景可能失去对比度。
 
 圆角的计算方式与颜色不同：`--ui-radius-*` 在声明 `--ui-radius` 的位置一次性算好。容器内只设置 `--ui-radius` 时，只有 `rounded-base` 会变化，继承来的 `rounded-sm`、`rounded-lg` 等仍是原值。需要整体调整圆角时在 `:root` 上覆盖：
 
@@ -191,7 +196,7 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 
 只覆盖 `--ui-color-*`、`--ui-radius-*`、`--ui-font-*` 等语义变量。以 `--v-` 开头的是组件内部状态变量，不属于主题接口。
 
-`:root` 上原有的 `gray`、`green`、`red` 等灰阶和调色板工具类（如 `text-gray-500`、`bg-gray-50`）是 2.28 的兼容层，会跟随主题，但后续版本会移除。已有插件可以继续使用，新代码请改用语义化名称。
+2.28 开发期间曾短暂提供一套跟随主题的 `gray`、`green`、`red` 等灰阶和调色板别名，但它们在 2.28.0 发布前已经被移除。现在 `text-gray-500`、`bg-gray-50` 等工具类回退到 Tailwind 自带的静态调色板，和 2.27 一样不会跟随主题，不要再用它们表达主题色。需要跟随外观和主题的颜色时，使用 `bg-surface-muted`、`text-foreground-secondary`、`bg-primary-soft` 这类语义化工具类。
 
 ## 外观与控制台主题
 
