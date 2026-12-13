@@ -108,25 +108,23 @@ export default defineConfig({
 
 ## 交互状态
 
-从 2.28.0 开始，中性表面按静态层、悬停、选中、按下和非交互填充分开提供工具类，不要再用静态表面或边框色表达交互状态：
+从 2.28.0 开始，中性表面的悬停、选中和按下由同一层半透明覆盖色从当前表面自动派生，不再为每个状态单独提供色值：
 
-| 用途                                          | 工具类                      |
-| --------------------------------------------- | --------------------------- |
-| 凸起或有边框表面的悬停                        | `bg-surface-hover-subtle`   |
-| 标准悬停                                      | `bg-surface-hover`          |
-| 静止填充已是 `bg-surface-muted` 的控件悬停    | `bg-surface-hover-strong`   |
-| 持续选中、当前状态                            | `bg-surface-selected`       |
-| 中性可交互表面的按下                          | `bg-surface-pressed`        |
-| 悬停填充已是 `bg-surface-hover-strong` 的按下 | `bg-surface-pressed-strong` |
-| 非交互填充                                    | `bg-surface-fill`           |
+| 用途               | 工具类                | 叠加透明度 |
+| ------------------ | --------------------- | ---------- |
+| 悬停               | `bg-surface-hover`    | 6%         |
+| 持续选中、当前状态 | `bg-surface-selected` | 8%         |
+| 按下               | `bg-surface-pressed`  | 10%        |
+| 非交互填充         | `bg-surface-fill`     | —          |
 
 区分规则：
 
-- 悬停、选中、按下分别使用 `surface-hover*`、`surface-selected`、`surface-pressed*`，三者不要互相代替。`surface-pressed` 只表示按下，不表示选中。
+- 悬停、选中、按下分别使用 `surface-hover`、`surface-selected`、`surface-pressed`，三者不要互相代替。`surface-pressed` 只表示按下，不表示选中。
 - 选中项在悬停时保持选中背景；展开或打开状态的触发器使用 `bg-surface-selected`，让它与未激活状态有区别。
 - `surface-subtle`、`surface-muted` 只用于静态层；计数徽标、开关轨道、指示点这类非交互填充使用 `surface-fill`。
 - 分隔线和边框使用 `border-*`，不要拿 `border` 或 `foreground-*` 当交互态背景色。
-- 默认情况下交互色与静态灰阶共用同一档色值，主题可以单独调整 `surface-hover*`、`surface-selected` 和 `surface-pressed*`。
+- 覆盖色由高级变量 `--ui-color-mix` 按上表的透明度叠加：浅色外观叠加黑色、深色外观叠加白色，因此在任意表面和内置主题上都能保持一致的交互强度。这三个状态不再作为主题变量单独配置，需要整体调整交互强度时修改 `--ui-color-mix`。
+- 2.28 开发期间曾短暂提供 `surface-hover-subtle`、`surface-hover-strong` 和 `surface-pressed-strong` 三个额外的静态状态色，它们在 2.28.0 发布前已经移除，不要再使用这些名称。
 
 ## 控件与标签尺寸
 
@@ -204,7 +202,7 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 
 控制台和个人中心使用的配色由控制台主题（`UITheme` 资源）提供，不再是固定的 CSS 预设。Halo 内置 `default`、`catppuccin`、`flexoki` 和 `graphite` 四个主题，其中 Catppuccin 在浅色外观下使用 Latte，在深色外观下使用 Mocha，Graphite 使用 shadcn 默认的中性配色。管理员可以为控制台和个人中心分别设置默认外观以及浅色、深色主题，插件也可以提供自己的 `UITheme` 主题；用户能否切换外观和主题由管理员决定。
 
-主题可以覆盖任意语义变量，不只是颜色，圆角、字体和阴影等变量同样可以覆盖。当前主题的变量由宿主注入页面，插件不需要为主题写专门的样式，也不要把主题名或主题特有的取值写进插件：继续只使用语义变量，插件就会跟随外观和主题一起变化。
+主题可以覆盖任意语义变量，不只是颜色，圆角、字体和阴影等变量同样可以覆盖。悬停、选中、按下这三个交互状态由 `--ui-color-mix` 派生，主题通过它统一调整交互强度，不再单独设置。当前主题的变量由宿主注入页面，插件不需要为主题写专门的样式，也不要把主题名或主题特有的取值写进插件：继续只使用语义变量，插件就会跟随外观和主题一起变化。
 
 插件样式只需要关心 `data-theme`。活动主题的名称仍会写入 `data-theme-preset`，但主题可能来自内置、插件或管理员自定义，名称并不固定，因此不要依赖具体取值。确实需要为某个主题单独调整插件页面时，选择器可以写成 `[data-theme-preset="catppuccin"][data-theme="dark"]`，但这类覆盖会随主题变化而失效，优先的做法仍是使用语义变量。
 
