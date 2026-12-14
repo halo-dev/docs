@@ -16,6 +16,14 @@ import ListedPostVo from "../vo/_ListedPostVo.md";
 - 模板路径：`/templates/author.html`
 - 访问路径：`/authors/:name`
 
+## 访问条件
+
+自 Halo 2.28.0 起，作者归档页是否可用取决于该作者名下是否存在公开文章，不再要求作者当前拥有投稿者角色：
+
+- 存在公开文章时渲染 `author.html`。
+- 没有任何公开文章时返回 404，即使该作者仍拥有投稿者角色。
+- 作者账号被删除后，只要其文章仍处于发布状态，页面依然可以访问。此时 `author` 变量回退到系统内置的 `ghost` 用户，`author.spec.displayName` 为 `已删除用户`。
+
 ## 变量
 
 ### author
