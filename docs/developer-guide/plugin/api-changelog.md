@@ -5,6 +5,10 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### Console 与用户中心固定 CSS 层序
+
+从 Halo 2.28.0 开始，Console 和用户中心的 `<head>` 首个样式块固定声明 `@layer properties, theme, base, halo-plugins, components, utilities`，插件样式改为插入在这条声明之后。插件把样式输出到 `halo-plugins` 层后，不再被宿主的基础重置压制，也不会覆盖宿主的组件和原子类；未输出到层的插件仍然优先于所有层，行为保持不变。已有插件按[样式与 CSS 层](./basics/ui/styles.md)调整一次即可获得隔离。
+
 ### 新增批量操作栏组件 VActionBar
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 提供 `VActionBar`，用于在选中列表条目后显示悬浮在页面底部的批量操作栏。默认插槽放置操作按钮，`count` 和 `allSelected` 控制左侧的选中数量与全选切换，`summary` 插槽可以替换左侧内容；`close` 事件在点击关闭按钮或按 `Escape` 时触发，`toggle-select-all` 在全选切换时触发。`teleportTo` 可以改变挂载目标，列表位于弹窗内时指向弹窗内容即可让操作栏留在该弹窗的焦点范围内，此时 `contained` 默认为 `true`；`hideOnModal` 控制有弹窗打开时是否隐藏操作栏。
