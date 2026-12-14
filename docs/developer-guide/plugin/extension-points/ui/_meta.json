@@ -17,6 +17,7 @@
   "backup-list-item-operation-create",
   "attachment-list-item-operation-create",
   "theme-list-item-operation-create",
+  "list-batch-operation-create",
   "plugin-list-item-field-create",
   "post-list-item-field-create",
   "single-page-list-item-field-create",
