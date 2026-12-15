@@ -1,16 +1,28 @@
 ---
 title: 按钮
-description: 使用 VButton 在 Halo 插件界面中触发操作，支持多种类型、变体、尺寸、形状、加载状态、图标按钮、链接渲染以及路由跳转
+description: 使用 VButton 在 Halo 插件界面中触发操作，支持多种语义颜色、变体、尺寸、形状、加载状态、图标按钮、链接渲染以及路由跳转
 ---
 
 按钮用于触发一个操作，例如提交表单、打开弹窗或跳转页面。
 
-从 2.28.0 开始，`VButton` 新增 `variant`、`shape`、`label` 和 `as` 属性，仅含图标的按钮会自动使用正方形布局。
+从 2.28.0 开始，`VButton` 使用 `color` 表示语义颜色、`variant` 表示视觉重量，并新增 `shape`、`label` 和 `as` 属性，仅含图标的按钮会自动使用正方形布局。
+
+`color` 接受 `primary`、`neutral`、`danger`、`success`、`warning` 和 `info`，不设置时使用 `neutral`；`variant` 接受 `solid`、`outline`、`soft` 和 `ghost`，省略时 `neutral` 使用 `outline`，其他颜色使用 `solid`。原有的 `type`、`circle` 和 `ghost` 继续有效，计划在 2.31 移除，开发模式下使用会输出警告。
 
 ## 引入
 
 ```ts
 import { VButton } from "@halo-dev/components";
+```
+
+`color` 是 2.28.0 起的推荐写法，示例中的旧属性只是为了保持兼容：
+
+```vue
+<template>
+  <VButton>中性按钮</VButton>
+  <VButton color="primary">主要按钮</VButton>
+  <VButton color="danger" variant="outline">删除</VButton>
+</template>
 ```
 
 ## 示例
@@ -48,7 +60,7 @@ import { VButton, VSpace } from "@halo-dev/components";
 
 ### 不同变体
 
-`variant` 决定按钮的视觉重量：`solid` 为实心（默认），`soft` 为浅色底，`ghost` 为无底色和边框。三种变体都与 `type` 组合使用。
+`variant` 决定按钮的视觉重量：`solid` 为实心，`outline` 为描边，`soft` 为浅色底，`ghost` 为无底色和边框。四种变体都与颜色组合使用；不设置 `variant` 时，`neutral` 使用 `outline`，其他颜色使用 `solid`。
 
 ```vue preview
 <script lang="ts" setup>
@@ -238,20 +250,21 @@ import { VButton } from "@halo-dev/components";
 
 ## Props
 
-| 属性       | 类型                                                | 默认值      | 说明                                                                       |
-| ---------- | --------------------------------------------------- | ----------- | -------------------------------------------------------------------------- |
-| `type`     | `"default" \| "primary" \| "secondary" \| "danger"` | `"default"` | 按钮的语义颜色                                                             |
-| `variant`  | `"solid" \| "soft" \| "ghost"`                      | `"solid"`   | 按钮的视觉重量，从 Halo 2.28.0 开始支持                                    |
-| `shape`    | `"default" \| "circle" \| "round"`                  | `"default"` | 按钮形状，从 Halo 2.28.0 开始支持                                          |
-| `size`     | `"lg" \| "md" \| "sm" \| "xs"`                      | `"md"`      | 按钮尺寸                                                                   |
-| `label`    | `string`                                            | `undefined` | 无障碍名称，同时作为悬停提示，从 Halo 2.28.0 开始支持                      |
-| `as`       | `string \| Component`                               | `"button"`  | 根元素或组件，例如 `"a"`，从 Halo 2.28.0 开始支持                          |
-| `block`    | `boolean`                                           | `false`     | 是否占满父容器宽度                                                         |
-| `disabled` | `boolean`                                           | `false`     | 是否禁用；非 `button` 根元素上表现为 `aria-disabled` 并阻止点击            |
-| `loading`  | `boolean`                                           | `false`     | 是否显示加载状态，加载时不可点击                                           |
-| `route`    | `RouteLocationRaw`                                  | `undefined` | 点击后跳转的路由，使用 Halo Console 的 `vue-router` 实例，仅对原生按钮生效 |
-| `circle`   | `boolean`                                           | `false`     | 已废弃，请使用 `shape="circle"`；为 `true` 时优先于 `shape`                |
-| `ghost`    | `boolean`                                           | `false`     | 已废弃，请使用 `variant="ghost"`；为 `true` 时优先于 `variant`             |
+| 属性       | 类型                                                                     | 默认值      | 说明                                                                                       |
+| ---------- | ------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------ |
+| `color`    | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"` | `"neutral"` | 按钮的语义颜色，从 Halo 2.28.0 开始支持                                                    |
+| `variant`  | `"solid" \| "outline" \| "soft" \| "ghost"`                              | 按颜色决定  | 按钮的视觉重量，从 Halo 2.28.0 开始支持                                                    |
+| `shape`    | `"default" \| "circle" \| "round"`                                       | `"default"` | 按钮形状，从 Halo 2.28.0 开始支持                                                          |
+| `size`     | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`                                   | `"md"`      | 按钮尺寸                                                                                   |
+| `label`    | `string`                                                                 | `undefined` | 无障碍名称，同时作为悬停提示，从 Halo 2.28.0 开始支持                                      |
+| `as`       | `string \| Component`                                                    | `"button"`  | 根元素或组件，例如 `"a"`，从 Halo 2.28.0 开始支持                                          |
+| `block`    | `boolean`                                                                | `false`     | 是否占满父容器宽度                                                                         |
+| `disabled` | `boolean`                                                                | `false`     | 是否禁用；非 `button` 根元素上表现为 `aria-disabled` 并阻止点击                            |
+| `loading`  | `boolean`                                                                | `false`     | 是否显示加载状态，加载时不可点击                                                           |
+| `route`    | `RouteLocationRaw`                                                       | `undefined` | 点击后跳转的路由，使用 Halo Console 的 `vue-router` 实例，仅对原生按钮生效                 |
+| `type`     | `"default" \| "primary" \| "secondary" \| "danger"`                      | `undefined` | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 和 `secondary` 映射为 `neutral` |
+| `circle`   | `boolean`                                                                | `false`     | 已废弃，请使用 `shape="circle"`；为 `true` 时优先于 `shape`                                |
+| `ghost`    | `boolean`                                                                | `false`     | 已废弃，请使用 `variant="ghost"`；为 `true` 时优先于 `variant`                             |
 
 ## Emits
 

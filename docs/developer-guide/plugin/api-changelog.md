@@ -5,6 +5,32 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 统一设计变量与语义化样式接口
+
+从 Halo 2.28.0 开始，Console、用户中心、编辑器和插件共用 `@halo-dev/design-tokens` 提供的一套设计变量：语义化的 `--ui-*` CSS 变量、对应的 Tailwind/UnoCSS 工具类，以及统一的圆角、字体、阴影和控件尺寸。插件在构建时只引用变量名，具体取值由宿主在运行时注入，因此覆盖变量即可调整外观，不需要重新构建。
+
+插件需要在自己的样式入口引入 `@halo-dev/design-tokens/tailwind.css`，不要引入由宿主提供的 `tokens.css` 和 `base.css`；使用 UnoCSS 时应添加 `@halo-dev/design-tokens/unocss` preset，使用 `presetWind4` 时传入 `{ preset: "wind4" }` 切换到对应的主题键映射，两种映射生成相同的工具类名称。UnoCSS 的 `dark` 变体需要指向 `[data-theme="dark"]`，否则 `dark:` 不会匹配宿主主题。语义色统一为 `primary`、`neutral`、`danger`、`success`、`warning`、`info` 六种，实心背景需要显式配对 `*-foreground`，浅色背景上的文字使用 `*-strong`。`gray`、`green`、`red` 等灰阶与调色板别名在 2.28.0 发布前已移除：`bg-gray-100` 等工具类现在回退到 Tailwind 自带的静态调色板，行为和 2.27 一致，不再跟随主题。焦点环改为从 `primary-strong` 派生；控件与标签的图标文字间距使用 `gap-control-gap-*`、`gap-tag-gap-*`，页面内边距使用 `px-page-inline`、`py-page-block`；禁用态统一使用 `disabled:opacity-disabled`（默认 `0.5`，可通过 `--ui-opacity-disabled` 调整）；中性表面的悬停、选中和按下改为由高级变量 `--ui-color-mix` 按 6%、8%、10% 的透明度统一派生，用 `bg-surface-hover`、`bg-surface-selected`、`bg-surface-pressed` 区分，开发期间短暂的 `surface-hover-subtle`、`surface-hover-strong`、`surface-pressed-strong` 已在发布前移除。`@halo-dev/components` 同时导出 `getContrastRatio(background, foreground)`，用于计算两段十六进制或不透明 OKLCH 颜色之间的 WCAG 对比度，适合处理用户自定义颜色这类无法使用主题变量的场景。
+
+控件尺寸统一为 `xs`、`sm`、`md`、`lg`、`xl` 五档，`md` 默认高度由 `36px` 调整为 `32px`，按钮、输入框和选择器在同一档位下高度一致；标签使用更紧凑的五档尺寸。界面密度和部分组件的视觉表现会因此变化。详细说明请参考[样式与设计变量](./basics/ui/styles.md)。
+
+### 按钮、标签和提示统一使用 color 属性
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VButton`、`VTag` 和 `VAlert` 统一使用 `color` 表示语义颜色，接受 `primary`、`neutral`、`danger`、`success`、`warning`、`info`。`VButton` 的 `variant` 新增 `outline`，`VTag` 的 `variant` 新增 `outline`，颜色与变体的默认值改为按 `color` 决定：`neutral` 使用 `outline`，其他颜色使用 `solid`。
+
+行为变化：`variant` 的默认值不再固定为 `solid`，而是按颜色决定；`VTag` 的默认尺寸由 `sm` 改为 `md`，已有标签会略微变大。原有的 `VButton` 的 `type`、`circle`、`ghost` 和 `VTag`、`VAlert` 的 `theme`、`type` 继续有效，同时传入时 `color` 优先，`default` 和 `secondary` 映射为 `neutral`，`error` 映射为 `danger`。这些旧属性计划在 2.31 移除，开发模式下使用会输出警告。`VTag` 的自定义背景色改用 `customColor`，`color` 传入 CSS 颜色时仍按 `customColor` 处理。
+
+`VAvatar` 和 `VSegmentedControl` 的 `size` 同步扩展到 `xl`（`VSegmentedControl` 同时新增 `lg`）。详细说明请参考[按钮](./api-reference/ui/base-components/button.md)、[标签](./api-reference/ui/base-components/tag.md)、[提示](./api-reference/ui/base-components/alert.md)、[头像](./api-reference/ui/base-components/avatar.md)和[分段控制器](./api-reference/ui/base-components/segmented-control.md)。
+
+### 提示组件改为柔和底色外观并新增描边变体
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VAlert` 新增 `variant`（`soft`、`outline`），默认 `soft`：使用对应语义色的浅色背景，不再显示整圈边框；`outline` 使用常规背景加 1px 语义色描边，适合需要与页面内容区分、但又不希望过重的提示。同时调整了图标尺寸、标题与描述的层级关系以及操作区间距，关闭按钮由 `div[role="button"]` 改为原生 `<button>`，并带有可见的键盘焦点环。
+
+行为变化：默认外观由带边框的提示块变为无边框的柔和底色，依赖旧边框或内部结构的自定义样式需要调整；属性、插槽和 `close` 事件保持兼容，`type` 仍可用，同时传入时 `color` 优先。详细说明请参考[提示](./api-reference/ui/base-components/alert.md)。
+
+### Console 与用户中心固定 CSS 层序
+
+从 Halo 2.28.0 开始，Console 和用户中心的 `<head>` 首个样式块固定声明 `@layer properties, theme, base, halo-plugins, components, utilities`，插件样式改为插入在这条声明之后。插件把样式输出到 `halo-plugins` 层后，不再被宿主的基础重置压制，也不会覆盖宿主的组件和原子类；未输出到层的插件仍然优先于所有层，行为保持不变。已有插件按[样式与设计变量](./basics/ui/styles.md)调整一次即可获得隔离。
+
 ### 新增批量操作栏组件 VActionBar
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 提供 `VActionBar`，用于在选中列表条目后显示悬浮在页面底部的批量操作栏。默认插槽放置操作按钮，`count` 和 `allSelected` 控制左侧的选中数量与全选切换，`summary` 插槽可以替换左侧内容；`close` 事件在点击关闭按钮或按 `Escape` 时触发，`toggle-select-all` 在全选切换时触发。`teleportTo` 可以改变挂载目标，列表位于弹窗内时指向弹窗内容即可让操作栏留在该弹窗的焦点范围内，此时 `contained` 默认为 `true`；`hideOnModal` 控制有弹窗打开时是否隐藏操作栏。
@@ -31,7 +57,7 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTag` 新增 `size`（`sm`、`md`、`lg`）、`variant`（`solid`、`soft`），`theme` 新增 `success`、`warning`、`info` 三个取值，并新增 `closable`、`disabled`、`clickable`、`checkable`（配合 `v-model:checked` 或 `defaultChecked`）、`maxWidth`、`title`、`color` 属性。标签改为单行显示，超过 `maxWidth`（默认 `12rem`）或父容器可用宽度时以省略号截断，悬浮被截断的标签时显示完整内容；图标和关闭按钮随尺寸自动缩放，`closable` 提供内置关闭按钮，不再需要手动拼接 `rightIcon`。此外新增 `dot` 属性，在标签文字前显示一个跟随标签主题色的状态圆点。
 
-行为变化：默认不再显示手型光标和悬停效果，只有设置了 `clickable` 或 `checkable` 的标签才显示指针、可聚焦并响应 `Enter` 和空格；此前依赖点击标签跳转或筛选的插件需要显式设置 `clickable`。`theme`、`rounded` 和 `rightIcon` 插槽保持不变，`styles` 标记为废弃，请改用原生 `style` 属性或 `color`。同时修正了主色标签的文字对比度。详细说明请参考[标签](./api-reference/ui/base-components/tag.md)。
+行为变化：默认不再显示手型光标和悬停效果，只有设置了 `clickable` 或 `checkable` 的标签才显示指针、可聚焦并响应 `Enter` 和空格；此前依赖点击标签跳转或筛选的插件需要显式设置 `clickable`。`theme`、`rounded` 和 `rightIcon` 插槽保持不变，`styles` 标记为废弃，请改用原生 `style` 属性或 `customColor`。同时修正了主色标签的文字对比度。详细说明请参考[标签](./api-reference/ui/base-components/tag.md)。
 
 ### 新增徽标组件 VBadge
 

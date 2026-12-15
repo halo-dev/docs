@@ -1,6 +1,6 @@
 ---
 title: VSegmentedControl 分段控件
-description: 使用 VSegmentedControl 在 Halo 插件中实现互斥的分段切换，支持水平与垂直排列、选项内容对齐、轨道内边距、xs/sm/md 尺寸、整行宽度、图标选项和禁用状态
+description: 使用 VSegmentedControl 在 Halo 插件中实现互斥的分段切换，支持水平与垂直排列、选项内容对齐、轨道内边距、xs/sm/md/lg/xl 尺寸、整行宽度、图标选项和禁用状态
 ---
 
 分段控件把少量互斥选项放在同一组中，用于切换视图、筛选条件或模式。与选项卡不同，它始终只有一个选中值，视觉上更像一组按钮。
@@ -84,7 +84,7 @@ const options = [
 
 ### 尺寸
 
-`size` 提供 `xs`、`sm`、`md` 三档，默认 `md`。`xs` 适合筛选栏等紧凑区域，`md` 与 Console 的常规控件高度一致。
+`size` 提供 `xs`、`sm`、`md`、`lg`、`xl` 五档，默认 `md`；`lg` 和 `xl` 从 2.28.0 开始支持。`xs` 适合筛选栏等紧凑区域，`md` 与 Console 的常规控件高度一致。
 
 ```vue preview
 <script lang="ts" setup>
@@ -243,7 +243,7 @@ const options = [
 
 ### 轨道内边距
 
-`trackPadding` 以像素为单位设置轨道四周的内边距，即胶囊与轨道之间的留白。默认值随尺寸变化：`xs` 为 2px、`sm` 为 3px、`md` 为 4px。胶囊高度由轨道高度减去两侧内边距得出，因此调整内边距不会改变控件的外框高度，与 `VButton`、`VTabs` 等控件的高度保持一致。负值按 0 处理。
+`trackPadding` 以像素为单位设置轨道四周的内边距，即胶囊与轨道之间的留白。默认值随尺寸变化：`xs` 为 2px、`sm` 为 3px、`md`、`lg`、`xl` 为 4px。胶囊高度由轨道高度减去两侧内边距得出，因此调整内边距不会改变控件的外框高度，与 `VButton`、`VTabs` 等控件的高度保持一致。负值按 0 处理。
 
 ```vue
 <script lang="ts" setup>
@@ -408,17 +408,17 @@ const options = [
 
 ## Props
 
-| 属性           | 类型                                   | 默认值         | 说明                                                                                 |
-| -------------- | -------------------------------------- | -------------- | ------------------------------------------------------------------------------------ |
-| `modelValue`   | `T`（`string \| number`）              | 无，必填       | 当前选中值，支持 `v-model`                                                           |
-| `options`      | `readonly SegmentedControlOption<T>[]` | 无，必填       | 选项列表，至少需要一项                                                               |
-| `orientation`  | `"horizontal" \| "vertical"`           | `"horizontal"` | 选项排列方向                                                                         |
-| `size`         | `"xs" \| "sm" \| "md"`                 | `"md"`         | 尺寸，`md` 与 Console 的常规控件高度一致                                             |
-| `block`        | `boolean`                              | `false`        | 是否占满父容器宽度，水平排列时选项等分，垂直排列时选项拉伸                           |
-| `itemAlign`    | `"start" \| "center" \| "end"`         | 见说明         | 选项内容对齐，垂直排列默认 `start`，水平排列默认 `center`                            |
-| `trackPadding` | `number`                               | 见说明         | 轨道内边距（像素），默认 `xs` 2px、`sm` 3px、`md` 4px，负值按 0 处理，不改变外框高度 |
-| `disabled`     | `boolean`                              | `false`        | 是否禁用整个控件                                                                     |
-| `ariaLabel`    | `string`                               | `undefined`    | 单选组的无障碍名称，建议始终提供                                                     |
+| 属性           | 类型                                   | 默认值         | 说明                                                                                           |
+| -------------- | -------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
+| `modelValue`   | `T`（`string \| number`）              | 无，必填       | 当前选中值，支持 `v-model`                                                                     |
+| `options`      | `readonly SegmentedControlOption<T>[]` | 无，必填       | 选项列表，至少需要一项                                                                         |
+| `orientation`  | `"horizontal" \| "vertical"`           | `"horizontal"` | 选项排列方向                                                                                   |
+| `size`         | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`         | 尺寸，`md` 与 Console 的常规控件高度一致                                                       |
+| `block`        | `boolean`                              | `false`        | 是否占满父容器宽度，水平排列时选项等分，垂直排列时选项拉伸                                     |
+| `itemAlign`    | `"start" \| "center" \| "end"`         | 见说明         | 选项内容对齐，垂直排列默认 `start`，水平排列默认 `center`                                      |
+| `trackPadding` | `number`                               | 见说明         | 轨道内边距（像素），默认 `xs` 2px、`sm` 3px、`md`/`lg`/`xl` 4px，负值按 0 处理，不改变外框高度 |
+| `disabled`     | `boolean`                              | `false`        | 是否禁用整个控件                                                                               |
+| `ariaLabel`    | `string`                               | `undefined`    | 单选组的无障碍名称，建议始终提供                                                               |
 
 ## 选项
 
@@ -447,7 +447,7 @@ const options = [
 ```ts
 type SegmentedControlValue = string | number;
 type SegmentedControlOrientation = "horizontal" | "vertical";
-type SegmentedControlSize = "xs" | "sm" | "md";
+type SegmentedControlSize = "xs" | "sm" | "md" | "lg" | "xl";
 type SegmentedControlItemAlign = "start" | "center" | "end";
 
 interface SegmentedControlOption<
