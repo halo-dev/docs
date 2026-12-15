@@ -17,6 +17,11 @@ public interface SearchEngine extends ExtensionPoint {
     void deleteAll();
 
     SearchResult search(SearchOption option);
+
+    // 自 Halo 2.28.0 起可用
+    default boolean supportsLocalizedDocuments() {
+        return false;
+    }
 }
 ```
 
@@ -25,6 +30,7 @@ public interface SearchEngine extends ExtensionPoint {
 - `deleteDocument` 方法用于根据文档 ID 删除搜索文档。
 - `deleteAll` 方法用于删除所有搜索文档。
 - `search` 方法用于执行搜索，参数 `option` 为搜索选项，返回 `SearchResult` 搜索结果。
+- `supportsLocalizedDocuments` 方法自 Halo 2.28.0 起可用，默认返回 `false`。仅当引擎完整实现语言文档索引契约时才返回 `true`：存储 `HaloDocument.locale` 与 `sourceId`，按 `SearchOption.locale` 过滤查询，在 `locale` 为空时排除语言变体，并在替换或删除源文档时清理其变体。返回 `true` 后，Halo 会在索引时调用[搜索文档语言变体](./halo-document-variant-provider.md)并向 `search` 传入内容语言；已有引擎无需修改。
 
 `SearchOption` 包含以下常用字段：
 
@@ -35,6 +41,7 @@ public interface SearchEngine extends ExtensionPoint {
 - `includeTypes`：包含的文档类型，例如 `post.content.halo.run`、`singlepage.content.halo.run`。
 - `includeOwnerNames`：包含的文档所有者。
 - `includeCategoryNames` / `includeTagNames`：包含的分类和标签。
+- `locale`：内部内容语言字段，自 Halo 2.28.0 起可用；由 Halo 根据当前本地化上下文设置，不从 JSON 反序列化，也不出现在公开 OpenAPI 中。为空时只搜索原始文档。
 
 `HaloDocument` 为搜索文档对象，包含以下字段：
 
@@ -49,6 +56,8 @@ public interface SearchEngine extends ExtensionPoint {
 - `creationTimestamp` / `updateTimestamp`：创建和更新时间。
 - `permalink`：文档永久链接。
 - `type`：文档类型，例如 `post.content.halo.run`。
+- `locale` / `sourceId`：自 Halo 2.28.0 起可用。`locale` 为语言变体的 BCP 47 内容语言标签，`sourceId` 为派生该变体的原始文档索引 ID；原始文档的这两个字段为空。它们是内部字段，不出现在 JSON 与公开 OpenAPI 中。
+- `resourceRef`：自 Halo 2.28.0 起可用的源资源稳定标识，供语言变体解析与增量刷新使用，不参与 JSON 序列化。
 
 `SearchEngine` 对应的 `ExtensionPointDefinition` 如下：
 

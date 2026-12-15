@@ -5,6 +5,14 @@ description: 按 Halo 版本记录主题开发 API 的新增与变更，涵盖 U
 
 ## 2.28.0
 
+### 模板变量新增 `_resourceReference`
+
+自 Halo 2.28.0 起，文章、单页面、分类、标签和作者页面向模板暴露 `_resourceReference` 变量，值为当前页面所代表资源的稳定 `Ref` 标识，可用于识别页面资源并配合本地化插件生成语言切换链接；首页、列表页与错误页不提供该变量。详细说明可查阅[文章模板变量](./template-variables/post.mdx)、[单页面模板变量](./template-variables/page.mdx)、[分类归档](./template-variables/category.mdx)、[标签归档](./template-variables/tag.mdx)和[作者归档](./template-variables/author.mdx)。
+
+### 主题展示支持本地化上下文
+
+自 Halo 2.28.0 起，启用内容本地化插件后，主题请求可以携带 `LocalizationContext` 解析出的目标语言：当前语言优先采用该上下文，其次才读取 `language` 查询参数、`language` Cookie、用户语言偏好和 `Accept-Language`；`site` 中的站点设置、SEO 设置与主题设置会返回当前语言的展示值，`site.language` 也会反映当前目标语言标签。模板的 Head/Footer 处理器、文章模板处理与错误页会将上下文传播到响应式调用链。未启用本地化插件或没有上下文时行为与之前一致。详细说明可查阅[内容本地化（多语言）](../plugin/interaction/content-localization.md)。
+
 ### 文章 Finder API > 默认排序仅对置顶文章应用置顶优先级
 
 从 Halo 2.28.0 开始，文章 Finder API 的默认排序仅对置顶文章应用 `spec.priority`。取消置顶的文章即使保留了历史优先级，也会按发表时间倒序、`metadata.name` 升序参与默认排序；置顶文章仍按置顶优先级从高到低排列。详细文档可查阅：[文章 Finder API#list](./finder-apis/post.mdx#list)。
