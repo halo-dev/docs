@@ -203,7 +203,7 @@ pnpm add -D @halo-dev/design-tokens@2.28.0
 | `strong`           | 浅色背景上的文字、链接和图标 | `text-primary-strong`                   |
 | `hover` / `active` | 悬停和按下状态               | `bg-primary-hover`、`bg-primary-active` |
 
-实心组件必须显式配对前景色，例如 `bg-primary text-primary-foreground`；浅色背景上的彩色文字使用 `*-strong`，不要使用低对比度的 `*-500` 灰阶。卡片和按钮的圆角统一使用 `rounded-base` 或由其派生的 `rounded-*`，不要写死像素值。
+实心组件必须显式配对前景色，例如 `bg-primary text-primary-foreground`；浅色背景上的彩色文字使用 `*-strong`，不要使用低对比度的 `*-500` 灰阶。`*-strong` 和链接色由对应语义色在 OKLCH 空间内限制亮度得出，保留原有的色相和彩度：浅色外观的亮度上限为 `0.58`，深色外观的亮度下限为 `0.76`。因此覆盖 `--ui-color-primary` 时，`text-primary-strong` 和链接颜色会按同一规则重新计算。卡片和按钮的圆角统一使用 `rounded-base` 或由其派生的 `rounded-*`，不要写死像素值。
 
 ```html
 <div class="rounded-base border-border bg-surface text-foreground border p-4">
@@ -221,12 +221,12 @@ pnpm add -D @halo-dev/design-tokens@2.28.0
 
 从 2.28.0 开始，中性表面的悬停、选中和按下由同一层半透明覆盖色从当前表面自动派生，不再为每个状态单独提供色值：
 
-| 用途               | 工具类                | 叠加透明度 |
-| ------------------ | --------------------- | ---------- |
-| 悬停               | `bg-surface-hover`    | 6%         |
-| 持续选中、当前状态 | `bg-surface-selected` | 8%         |
-| 按下               | `bg-surface-pressed`  | 10%        |
-| 非交互填充         | `bg-surface-fill`     | —          |
+| 用途               | 工具类                | 浅色叠加透明度 | 深色叠加透明度 |
+| ------------------ | --------------------- | -------------- | -------------- |
+| 悬停               | `bg-surface-hover`    | 3%             | 4%             |
+| 持续选中、当前状态 | `bg-surface-selected` | 5%             | 6%             |
+| 按下               | `bg-surface-pressed`  | 7%             | 8%             |
+| 非交互填充         | `bg-surface-fill`     | —              | —              |
 
 区分规则：
 
@@ -234,7 +234,7 @@ pnpm add -D @halo-dev/design-tokens@2.28.0
 - 选中项在悬停时保持选中背景；展开或打开状态的触发器使用 `bg-surface-selected`，让它与未激活状态有区别。
 - `surface-subtle`、`surface-muted` 只用于静态层；计数徽标、开关轨道、指示点这类非交互填充使用 `surface-fill`。
 - 分隔线和边框使用 `border-*`，不要拿 `border` 或 `foreground-*` 当交互态背景色。
-- 覆盖色由高级变量 `--ui-color-mix` 按上表的透明度叠加：浅色外观叠加黑色、深色外观叠加白色，因此在任意表面和内置主题上都能保持一致的交互强度。这三个状态不再作为主题变量单独配置，需要整体调整交互强度时修改 `--ui-color-mix`。
+- 覆盖色由高级变量 `--ui-color-mix` 叠加透明度得出：浅色外观叠加黑色、深色外观叠加白色，因此在任意表面和内置主题上都能保持一致的交互强度。三个状态的透明度分别来自外观作用域的 `--ui-surface-hover-alpha`、`--ui-surface-selected-alpha` 和 `--ui-surface-pressed-alpha`，默认值即上表；它们不是 `UITheme` 资源或主题编辑器里的配置项，需要在自己的页面内整体调整交互强度时覆盖这三个变量即可。
 
 ### 控件与标签尺寸
 
@@ -290,7 +290,7 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 }
 ```
 
-覆盖可以放在任意容器上，Tailwind 工具类在使用处计算派生颜色，因此容器内的 `bg-primary-soft`、`text-primary-strong` 会一起变化。焦点环 `--ui-color-ring` 从 `--ui-color-primary-strong` 派生，主色变化后焦点环也会跟着变化，并保持和表面至少 3:1 的对比度。覆盖状态色时要同时提供对应的前景色，例如 `--ui-color-primary` 与 `--ui-color-primary-foreground`，否则文字和背景可能失去对比度。
+覆盖可以放在任意容器上，Tailwind 工具类在使用处计算派生颜色，因此容器内的 `bg-primary-soft`、`text-primary-strong` 会一起变化。焦点环 `--ui-color-ring` 默认跟随 `--ui-color-primary`，主色变化后焦点环和输入框聚焦边框也会跟着变化；需要更高对比度时可以单独覆盖 `--ui-color-ring`。覆盖状态色时要同时提供对应的前景色，例如 `--ui-color-primary` 与 `--ui-color-primary-foreground`，否则文字和背景可能失去对比度。
 
 圆角的计算方式与颜色不同：`--ui-radius-*` 在声明 `--ui-radius` 的位置一次性算好。容器内只设置 `--ui-radius` 时，只有 `rounded-base` 会变化，继承来的 `rounded-sm`、`rounded-lg` 等仍是原值。需要在容器内调整圆角时，同时重新声明要使用的派生档位，例如 `--ui-radius-sm`、`--ui-radius-lg`。整个站点的圆角由主题统一控制，插件不要在 `:root` 上修改宿主变量。
 
@@ -304,7 +304,7 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 
 控制台和个人中心使用的配色由控制台主题（`UITheme` 资源）提供，不再是固定的 CSS 预设。Halo 内置 `default`、`catppuccin`、`flexoki` 和 `graphite` 四个主题，其中 Catppuccin 在浅色外观下使用 Latte，在深色外观下使用 Mocha，Graphite 使用 shadcn 默认的中性配色。管理员可以为控制台和个人中心分别设置默认外观以及浅色、深色主题，插件也可以提供自己的 `UITheme` 主题；用户能否切换外观和主题由管理员决定。
 
-主题可以覆盖任意语义变量，不只是颜色，圆角、字体和阴影等变量同样可以覆盖。悬停、选中、按下这三个交互状态由 `--ui-color-mix` 派生，主题通过它统一调整交互强度，不再单独设置。当前主题的变量由宿主注入页面，插件不需要为主题写专门的样式，也不要把主题名或主题特有的取值写进插件：继续只使用语义变量，插件就会跟随外观和主题一起变化。
+主题可以覆盖任意语义变量，不只是颜色，圆角、字体和阴影等变量同样可以覆盖。悬停、选中、按下这三个交互状态由 `--ui-color-mix` 和各外观的透明度变量派生，不通过 `UITheme` 资源单独设置。当前主题的变量由宿主注入页面，插件不需要为主题写专门的样式，也不要把主题名或主题特有的取值写进插件：继续只使用语义变量，插件就会跟随外观和主题一起变化。
 
 插件样式只需要关心 `data-theme`。活动主题的名称仍会写入 `data-theme-preset`，但主题可能来自内置、插件或管理员自定义，名称并不固定，因此不要依赖具体取值。确实需要为某个主题单独调整插件页面时，选择器可以写成 `[data-theme-preset="catppuccin"][data-theme="dark"]`，但这类覆盖会随主题变化而失效，优先的做法仍是使用语义变量。
 
