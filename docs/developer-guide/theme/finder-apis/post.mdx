@@ -292,7 +292,7 @@ postFinder.list({
 
 :::info 排序与分类筛选的默认行为
 
-- 默认排序为 `spec.pinned,desc → spec.priority,desc → spec.publishTime,desc → metadata.name,asc`。传递自定义 `sort` 时，自定义排序会拼接到默认排序之前，默认排序仍然生效。
+- 默认排序为 `spec.pinned,desc → spec.pinnedPriority,desc → spec.publishTime,desc → metadata.name,asc`。`spec.pinnedPriority` 是 Halo 维护的内部排序字段：文章置顶时等于置顶优先级 `spec.priority`，未置顶时固定为 `0`，因此取消置顶后保留的历史 `spec.priority` 不会影响未置顶文章的排序。传递自定义 `sort` 时，自定义排序会拼接到默认排序之前，默认排序仍然生效。
 - 使用 `categoryName` 筛选时，会同时包含该分类的**所有子分类**下的文章。这与 [cursorByCategory(postName)](#cursorbycategorypostname) 只匹配同一分类、不包含子分类的行为相反。
 - 未传递任何筛选参数时，不会返回「不在列表中显示」（`status.hideFromList`）的文章。
 

@@ -5,6 +5,10 @@ description: 按 Halo 版本记录主题开发 API 的新增与变更，涵盖 U
 
 ## 2.28.0
 
+### 文章 Finder API > 默认排序仅对置顶文章应用置顶优先级
+
+从 Halo 2.28.0 开始，文章 Finder API 的默认排序仅对置顶文章应用 `spec.priority`。取消置顶的文章即使保留了历史优先级，也会按发表时间倒序、`metadata.name` 升序参与默认排序；置顶文章仍按置顶优先级从高到低排列。详细文档可查阅：[文章 Finder API#list](./finder-apis/post.mdx#list)。
+
 ### 表单定义 > `array` 组件支持折叠面板模式
 
 从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，默认值 `modal` 保持原有行为，设为 `accordion` 时条目改为在当前表单中以内联折叠面板展开编辑，适合在主题设置等表单中就地修改对象数组。详细文档可查阅：[表单定义#array](../../developer-guide/form-schema.md#array)。
