@@ -11,6 +11,10 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 `VListToolbar` 同时新增 `batchActionsPlacement` 与 `actionBarTeleportTo` 属性，以及 `clear-selection` 事件：把 `batchActionsPlacement` 设为 `action-bar` 后，选中条目时保留搜索和筛选，批量操作改为显示在 `VActionBar` 中。`ListToolbarAction` 新增 `variant` 和 `icon` 字段。默认值仍为 `inline`，原有用法不需要修改。详细说明请参考[批量操作栏](./api-reference/ui/base-components/action-bar.md)和[列表工具栏](./api-reference/ui/base-components/list-toolbar.md)。
 
+### 新增数据列表批量操作扩展点
+
+从 Halo 2.28.0 开始，文章、单页面、评论、附件、用户、插件、主题和标签列表提供 `xxx:list:batch-operation:create` 扩展点，插件可以在勾选多条数据后向批量操作区域追加自定义操作。provider 可以同步或异步返回操作，返回的操作追加在内置批量操作之后并按 `priority` 升序排列，`hidden` 与 `permissions` 控制是否显示，单个插件出错不影响其他插件；`BatchOperationContext` 提供当前页选中项、刷新列表和清空选择。回收站列表暂不支持该扩展点。详细说明请参考[数据列表批量操作](./extension-points/ui/list-batch-operation-create.md)。
+
 ### UI 路由菜单支持手动展开子菜单
 
 从 Halo 2.28.0 开始，插件路由的 `meta.menu` 新增 `manualExpand` 字段，用于让单击菜单项时只跳转、不展开子菜单。设置为 `true` 时，单击菜单项会跳转到该菜单项自身的页面，不会展开或收起子菜单，子菜单可以通过右侧的展开按钮或双击菜单项标题切换；进入其子路由时子菜单仍会自动展开。默认值为 `false`，未设置该字段的菜单保持原有行为。详细说明请参考[路由定义](./api-reference/ui/route.md)。
