@@ -27,6 +27,20 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 行为变化：默认外观由带边框的提示块变为无边框的柔和底色，依赖旧边框或内部结构的自定义样式需要调整；属性、插槽和 `close` 事件保持兼容，`type` 仍可用，同时传入时 `color` 优先。详细说明请参考[提示](./api-reference/ui/base-components/alert.md)。
 
+### 提示、加载、空状态与标签补充无障碍语义
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 为 `VAlert`、`VLoading`、`VEmpty` 和 `VTag` 补充无障碍语义与键盘交互支持。
+
+`VAlert` 新增 `role` 和 `live` 属性：`danger` 和 `warning`（包括旧的 `type="error"` 别名）默认使用 `role="alert"` 和 `aria-live="assertive"`，其他颜色默认使用 `role="status"` 和 `aria-live="polite"`。可以显式覆盖默认值，设置 `role="none"` 或 `live="off"` 可关闭播报；同时导出 `AlertRole` 和 `AlertLive` 类型。
+
+`VLoading` 新增 `label`、`role` 和 `live` 属性：根元素默认使用 `role="status"` 和 `aria-live="polite"`，无障碍名称默认使用内置本地化文案（随界面语言显示「加载中」等），旋转图标对读屏软件隐藏。`role="none"` 或 `role="presentation"` 视为纯装饰，不输出 `aria-label` 并默认关闭播报。
+
+`VEmpty` 新增 `role` 和 `live` 属性，默认仍为 `role="status"` 和 `aria-live="polite"`；`role="alert"` 时默认立即播报，`role="none"` 时默认关闭播报，显式 `live` 优先。同时导出 `EmptyRole` 和 `EmptyLive` 类型。
+
+`VTag` 在同时设置 `closable` 与 `clickable` 或 `checkable` 时，将可交互触发器和关闭按钮拆分为两个同级按钮，避免把按钮嵌套在 `role="button"` 内；`Enter`/空格激活、`aria-pressed`、`aria-disabled`、提示与键盘焦点环保持一致，其他用法不受影响。
+
+详细说明请参考[提示](./api-reference/ui/base-components/alert.md)、[加载中](./api-reference/ui/base-components/loading.md)、[空状态](./api-reference/ui/base-components/empty.md)和[标签](./api-reference/ui/base-components/tag.md)。
+
 ### Console 与用户中心固定 CSS 层序
 
 从 Halo 2.28.0 开始，Console 和用户中心的 `<head>` 首个样式块固定声明 `@layer properties, theme, base, halo-plugins, components, utilities`，插件样式改为插入在这条声明之后。插件把样式输出到 `halo-plugins` 层后，不再被宿主的基础重置压制，也不会覆盖宿主的组件和原子类；未输出到层的插件仍然优先于所有层，行为保持不变。已有插件按[样式与设计变量](./basics/ui/styles.md)调整一次即可获得隔离。
