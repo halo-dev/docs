@@ -312,8 +312,8 @@ const category = ref<string>();
 | `isDateDisabled`     | `(date: string) => boolean`       | -           | 为每个渲染的日期调用，参数为 `YYYY-MM-DD`，返回 `true` 表示不可选 |
 | `defaultPickerValue` | `string`                          | -           | 没有值时面板显示的月份                                            |
 | `calendarLabel`      | `string`                          | `undefined` | 日历网格的无障碍标签，未设置时使用组件库内置文案                  |
-| `disabled`           | `boolean`                         | `false`     | 是否禁用                                                          |
-| `readonly`           | `boolean`                         | `false`     | 是否只读                                                          |
+| `disabled`           | `boolean`                         | `false`     | 是否禁用，禁用时不可交互                                          |
+| `readonly`           | `boolean`                         | `false`     | 是否只读，只读时可浏览但不能修改值                                |
 
 ## 面板专属属性
 
@@ -356,6 +356,8 @@ const category = ref<string>();
 
 `VDateRangePickerDropdown` 另外接受 `presets`、`maximumDays`、`allowNonContiguousRanges`、`defaultStartTime`、`defaultEndTime`、`hourCycle`、`startTimeLabel`、`endTimeLabel`，含义与日期时间范围面板相同。
 
+`disabled` 为 `true` 时无法通过触发器、键盘或 `show()` 打开面板。`readonly` 为 `true` 时仍可打开面板、浏览日历和切换月份，但快捷范围、日历、时间以及底部的清除和确认按钮都不会修改值。
+
 ## 下拉插槽
 
 | 插槽      | 参数                   | 说明                                                              |
@@ -387,6 +389,7 @@ const category = ref<string>();
 | `endTimeLabel`   | `string`                             | `undefined`      | 结束时间左侧的文字，未设置时使用组件库内置文案      |
 | `locale`         | `string`                             | `undefined`      | 日历使用的语言，省略时跟随 Console 和用户中心的语言 |
 | `disabled`       | `boolean`                            | `false`          | 是否禁用                                            |
+| `readonly`       | `boolean`                            | `false`          | 是否只读                                            |
 | `placement`      | `VDropdownPlacement`                 | `"bottom-start"` | 面板出现的位置                                      |
 | `panelWidth`     | `string`                             | -                | 面板宽度                                            |
 
@@ -397,6 +400,8 @@ const category = ref<string>();
 | `update:modelValue` | `value: DateRangeValue \| undefined` | 范围变化时触发 |
 
 通过模板引用调用 `clear()` 可以清空当前范围，`VFilterBar` 的清除操作也会调用它。
+
+`disabled` 为 `true` 时触发器不可用，在筛选栏的统一面板中也会显示为禁用、无法展开；`readonly` 为 `true` 时可以打开面板浏览和切换月份，但不能通过日历、时间、快捷范围、清除或确认按钮修改值。只读或禁用的筛选不会被筛选栏的共享清除操作清空。
 
 ## 类型
 
