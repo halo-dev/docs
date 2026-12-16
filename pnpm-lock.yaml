@@ -180,8 +180,8 @@ importers:
         version: 1.0.3(@rspress/core@2.1.4(@rspack/core@2.2.8(@swc/helpers@0.5.23))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
     devDependencies:
       '@halo-dev/components':
-        specifier: https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6
-        version: https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))
+        specifier: https://pkg.pr.new/@halo-dev/components@cbbc075468175bb8d515c329cbd79604530c1f2f
+        version: https://pkg.pr.new/@halo-dev/components@cbbc075468175bb8d515c329cbd79604530c1f2f(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))
       '@iconify-json/mingcute':
         specifier: ^1.2.8
         version: 1.2.8
@@ -449,8 +449,8 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6':
-    resolution: {integrity: sha512-Y2iIMWM50dPANmc5rUe1NVu/oUViuHtAjch3a+R1bHVVUxnDCULzuV2zIukb7nWNJNFsltuBaIDB4iikvb43Jg==, tarball: https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6}
+  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@cbbc075468175bb8d515c329cbd79604530c1f2f':
+    resolution: {integrity: sha512-tpEX6f6HAVJ64GKwdjGhIRA0Ab40ZBa7k0UReBBAlzmQAySv3uvKdbJ3SGjxqXLDAqJ3kIxOlXl8skQBp1ovhg==, tarball: https://pkg.pr.new/@halo-dev/components@cbbc075468175bb8d515c329cbd79604530c1f2f}
     version: 2.28.0
     peerDependencies:
       vue: ^3.5.x
@@ -3284,7 +3284,7 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.45(typescript@6.0.3)
 
-  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@416d391138b6d89d98ac240e76cf1f823cf182f6(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))':
+  '@halo-dev/components@https://pkg.pr.new/@halo-dev/components@cbbc075468175bb8d515c329cbd79604530c1f2f(vue-router@5.1.0(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))':
     dependencies:
       '@internationalized/date': 3.12.4
       '@tanstack/vue-table': 9.3.1(vue@3.5.45(typescript@6.0.3))
