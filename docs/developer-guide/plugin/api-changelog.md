@@ -155,6 +155,14 @@ Halo 与插件在重启、启停或升级时可以从索引快照恢复 Extensio
 
 Console 和用户中心的发布时间、个人访问令牌过期时间等输入框已改用这些组件，修复了 Firefox 无法选择时间的问题。表单 Schema 中也可以使用新增的 `datepicker` 和 `datetimepicker` 输入类型，详细说明请参考[日期选择](./api-reference/ui/base-components/date-picker.md)和[表单定义 > datepicker](../form-schema.md#datepicker)。
 
+### 日期选择与筛选栏支持禁用和只读状态
+
+从 Halo 2.28.0 开始，`VDatePickerDropdown`、`VDateRangePickerDropdown` 和 `VFilterDateRangeDropdown` 新增 `readonly` 属性，表单 Schema 的 `datepicker` 和 `datetimepicker` 输入类型也支持 `readonly`。禁用时日期时间选择器不能打开或修改值；只读时可以打开面板浏览和切换月份，但预设、日历、时间、底部清除与确认按钮以及筛选栏的共享清除都不会修改值。`VFilterBar` 新增 `clearDisabled` 暴露属性，`clear` 插槽新增同名参数，`FilterBarEntry` 新增可选的 `isDisabled` 和 `getCanClear` 回调；当有值的筛选都不可清除时，共享清除按钮会禁用。详细说明请参考[日期选择](./api-reference/ui/base-components/date-picker.md)和[筛选栏](./api-reference/ui/base-components/filter-bar.md)。
+
+### 筛选栏支持统计外部筛选数量并完善统一面板
+
+从 Halo 2.28.0 开始，`VFilterBar` 新增 `externalFilterCount` 属性，用于声明筛选栏之外生效的筛选条件数量。传入的值会和筛选栏内的筛选项一起计入 `activeCount`、窄屏统一触发按钮的角标和无障碍名称；未设置时，`hasExternalFilters` 为 `true` 仍计为 1 个已启用筛选，已有用法不需要修改。没有任何可显示在统一面板中的筛选项时，窄屏下不再显示统一筛选图标按钮，避免打开空的「无结果」面板；清除按钮仍按筛选状态显示。禁用的筛选项在统一面板中不可选择或展开，`VFilterDropdown` 和 `VFilterDateRangeDropdown` 的 `disabled` 状态会同步到统一面板；行内触发器的无障碍名称改为按当前界面语言拼接标点和操作提示。详细说明请参考[筛选栏](./api-reference/ui/base-components/filter-bar.md)和[筛选下拉](./api-reference/ui/base-components/filter-dropdown.md)。
+
 ### 新增通用表格组件
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VTable` 和 `createTableColumnHelper`，用于展示多列数据，支持列定义、列级排序、行选择、展开行、多级表头、固定列、列宽调整和虚拟滚动。组件基于 TanStack Table 构建，依赖已打包进组件库，插件不需要额外安装。原先的 `VEntity` 系列组件保持不变，卡片式单列列表仍可使用；需要横向对比多个字段时可以使用新组件。详细文档请参考[表格](./api-reference/ui/base-components/table.md)。
