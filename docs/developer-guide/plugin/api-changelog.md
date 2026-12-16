@@ -81,11 +81,11 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 已有仅使用 `VPageHeader` 的插件页面不受影响，可以继续使用，也可以改为 `VPageShell` 包裹以获得统一的页面边距。详细说明请参考[页面外壳](./api-reference/ui/base-components/page-shell.md)。
 
-### 状态点新增进行中与信息状态、尺寸和无障碍说明
+### 状态点统一语义化颜色属性并新增尺寸和无障碍说明
 
-从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VStatusDot` 新增 `info` 与 `processing` 两种状态，其中 `processing` 自动带呼吸动画；新增 `size`（`sm`、`md`）、`color`、`label` 和 `title` 属性。`color` 通过 `--status-dot-color` 变量覆盖状态颜色，自定义主题可以在外层覆盖同一变量；`label` 同时作为无障碍名称和悬停提示，仅在没有可见文字时输出到 DOM。
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VStatusDot` 使用 `color` 表示语义颜色，接受 `primary`、`neutral`、`danger`、`success`、`warning` 和 `info`，不设置时使用 `success`；自定义 CSS 颜色改用 `customColor`，同时新增 `size`（`sm`、`md`）、`label` 和 `title` 属性。`label` 同时作为无障碍名称和悬停提示，仅在没有可见文字时输出到 DOM；圆点本身改为对辅助技术隐藏（`aria-hidden`），状态需要由可见文字、`label` 或调用方的 `v-tooltip` 传达。`neutral` 使用柔和的中性灰，`warning` 直接使用 `--ui-color-warning`，与 `VTag`、`VBadge` 的状态圆点一致；动画遵循系统的「减弱动态效果」设置。
 
-行为变化：圆点本身改为对辅助技术隐藏（`aria-hidden`），状态需要由可见文字、`label` 或调用方的 `v-tooltip` 传达；警告状态的颜色提高了对比度；动画遵循系统的「减弱动态效果」设置。原先用 `success` 加 `animate` 表示「进行中」的写法仍然可用，建议改用语义更准确的 `processing`。详细说明请参考[状态点](./api-reference/ui/base-components/status.md)。
+行为变化：原有的 `state` 继续有效，计划在 2.31 移除，开发模式下使用会输出警告；同时传入时 `color` 优先，旧的 `default` 映射为 `neutral`，`error` 映射为 `danger`。之前 2.28.0 预发布期间提供的 `processing` 状态已移除，进行中的操作请使用 `color="info"` 配合 `animate`。详细说明请参考[状态点](./api-reference/ui/base-components/status.md)。
 
 ### 间距组件支持自定义间距与布局属性
 
