@@ -163,6 +163,8 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 
 订单金额中，`discountAmount` 和 `couponDiscountAmount` 分别表示普通优惠与优惠券抵扣，展示汇总时需要分别处理；应付金额使用 `payableAmount`，不要在主题中重新计算。
 
+Halo 商城版 2.28.0 起，订单响应提供 `shippingDetails`，保存下单时的运费明细快照，每条包含 `shippingProfileId`、`shippingProfileName`、`shippingZoneId`、`shippingZoneName` 和 `shippingFee`。内置 `shop/order.html` 会在运费下方展示这些明细；历史订单的该字段为空。展示汇总金额时仍以服务端的 `shippingAmount` 和 `payableAmount` 为准，不要根据明细重新计算应付金额。
+
 履约列表可能包含快递、自提、同城配送或虚拟交付。附件下载链接使用 `/shop/order/{orderCode}/digital-resources/{publicId}/download`；卡密与数字资源只应在订单授权成功后展示。
 
 ## 支付跳转中间页
