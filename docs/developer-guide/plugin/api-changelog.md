@@ -177,7 +177,7 @@ Console 和用户中心的发布时间、个人访问令牌过期时间等输入
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTooltipComponent` 和 `v-tooltip` 指令不再基于 floating-vue，改为基于 Reka UI 的 Tooltip 实现。组件和指令的导出、`#popper` 插槽、`show()`/`hide()` 方法、`shown` 受控状态以及 `update:shown`、`show`、`hide` 事件保持不变，已有用法无需修改。
 
-行为变化：`distance` 默认值由 0 改为 5。`triggers` 与 `autoHide`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout`、`popperTriggers` 等 floating-vue 特有属性为兼容旧代码保留，但不再影响组件行为：提示在悬停和聚焦时显示，需要点击展开的浮层请改用 `VPopover`；`v-tooltip` 指令的 `triggers` 仍然生效。提示浮层只在打开时挂载，关闭后不再在 `document.body` 留下 teleport 锚点。详细文档请参考[文字提示](./api-reference/ui/base-components/tooltip.md)。
+行为变化：`distance` 默认值由 0 改为 5。`VTooltipComponent` 在悬停和聚焦时自动显示，`triggers` 支持 `hover`、`focus` 和空数组（只通过 `show()`/`hide()` 等编程方式控制）；传入 `click`、`pointer`、`touch` 时不生效并在开发环境输出警告，需要点击展开的浮层请改用 `VPopover`。`autoHide` 默认 `true`，点击提示外部时关闭，也可传 `false` 或接收原始指针事件的判断函数，按 Esc 始终关闭提示。`showTriggers`、`hideTriggers`、`popperTriggers`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout` 仅为兼容旧代码保留，不再影响行为，传入时在开发环境输出废弃警告。`v-tooltip` 指令的 `triggers` 支持 `hover`、`focus`、`click`、`touch`、`pointer`，同一事件同时用于显示和隐藏时（例如 `triggers: ["click"]` 或 `dropdown` 主题）重复触发会在显示与隐藏之间切换；`content` 为数字 `0` 时也会正常显示，只有 `null`、`undefined`、`false` 和空字符串视为无内容。提示浮层只在打开时挂载，关闭后不再在 `document.body` 留下 teleport 锚点。详细文档请参考[文字提示](./api-reference/ui/base-components/tooltip.md)。
 
 ### 新增抽屉组件
 
