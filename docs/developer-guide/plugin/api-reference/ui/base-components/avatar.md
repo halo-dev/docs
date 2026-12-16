@@ -93,7 +93,7 @@ const avatar = "https://www.halo.run/logo";
 
 ### 头像组
 
-`VAvatarGroup` 会统一应用尺寸和形状，并让相邻头像产生重叠效果。
+`VAvatarGroup` 为组内头像提供默认的尺寸和形状，并让相邻头像产生重叠效果。`VAvatar` 自身显式设置的尺寸、形状、宽度和高度优先于组配置；只有未设置的属性才会继承组上的值。
 
 ```vue preview
 <script lang="ts" setup>
@@ -124,12 +124,12 @@ const avatar = "https://www.halo.run/logo";
 
 ## VAvatarGroup Props
 
-| 属性     | 类型                                   | 默认值      | 说明                                      |
-| -------- | -------------------------------------- | ----------- | ----------------------------------------- |
-| `size`   | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 组内头像尺寸，会覆盖 `VAvatar` 的同名属性 |
-| `width`  | `string`                               | `undefined` | 组内头像宽度                              |
-| `height` | `string`                               | `undefined` | 组内头像高度                              |
-| `circle` | `boolean`                              | `false`     | 组内头像是否显示为圆形                    |
+| 属性     | 类型                                   | 默认值      | 说明                                                                                             |
+| -------- | -------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| `size`   | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `undefined` | 组内头像的默认尺寸，子头像显式设置 `size` 时以子头像为准；都未设置时使用 `VAvatar` 的默认值 `md` |
+| `width`  | `string`                               | `undefined` | 组内头像的默认宽度，子头像显式设置 `width` 时以子头像为准                                        |
+| `height` | `string`                               | `undefined` | 组内头像的默认高度，子头像显式设置 `height` 时以子头像为准                                       |
+| `circle` | `boolean`                              | `undefined` | 组内头像默认是否显示为圆形，子头像显式设置 `circle` 时以子头像为准；都未设置时为 `false`         |
 
 ## Slots
 
