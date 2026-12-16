@@ -5,6 +5,14 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 统一弹层受控状态与 VActionBar 浮层识别
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的弹层组件统一受控状态规则：`VPopover` 的 `open`、`VDropdown` 的 `shown`、`VModal` 与 `VDialog` 的 `visible`、`VTooltipComponent` 的 `shown` 一旦传入（包括显式 `false`）即视为受控，`VDrawer` 的 `visible` 与日期下拉的 `open` 沿用同样规则。受控模式下，用户关闭（含按 Esc、点击遮罩或外部）、确认与取消、选择菜单项、调用暴露的 `show()`、`hide()`、`close()` 以及 `beforeClose` 通过后都只发出 `update:*` 请求，不再自行修改显示状态；父组件不更新绑定或拒绝关闭时弹层保持原状态，也不触发 `close`。只传 `:visible`、`:open`、`:shown` 而不监听对应 `update:*` 事件的插件需要改用 `v-model:*` 或处理更新事件。非受控模式仍由组件自己维护状态。
+
+`VModal` 和 `VDialog` 新增 `defaultVisible` 属性，`VDrawer` 原有的 `defaultVisible` 保持不变：它用于非受控模式的初始显示状态，传入 `visible` 时忽略；默认值分别为 `VModal` `true`、`VDialog` `false`、`VDrawer` `false`。`VDialog` 的 `visible` 默认值改为 `undefined`，函数式 `Dialog()` 行为不变。`VModal` 保留 200ms 退场动画窗口：受控模式下立即发出 `update:visible(false)`，父组件接受后经过该窗口隐藏或卸载并触发 `close`；非受控模式下 `update:visible(false)` 与 `close` 仍在退场动画结束后发出。`VModal` 与 `VDialog` 会合并重复的同步关闭请求。`VDrawer` 在 `layerClosable` 为 `false` 时点击模态遮罩会给出与 `VModal`、`VDialog` 一致的轻微缩放反馈。为避免破坏已有调用方，各组件保留原有的 `mountToBody`、`unmountOnHide` 和 `layerClosable` 默认值。日期下拉只在真正关闭时重置草稿。
+
+弹层组件在内容元素上暴露 `data-halo-overlay` 标记（`popover`、`dropdown`、`modal`、`dialog`、`drawer`），Console 命令面板同样带有 `dialog` 标记。`VActionBar` 通过该标记、Reka UI 的 `role="dialog"`/`"alertdialog"` 与 `data-state="open"` 判断浮层，同时兼容旧的 class 和 `data-testid`。第三方 Reka UI Dialog 内的 `VActionBar` 如需自行处理 Escape，应给 `DialogContent` 加上 `data-halo-overlay="modal"` 或使用 `.modal-content`；未标记的对话框会阻止操作栏处理 Escape，避免一次按键同时关闭两层。详细说明请参考[VModal 弹窗](./api-reference/ui/base-components/modal.md)、[Dialog 确认对话框](./api-reference/ui/base-components/dialog.md)、[VDrawer 抽屉](./api-reference/ui/base-components/drawer.md)、[VDropdown 下拉菜单](./api-reference/ui/base-components/dropdown.md)、[VPopover 浮层](./api-reference/ui/base-components/popover.md)、[Tooltip 文字提示](./api-reference/ui/base-components/tooltip.md)和[VActionBar 批量操作栏](./api-reference/ui/base-components/action-bar.md)。
+
 ### 统一设计变量与语义化样式接口
 
 从 Halo 2.28.0 开始，Console、用户中心、编辑器和插件共用 `@halo-dev/design-tokens` 提供的一套设计变量：语义化的 `--ui-*` CSS 变量、对应的 Tailwind/UnoCSS 工具类，以及统一的圆角、字体、阴影和控件尺寸。插件在构建时只引用变量名，具体取值由宿主在运行时注入，因此覆盖变量即可调整外观，不需要重新构建。

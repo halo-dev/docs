@@ -241,36 +241,44 @@ function beforeClose() {
 </template>
 ```
 
+### 受控显示状态
+
+`visible` 一旦传入（包括显式传入 `false`），抽屉就进入受控模式。推荐使用 `v-model:visible` 绑定；只传 `:visible` 而不响应 `update:visible` 时，点击遮罩（`layerClosable` 为 `true` 时）、按 Esc、点击关闭按钮、拖拽关闭以及调用 `open()`、`close()` 都只会发出 `update:visible(true/false)` 请求，不会自行打开或关闭。父组件保持 `visible` 不变时抽屉维持当前状态，接受更新后才会触发 `open` 或 `close`。
+
+不传 `visible` 时由组件自己维护显示状态，初始是否显示由 `defaultVisible` 决定，默认为 `false`；此时 `open()`、`close()` 会直接改变组件内部状态并发出 `update:visible`。传入 `visible` 时 `defaultVisible` 被忽略。
+
+`VDrawer` 为兼容已有调用方保留 `layerClosable: true`、`mountToBody: true` 和 `unmountOnHide: true` 的默认值，与 `VModal` 和 `VDialog` 不同。
+
 ## Props
 
-| 属性                     | 类型                                | 默认值      | 说明                                                                          |
-| ------------------------ | ----------------------------------- | ----------- | ----------------------------------------------------------------------------- |
-| `visible`                | `boolean`                           | `undefined` | 受控的显示状态，支持 `v-model:visible`；省略时由组件自己维护                  |
-| `defaultVisible`         | `boolean`                           | `false`     | 非受控模式下的初始显示状态                                                    |
-| `placement`              | `DrawerPlacement`                   | `"right"`   | 抽屉贴靠的视口边缘，可选 `left`、`right`、`top`、`bottom`                     |
-| `size`                   | `number \| string`                  | `undefined` | 抽屉尺寸：数字按像素，字符串为 CSS 长度；左右方向默认 `400px`，上下方向自适应 |
-| `title`                  | `string`                            | `undefined` | 标题                                                                          |
-| `description`            | `string`                            | `undefined` | 标题下方的描述                                                                |
-| `ariaLabel`              | `string`                            | `undefined` | 没有可见标题时用于无障碍名称，缺省依次回退到 `title` 和内置名称               |
-| `modal`                  | `boolean`                           | `true`      | 是否为模态抽屉；模态时显示遮罩、锁定页面滚动并捕获焦点                        |
-| `inset`                  | `boolean`                           | `false`     | 是否与视口边缘保留间距并带圆角，从 `sm` 断点（640px）开始生效                 |
-| `layerClosable`          | `boolean`                           | `true`      | 点击遮罩是否关闭抽屉                                                          |
-| `closeOnEsc`             | `boolean`                           | `true`      | 按 Esc 是否关闭抽屉                                                           |
-| `beforeClose`            | `() => boolean \| Promise<boolean>` | `undefined` | 关闭前调用，返回 `false` 时保持打开                                           |
-| `showClose`              | `boolean`                           | `true`      | 是否显示内置关闭按钮                                                          |
-| `closeLabel`             | `string`                            | `undefined` | 关闭按钮的无障碍名称，未设置时使用组件库内置文案                              |
-| `showHandle`             | `boolean`                           | `false`     | 是否显示顶部拖拽条                                                            |
-| `swipeToDismiss`         | `boolean`                           | `true`      | 是否允许通过拖拽关闭抽屉                                                      |
-| `handleOnly`             | `boolean`                           | `false`     | 是否只允许从拖拽条和头部开始拖拽；触摸输入始终只响应这两个区域                |
-| `swipeThreshold`         | `number`                            | `0.25`      | 拖拽超过抽屉尺寸的该比例后关闭                                                |
-| `snapPoints`             | `DrawerSnapPoint[]`                 | `undefined` | 底部抽屉的吸附点，按高度从小到大排序并去重                                    |
-| `snapPoint`              | `DrawerSnapPoint`                   | `undefined` | 受控的当前吸附点，支持 `v-model:snap-point`                                   |
-| `defaultSnapPoint`       | `DrawerSnapPoint`                   | `undefined` | 非受控模式下的初始吸附点，默认为最高的吸附点                                  |
-| `snapToSequentialPoints` | `boolean`                           | `false`     | 是否把一次拖拽限制为只移动一个吸附点                                          |
-| `mountToBody`            | `boolean`                           | `true`      | 是否通过 Teleport 挂载到 `body`                                               |
-| `unmountOnHide`          | `boolean`                           | `true`      | 关闭后是否卸载内容                                                            |
-| `bodyClass`              | `string[]`                          | `undefined` | 应用到正文滚动区域的 class 列表                                               |
-| `contentClass`           | `string[]`                          | `undefined` | 追加到抽屉面板的 class 列表，用于覆盖默认样式                                 |
+| 属性                     | 类型                                | 默认值      | 说明                                                                                         |
+| ------------------------ | ----------------------------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `visible`                | `boolean`                           | `undefined` | 受控的显示状态，支持 `v-model:visible`；显式传入（包括 `false`）即受控，省略时由组件自己维护 |
+| `defaultVisible`         | `boolean`                           | `false`     | 非受控模式下的初始显示状态；传入 `visible` 时忽略                                            |
+| `placement`              | `DrawerPlacement`                   | `"right"`   | 抽屉贴靠的视口边缘，可选 `left`、`right`、`top`、`bottom`                                    |
+| `size`                   | `number \| string`                  | `undefined` | 抽屉尺寸：数字按像素，字符串为 CSS 长度；左右方向默认 `400px`，上下方向自适应                |
+| `title`                  | `string`                            | `undefined` | 标题                                                                                         |
+| `description`            | `string`                            | `undefined` | 标题下方的描述                                                                               |
+| `ariaLabel`              | `string`                            | `undefined` | 没有可见标题时用于无障碍名称，缺省依次回退到 `title` 和内置名称                              |
+| `modal`                  | `boolean`                           | `true`      | 是否为模态抽屉；模态时显示遮罩、锁定页面滚动并捕获焦点                                       |
+| `inset`                  | `boolean`                           | `false`     | 是否与视口边缘保留间距并带圆角，从 `sm` 断点（640px）开始生效                                |
+| `layerClosable`          | `boolean`                           | `true`      | 点击遮罩是否关闭抽屉；为 `false` 时点击模态抽屉的遮罩不关闭，只给出轻微缩放反馈              |
+| `closeOnEsc`             | `boolean`                           | `true`      | 按 Esc 是否关闭抽屉                                                                          |
+| `beforeClose`            | `() => boolean \| Promise<boolean>` | `undefined` | 关闭前调用，返回 `false` 时保持打开                                                          |
+| `showClose`              | `boolean`                           | `true`      | 是否显示内置关闭按钮                                                                         |
+| `closeLabel`             | `string`                            | `undefined` | 关闭按钮的无障碍名称，未设置时使用组件库内置文案                                             |
+| `showHandle`             | `boolean`                           | `false`     | 是否显示顶部拖拽条                                                                           |
+| `swipeToDismiss`         | `boolean`                           | `true`      | 是否允许通过拖拽关闭抽屉                                                                     |
+| `handleOnly`             | `boolean`                           | `false`     | 是否只允许从拖拽条和头部开始拖拽；触摸输入始终只响应这两个区域                               |
+| `swipeThreshold`         | `number`                            | `0.25`      | 拖拽超过抽屉尺寸的该比例后关闭                                                               |
+| `snapPoints`             | `DrawerSnapPoint[]`                 | `undefined` | 底部抽屉的吸附点，按高度从小到大排序并去重                                                   |
+| `snapPoint`              | `DrawerSnapPoint`                   | `undefined` | 受控的当前吸附点，支持 `v-model:snap-point`                                                  |
+| `defaultSnapPoint`       | `DrawerSnapPoint`                   | `undefined` | 非受控模式下的初始吸附点，默认为最高的吸附点                                                 |
+| `snapToSequentialPoints` | `boolean`                           | `false`     | 是否把一次拖拽限制为只移动一个吸附点                                                         |
+| `mountToBody`            | `boolean`                           | `true`      | 是否通过 Teleport 挂载到 `body`                                                              |
+| `unmountOnHide`          | `boolean`                           | `true`      | 关闭后是否卸载内容                                                                           |
+| `bodyClass`              | `string[]`                          | `undefined` | 应用到正文滚动区域的 class 列表                                                              |
+| `contentClass`           | `string[]`                          | `undefined` | 追加到抽屉面板的 class 列表，用于覆盖默认样式                                                |
 
 `DrawerSnapPoint` 为 `number | string`。`0 < number <= 1` 表示视口高度的比例，大于 `1` 的数字按像素处理；字符串支持 `px`、`rem`、`em`、`vh` 和 `%`，无法解析或小于等于 `0` 的值会被忽略。
 
@@ -288,25 +296,25 @@ function beforeClose() {
 
 ## Emits
 
-| 事件               | 参数              | 说明                 |
-| ------------------ | ----------------- | -------------------- |
-| `update:visible`   | `boolean`         | 显示状态变化时触发   |
-| `update:snapPoint` | `DrawerSnapPoint` | 当前吸附点变化时触发 |
-| `open`             | -                 | 抽屉打开后触发       |
-| `close`            | -                 | 抽屉关闭后触发       |
+| 事件               | 参数              | 说明                                                                         |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------- |
+| `update:visible`   | `boolean`         | 打开或关闭请求以及非受控显示状态变化时触发；受控模式下需父组件更新 `visible` |
+| `update:snapPoint` | `DrawerSnapPoint` | 当前吸附点变化时触发                                                         |
+| `open`             | -                 | 抽屉打开后触发；受控模式需父组件接受打开请求后才会触发                       |
+| `close`            | -                 | 抽屉关闭后触发；受控模式需父组件接受关闭请求后才会触发                       |
 
 ## 暴露的方法
 
-| 方法            | 说明                                    |
-| --------------- | --------------------------------------- |
-| `open()`        | 打开抽屉                                |
-| `close()`       | 关闭抽屉，受 `beforeClose` 约束         |
-| `snapTo(index)` | 切换到指定序号的吸附点，序号从 `0` 开始 |
+| 方法            | 说明                                                                                                |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| `open()`        | 请求打开抽屉；受控模式下只发出 `update:visible(true)`，由父组件决定是否打开                         |
+| `close()`       | 请求关闭抽屉，受 `beforeClose` 约束；受控模式下只发出 `update:visible(false)`，由父组件决定是否关闭 |
+| `snapTo(index)` | 切换到指定序号的吸附点，序号从 `0` 开始                                                             |
 
 ## 交互与无障碍
 
 - 抽屉使用 Dialog 语义，标题和描述会渲染为 `DialogTitle` 和 `DialogDescription`；没有可见标题或描述时，会补充视觉隐藏的文本，屏幕阅读器仍能得到名称。
-- 模态抽屉会把焦点限制在面板内，关闭后焦点回到打开前的元素。设置 `layerClosable` 为 `false` 时，点击面板外或聚焦到面板外都不会关闭抽屉。
+- 模态抽屉会把焦点限制在面板内，关闭后焦点回到打开前的元素。设置 `layerClosable` 为 `false` 时，点击面板外或聚焦到面板外都不会关闭抽屉；点击遮罩会给抽屉一个轻微的缩放反馈，与 `VModal`、`VDialog` 一致。
 - 点击遮罩、按 Esc、点击关闭按钮都会经过 `beforeClose`；关闭请求尚未结束时重复触发不会重复执行。
 - 拖拽在指针抬起后按方向和速度结算：超过 `swipeThreshold` 或快速滑动会关闭抽屉，否则回到最近的吸附点。用户开启「减少动态效果」时，过渡动画会被简化。
 
