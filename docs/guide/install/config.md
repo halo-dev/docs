@@ -189,7 +189,23 @@ Web 服务相关：
            - 198.51.100.0/24 # 替换为实际外部代理或 CDN 回源网段
      ```
 
-3. **直接公网暴露 8090 端口（无反向代理）**
+3. **公网 CDN 直接回源到 Halo（不经过本地反向代理）**
+
+   当 CDN 直接连接 Halo 的 `8090` 端口时，Halo 看到的直连 IP 是 CDN 回源节点 IP，默认不在 `halo.proxy.trusted-proxies` 中。此时仅配置 `halo.proxy.client-ip-header` 不会生效，需要先将 CDN 回源 IP 或 CIDR 加入 `halo.proxy.trusted-proxies`（配置该项会覆盖默认列表，请保留实际存在的内网和回环网段），再按需配置 `halo.proxy.client-ip-header`：
+
+   ```yaml title="~/.halo2/application.yaml"
+   halo:
+     proxy:
+       trusted-proxies:
+         - 198.51.100.0/24 # 替换为实际 CDN 回源网段
+         - 127.0.0.0/8
+         - 10.0.0.0/8
+       client-ip-header: CF-Connecting-IP # 可选，留空时使用 X-Forwarded-For 解析
+   ```
+
+   同时应通过安全组或防火墙限制 `8090` 仅允许 CDN 回源地址访问。使用 CDN 专属客户端 IP 请求头时，需确认 CDN 会覆盖客户端自带的同名请求头；若 CDN 仅追加标准 `X-Forwarded-For`，可不设置 `halo.proxy.client-ip-header`，Halo 会从右向左跳过可信的 CDN 回源地址。
+
+4. **直接公网暴露 8090 端口（无反向代理）**
 
    默认配置下公网直连请求的来源 IP 不会命中私有网段，伪造的转发头已被忽略；如需彻底关闭所有转发头处理，可显式置空可信代理列表：
 
