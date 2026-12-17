@@ -126,3 +126,7 @@ import { IconDeleteBin } from "@halo-dev/components";
 | --------- | -------------- |
 | `default` | 触发提示的元素 |
 | `popper`  | 提示内容       |
+
+## 受控显示状态
+
+`shown` 一旦传入（包括显式传入 `false`），提示就进入受控模式，推荐使用 `v-model:shown` 绑定。受控模式下悬停或聚焦触发显示与隐藏、调用组件实例的 `show()`、`hide()` 都只会发出 `update:shown(true/false)` 请求，不会自行改变显示状态；父组件不更新 `shown` 时提示保持原状态。不传 `shown` 时由组件自己管理显示状态。`disabled` 为 `true` 时提示始终保持隐藏，受控的 `shown` 也不会覆盖禁用状态，调用 `show()` 也不会发出请求。
