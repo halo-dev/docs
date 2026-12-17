@@ -80,6 +80,8 @@ spring:
 | `halo.security.basic-auth.disabled`                | 是否禁用 API 的 Basic Auth 认证                                                                                                                                                                                                                                | `true`                            |
 | `halo.security.two-factor-auth.disabled`           | 是否禁用系统全局的两步验证                                                                                                                                                                                                                                     | `false`                           |
 | `halo.security.sudo.disabled`                      | 从 2.28.0 开始，是否禁用敏感操作的安全确认。默认设为 `false`，敏感操作（如修改密码、管理个人访问令牌）需要通过邮箱或两步验证等方式确认身份；设为 `true` 时，敏感操作不再要求安全确认。修改后需重启服务生效                                                     | `false`                           |
+| `halo.proxy.trusted-proxies`                       | 从 2.28.0 开始，可信反向代理的 IP 或 CIDR 列表。仅当直连来源命中该列表时，才会信任 `X-Forwarded-*` 等转发头；设为空列表可关闭转发头解析。详情见[反向代理与真实 IP 配置](#反向代理与真实-ip-配置)                                                               | 回环与私有网段（见下方说明）      |
+| `halo.proxy.client-ip-header`                      | 从 2.28.0 开始，可选的单一真实客户端 IP 请求头名称（如 `CF-Connecting-IP`）。仅在直连代理命中 `halo.proxy.trusted-proxies` 时生效；留空则按标准从右向左解析 `X-Forwarded-For`（缺失时回退 `X-Real-IP`）                                                        | --                                |
 | `halo.notification.transient-email-cleanup-cron`   | 从 2.28.0 开始，用于清理不再使用的邮箱验证、邮箱登录、安全确认及密码重置通知订阅的 cron 表达式，使用调度器默认时区，设置为 `-` 可禁用该清理任务                                                                                                                | `0 30 3 * * ?`                    |
 | `halo.attachment.resource-mappings[0].pathPattern` | 附件资源代理匹配规则，这个设置通常适用于从其他平台迁移的场景                                                                                                                                                                                                   | `/upload/**`                      |
 | `halo.attachment.resource-mappings[0].locations`   | 附件资源代理目录，只能放置在[工作目录](../prepare.md#工作目录)的 `attachments` 目录                                                                                                                                                                            | `migrate-from-1.x`                |
@@ -129,6 +131,88 @@ Web 服务相关：
 | MySQL       | `r2dbc:pool:mysql://{HOST}:{PORT}/{DATABASE}`                                      | mysql                      |
 | MariaDB     | `r2dbc:pool:mariadb://{HOST}:{PORT}/{DATABASE}`                                    | mariadb                    |
 | H2 Database | `r2dbc:h2:file:///${halo.work-dir}/db/halo-next?MODE=MySQL&DB_CLOSE_ON_EXIT=FALSE` | h2                         |
+
+## 反向代理与真实 IP 配置
+
+从 Halo 2.28.0 开始，为防止客户端通过伪造 `X-Forwarded-For`、`X-Forwarded-Host` 等请求头绕过登录、评论、注册等限流机制，Halo 仅在直连 TCP 来源命中 `halo.proxy.trusted-proxies` 时才会解析转发头，并在解析 `X-Forwarded-For` 时按从右向左的顺序跳过可信代理，取第一个不可信的 IP 作为真实客户端 IP（未携带 `X-Forwarded-For` 时回退读取 `X-Real-IP`）。
+
+目前 Halo 仅支持标准 `X-Forwarded-*` 与 `X-Real-IP` 请求头，暂不支持 RFC 7239 的 `Forwarded` 请求头，也不支持通过 `server.request.header.forwarded.naming=rfc-7239` 或 `server.request.header.forwarded.use-prefix=true` 开启其他命名或前缀模式；配置这些不支持的模式时，Halo 会禁用转发头解析并将直连地址视为客户端 IP。无论 `server.request.header.forwarded.strategy` 配置为 `web-server`（或旧属性 `native`）还是 `framework`，Halo 都会按上述可信代理规则校验转发头。
+
+`halo.proxy.trusted-proxies` 默认信任本地回环与内网私有网段：
+
+- `127.0.0.0/8`、`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`169.254.0.0/16`
+- `::1/128`、`fc00::/7`、`fe80::/10`
+
+### 常见部署场景
+
+1. **同机 Nginx / Caddy、Docker Compose、1Panel 或宝塔反代**
+
+   代理与 Halo 位于本机或同一内网网段，已命中默认可信范围，通常**无需额外配置**。反向代理保持标准转发头即可，例如 Nginx：
+
+   ```nginx
+   proxy_set_header Host $host;
+   proxy_set_header X-Real-IP $remote_addr;
+   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   proxy_set_header X-Forwarded-Proto $scheme;
+   ```
+
+2. **Cloudflare 或其他公网 CDN → 本地反向代理 → Halo**
+
+   如果前置 Nginx 未通过 `set_real_ip_from` 还原客户端 IP，仅使用 `$proxy_add_x_forwarded_for`，Halo 从右向左跳过本地代理后会停在 CDN 回源节点 IP 上。你可以二选一进行配置：
+
+   - **方式一：指定单一 CDN 请求头（推荐用于仅允许该 CDN 回源的站点）**
+
+     通过启动参数指定 CDN 注入的真实 IP 请求头（以 Cloudflare 的 `CF-Connecting-IP` 为例）：
+
+     ```yaml
+     command:
+       - --halo.proxy.client-ip-header=CF-Connecting-IP
+     ```
+
+     :::warning 注意回源安全
+     使用 `halo.proxy.client-ip-header` 时，请确保前置反向代理或防火墙仅允许对应 CDN 回源（或在反向代理层覆盖该请求头），避免客户端绕过 CDN 直接向源站伪造该请求头。
+     :::
+
+   - **方式二：将 CDN / 外部代理的 IP 段加入 `halo.proxy.trusted-proxies`**
+
+     在 `application.yaml` 中保留所需内网段并追加上游 CDN / 负载均衡器 CIDR（配置该项会覆盖默认列表）：
+
+     ```yaml title="~/.halo2/application.yaml"
+     halo:
+       proxy:
+         trusted-proxies:
+           - 127.0.0.0/8
+           - 10.0.0.0/8
+           - 172.16.0.0/12
+           - 192.168.0.0/16
+           - ::1/128
+           - 198.51.100.0/24 # 替换为实际外部代理或 CDN 回源网段
+     ```
+
+3. **公网 CDN 直接回源到 Halo（不经过本地反向代理）**
+
+   当 CDN 直接连接 Halo 的 `8090` 端口时，Halo 看到的直连 IP 是 CDN 回源节点 IP，默认不在 `halo.proxy.trusted-proxies` 中。此时仅配置 `halo.proxy.client-ip-header` 不会生效，需要先将 CDN 回源 IP 或 CIDR 加入 `halo.proxy.trusted-proxies`（配置该项会覆盖默认列表，请保留实际存在的内网和回环网段），再按需配置 `halo.proxy.client-ip-header`：
+
+   ```yaml title="~/.halo2/application.yaml"
+   halo:
+     proxy:
+       trusted-proxies:
+         - 198.51.100.0/24 # 替换为实际 CDN 回源网段
+         - 127.0.0.0/8
+         - 10.0.0.0/8
+       client-ip-header: CF-Connecting-IP # 可选，留空时使用 X-Forwarded-For 解析
+   ```
+
+   同时应通过安全组或防火墙限制 `8090` 仅允许 CDN 回源地址访问。使用 CDN 专属客户端 IP 请求头时，需确认 CDN 会覆盖客户端自带的同名请求头；若 CDN 仅追加标准 `X-Forwarded-For`，可不设置 `halo.proxy.client-ip-header`，Halo 会从右向左跳过可信的 CDN 回源地址。
+
+4. **直接公网暴露 8090 端口（无反向代理）**
+
+   默认配置下公网直连请求的来源 IP 不会命中私有网段，伪造的转发头已被忽略；如需彻底关闭所有转发头处理，可显式置空可信代理列表：
+
+   ```yaml
+   command:
+     - --halo.proxy.trusted-proxies=
+   ```
 
 ## Redis 集成
 
