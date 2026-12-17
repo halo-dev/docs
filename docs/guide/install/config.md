@@ -136,6 +136,8 @@ Web 服务相关：
 
 从 Halo 2.28.0 开始，为防止客户端通过伪造 `X-Forwarded-For`、`X-Forwarded-Host` 等请求头绕过登录、评论、注册等限流机制，Halo 仅在直连 TCP 来源命中 `halo.proxy.trusted-proxies` 时才会解析转发头，并在解析 `X-Forwarded-For` 时按从右向左的顺序跳过可信代理，取第一个不可信的 IP 作为真实客户端 IP（未携带 `X-Forwarded-For` 时回退读取 `X-Real-IP`）。
 
+目前 Halo 仅解析 `X-Forwarded-*` 与 `X-Real-IP`，暂不支持 RFC 7239 的 `Forwarded` 请求头；如果反向代理仅发送 `Forwarded`，Halo 会将直连代理地址视为客户端 IP。
+
 `halo.proxy.trusted-proxies` 默认信任本地回环与内网私有网段：
 
 - `127.0.0.0/8`、`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`169.254.0.0/16`
