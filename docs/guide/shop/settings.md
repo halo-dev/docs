@@ -7,7 +7,7 @@ description: 配置 Halo 商城的匿名购买、订阅菜单、联系方式、�
 限 [Halo 商城版](../prepare.md#发行版本) 可用。
 :::
 
-登录 Halo 控制台，进入 **商店 -> 设置**。支付方式和销售渠道分别参见[支付方式](./payments.mdx)与[销售渠道](./sales-channels.mdx)，本页介绍其余设置。
+登录 Halo 控制台，进入 **商店 -> 设置**。支付方式、销售渠道和物流服务分别参见[支付方式](./payments.mdx)、[销售渠道](./sales-channels.mdx)与[物流与运费](./shipping.mdx)，本页介绍其余设置。
 
 ## 店铺
 

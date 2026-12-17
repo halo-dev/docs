@@ -181,20 +181,24 @@ import {
 </template>
 ```
 
+### 受控展开状态
+
+`shown` 一旦传入（包括显式传入 `false`），菜单就进入受控模式。推荐使用 `v-model:shown`；如果只传 `:shown` 而不响应 `update:shown`，选择菜单项、点击外部、按 Esc 以及调用 `show()`、`hide()` 都只会发出 `update:shown(true/false)` 请求，菜单不会自行展开或收起。父组件不更新 `shown` 时菜单保持当前状态。不传 `shown` 时由组件自己管理展开状态。
+
 ## VDropdown Props
 
-| 属性             | 类型                                            | 默认值      | 说明                                                                              |
-| ---------------- | ----------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
-| `shown`          | `boolean`                                       | -           | 受控展开状态，支持 `v-model:shown`；不传时由组件自己管理                          |
-| `triggers`       | `string[]`                                      | `["click"]` | 打开菜单的触发方式，目前支持 `click`；传空数组时只能通过 `show()` 或 `shown` 打开 |
-| `placement`      | `VDropdownPlacement`                            | `"bottom"`  | 弹出位置，可选 `top`、`bottom`、`left`、`right` 及 `-start`、`-end` 组合          |
-| `distance`       | `number`                                        | `5`         | 弹出层与触发元素的间距，单位为像素                                                |
-| `arrow`          | `boolean`                                       | `true`      | 是否显示指向触发元素的箭头                                                        |
-| `autoHide`       | `boolean`                                       | `true`      | 点击外部或焦点移出时是否关闭                                                      |
-| `popperClass`    | `string \| string[] \| Record<string, boolean>` | -           | 追加到弹出层的 class                                                              |
-| `unmountOnHide`  | `boolean`                                       | `true`      | 关闭后是否卸载弹出层内容；菜单内含弹窗等有状态组件时设为 `false`                  |
-| `popperTriggers` | `string[]`                                      | `[]`        | 为兼容 floating-vue 保留，暂不影响行为                                            |
-| `disposeTimeout` | `number \| null`                                | `150`       | 已废弃，为兼容 floating-vue 保留，不再影响行为                                    |
+| 属性             | 类型                                            | 默认值      | 说明                                                                                       |
+| ---------------- | ----------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------ |
+| `shown`          | `boolean`                                       | `undefined` | 受控的展开状态，支持 `v-model:shown`；显式传入（包括 `false`）即受控，省略时由组件自己管理 |
+| `triggers`       | `string[]`                                      | `["click"]` | 打开菜单的触发方式，目前支持 `click`；传空数组时只能通过 `show()` 或 `shown` 打开          |
+| `placement`      | `VDropdownPlacement`                            | `"bottom"`  | 弹出位置，可选 `top`、`bottom`、`left`、`right` 及 `-start`、`-end` 组合                   |
+| `distance`       | `number`                                        | `5`         | 弹出层与触发元素的间距，单位为像素                                                         |
+| `arrow`          | `boolean`                                       | `true`      | 是否显示指向触发元素的箭头                                                                 |
+| `autoHide`       | `boolean`                                       | `true`      | 点击外部或焦点移出时是否关闭                                                               |
+| `popperClass`    | `string \| string[] \| Record<string, boolean>` | -           | 追加到弹出层的 class                                                                       |
+| `unmountOnHide`  | `boolean`                                       | `true`      | 关闭后是否卸载弹出层内容；菜单内含弹窗等有状态组件时设为 `false`                           |
+| `popperTriggers` | `string[]`                                      | `[]`        | 为兼容 floating-vue 保留，暂不影响行为                                                     |
+| `disposeTimeout` | `number \| null`                                | `150`       | 已废弃，为兼容 floating-vue 保留，不再影响行为                                             |
 
 ## VDropdownItem Props
 
@@ -207,17 +211,17 @@ import {
 
 ## Emits
 
-| 组件            | 事件           | 参数         | 说明                                    |
-| --------------- | -------------- | ------------ | --------------------------------------- |
-| `VDropdownItem` | `click`        | `MouseEvent` | 点击菜单项时触发，`disabled` 时不会触发 |
-| `VDropdown`     | `show`         | -            | 弹出层显示时触发                        |
-| `VDropdown`     | `hide`         | -            | 弹出层隐藏时触发                        |
-| `VDropdown`     | `apply-show`   | -            | 弹出层内容渲染完成并显示后触发          |
-| `VDropdown`     | `update:shown` | `boolean`    | 弹出层显示状态变化时触发                |
+| 组件            | 事件           | 参数         | 说明                                                                       |
+| --------------- | -------------- | ------------ | -------------------------------------------------------------------------- |
+| `VDropdownItem` | `click`        | `MouseEvent` | 点击菜单项时触发，`disabled` 时不会触发                                    |
+| `VDropdown`     | `show`         | -            | 弹出层显示时触发                                                           |
+| `VDropdown`     | `hide`         | -            | 弹出层隐藏时触发                                                           |
+| `VDropdown`     | `apply-show`   | -            | 弹出层内容渲染完成并显示后触发                                             |
+| `VDropdown`     | `update:shown` | `boolean`    | 打开或关闭请求以及非受控显示状态变化时触发；受控模式下需父组件更新 `shown` |
 
 ## 方法
 
-通过模板 ref 调用 `show()` 和 `hide()` 可以手动控制展开状态，适合把 `triggers` 设为空数组后完全由代码控制的场景。
+通过模板 ref 调用 `show()` 和 `hide()` 可以手动控制展开状态，适合把 `triggers` 设为空数组后完全由代码控制的场景。受控模式下 `show()`、`hide()` 只发出 `update:shown` 请求，需要父组件更新 `shown` 才会生效。
 
 ```vue
 <script lang="ts" setup>

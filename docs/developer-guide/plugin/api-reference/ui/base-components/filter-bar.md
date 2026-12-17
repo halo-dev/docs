@@ -94,6 +94,8 @@ const createdAt = ref<{ start?: string; end?: string }>();
 
 收纳基于筛选栏自身的可用宽度，而不是整个窗口，因此侧边栏折叠或列表容器变窄时也会生效。设置 `collapsible` 为 `false` 可以始终保留行内筛选；把 `mode` 设为 `inline` 时筛选始终可见，空间不足时换行显示，不会收纳。
 
+如果没有任何可以出现在统一面板中的筛选项（例如只设置了外部筛选，或者自定义控件没有注册为筛选项），窄屏下不会显示统一筛选图标按钮，避免展开一个空面板；清除按钮仍按筛选状态正常显示。已禁用的筛选项会在统一面板中显示为禁用，无法选择或展开；正在查看的筛选项变为禁用时，面板会返回筛选项列表。
+
 ### 一键清除
 
 任意筛选有值时，筛选栏最前面出现一个清除按钮，点击后清空所有已注册的筛选，并触发 `clear` 事件。如果页面中还有不属于筛选栏的筛选条件，可以用 `hasExternalFilters` 让它们也计入筛选状态，并在 `clear` 事件里重置：
@@ -121,7 +123,11 @@ const status = ref<string>();
 </template>
 ```
 
-通过 `clear` 插槽可以替换默认的清除按钮，插槽参数为 `clear` 和 `hasFilters`。
+`hasExternalFilters` 适合只有一个外部筛选条件的场景，此时它在统一触发按钮上也计为 1 个已启用筛选。如果有多个外部筛选条件需要分别计数，改用 `externalFilterCount` 传入实际数量，它会和筛选栏内的筛选项一起计入 `activeCount`、触发按钮的角标和无障碍名称；未设置 `externalFilterCount` 时才按 `hasExternalFilters` 计算。
+
+通过 `clear` 插槽可以替换默认的清除按钮，插槽参数为 `clear`、`hasFilters` 和 `clearDisabled`。
+
+禁用或只读的筛选不会被共享清除操作清空。当有值的筛选都不可清除时，清除按钮会被禁用；替换默认按钮时可以用 `clearDisabled` 同步禁用状态，`VFilterBar` 实例也暴露了同名属性。
 
 ### 接入自定义筛选
 
@@ -191,17 +197,20 @@ function select(value: string, close: () => void) {
 
 触发器需要自己处理展开和收起，统一面板只负责在窄屏时提供入口。`active` 决定该项是否计入已启用数量，`summary` 是统一面板中显示在右侧的当前值。
 
+直接使用 `useFilterBarEntry` 注册时，还可以提供 `isDisabled` 和 `getCanClear` 回调：`isDisabled` 返回 `true` 时该项在统一面板中显示为禁用、无法展开；`getCanClear` 返回 `false` 时清除该项的操作会被跳过，只有这类筛选有值时共享清除按钮也会禁用。省略时视为未禁用且可清除。
+
 ## VFilterBar Props
 
-| 属性                 | 类型                           | 默认值      | 说明                                                   |
-| -------------------- | ------------------------------ | ----------- | ------------------------------------------------------ |
-| `label`              | `string`                       | `undefined` | 统一筛选面板的标题，未设置时使用组件库内置文案         |
-| `panelWidth`         | `string`                       | `"22rem"`   | 统一筛选面板的宽度                                     |
-| `mode`               | `"toolbar" \| "inline"`        | `"toolbar"` | `toolbar` 在窄屏收纳，`inline` 始终显示并允许换行      |
-| `collapsible`        | `boolean`                      | `true`      | 是否允许收纳，仅在 `toolbar` 模式下生效                |
-| `spacing`            | `"xs" \| "sm" \| "md" \| "lg"` | `"sm"`      | 筛选控件之间的间距                                     |
-| `clearLabel`         | `string`                       | `undefined` | 清除按钮的无障碍标签，未设置时使用组件库内置文案       |
-| `hasExternalFilters` | `boolean`                      | `false`     | 筛选栏之外是否有生效的筛选条件，用于共享同一个清除按钮 |
+| 属性                  | 类型                           | 默认值      | 说明                                                                                                       |
+| --------------------- | ------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| `label`               | `string`                       | `undefined` | 统一筛选面板的标题，未设置时使用组件库内置文案                                                             |
+| `panelWidth`          | `string`                       | `"22rem"`   | 统一筛选面板的宽度                                                                                         |
+| `mode`                | `"toolbar" \| "inline"`        | `"toolbar"` | `toolbar` 在窄屏收纳，`inline` 始终显示并允许换行                                                          |
+| `collapsible`         | `boolean`                      | `true`      | 是否允许收纳，仅在 `toolbar` 模式下生效                                                                    |
+| `spacing`             | `"xs" \| "sm" \| "md" \| "lg"` | `"sm"`      | 筛选控件之间的间距                                                                                         |
+| `clearLabel`          | `string`                       | `undefined` | 清除按钮的无障碍标签，未设置时使用组件库内置文案                                                           |
+| `hasExternalFilters`  | `boolean`                      | `false`     | 筛选栏之外是否有生效的筛选条件，用于共享同一个清除按钮；未设置 `externalFilterCount` 时计为 1 个已启用筛选 |
+| `externalFilterCount` | `number`                       | `undefined` | 筛选栏之外生效的筛选条件数量，会与栏内筛选一起计入 `activeCount`、统一触发按钮的角标和无障碍名称           |
 
 ## VFilterBar 事件
 
@@ -211,20 +220,21 @@ function select(value: string, close: () => void) {
 
 ## VFilterBar 插槽
 
-| 插槽      | 参数                  | 说明           |
-| --------- | --------------------- | -------------- |
-| `default` | -                     | 筛选控件       |
-| `clear`   | `clear`、`hasFilters` | 自定义清除按钮 |
+| 插槽      | 参数                                   | 说明           |
+| --------- | -------------------------------------- | -------------- |
+| `default` | -                                      | 筛选控件       |
+| `clear`   | `clear`、`hasFilters`、`clearDisabled` | 自定义清除按钮 |
 
 ## VFilterBar 暴露的属性与方法
 
 通过模板引用访问：
 
-| 属性/方法     | 说明                   |
-| ------------- | ---------------------- |
-| `hasFilters`  | 是否有生效的筛选条件   |
-| `activeCount` | 已启用的筛选项数量     |
-| `clearAll()`  | 清空筛选栏内的所有筛选 |
+| 属性/方法       | 说明                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| `hasFilters`    | 是否有生效的筛选条件                                                                      |
+| `activeCount`   | 已启用的筛选项数量，包含通过 `externalFilterCount` 或 `hasExternalFilters` 计入的外部筛选 |
+| `clearDisabled` | 当前是否没有可清除的筛选，清除按钮据此禁用                                                |
+| `clearAll()`    | 清空筛选栏内所有可清除的筛选                                                              |
 
 ## VFilterBarItem Props
 

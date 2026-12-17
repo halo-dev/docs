@@ -113,13 +113,15 @@ JavaScript 写请求可以使用内置组件采用的 `X-XSRF-TOKEN` 请求头�
 
 ## 读取和提交结算
 
-| 方法与路径                                                                  | 用途                                                |
-| --------------------------------------------------------------------------- | --------------------------------------------------- |
-| `GET /shop/checkout/{contextId}/context`                                    | 读取当前会话结算上下文和计算结果                    |
-| `POST /shop/checkout/{contextId}/discount`                                  | JSON `{ "code": "优惠码" }`，应用折扣               |
-| `DELETE /shop/checkout/{contextId}/discount`                                | 移除折扣                                            |
-| `PUT /apis/uc.api.ecommerce.halo.run/v1alpha1/checkout/{contextId}/coupons` | 登录客户应用优惠券，JSON 字段为 `customerCouponIds` |
-| `POST /shop/checkout/{contextId}/submit`                                    | 提交结算表单并创建订单                              |
+| 方法与路径                                                                  | 用途                                                                          |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `GET /shop/checkout/{contextId}/context`                                    | 读取当前会话结算上下文和计算结果                                              |
+| `POST /shop/checkout/{contextId}/shipping`                                  | 2.28.0 起按所选地址或省份重算运费并返回 `CheckoutContextResponse`             |
+| `POST /shop/checkout/{contextId}/discount`                                  | JSON `{ "code": "优惠码" }`，应用折扣                                         |
+| `DELETE /shop/checkout/{contextId}/discount`                                | 移除折扣                                                                      |
+| `PUT /apis/uc.api.ecommerce.halo.run/v1alpha1/checkout/{contextId}`         | 2.28.0 起保存后按新地址重算运费并返回 `CheckoutContextResponse`（原为 `204`） |
+| `PUT /apis/uc.api.ecommerce.halo.run/v1alpha1/checkout/{contextId}/coupons` | 登录客户应用优惠券，JSON 字段为 `customerCouponIds`                           |
+| `POST /shop/checkout/{contextId}/submit`                                    | 提交结算表单并创建订单                                                        |
 
 结算提交同样使用表单编码。主要字段包括：
 
@@ -128,13 +130,26 @@ JavaScript 写请求可以使用内置组件采用的 `X-XSRF-TOKEN` 请求头�
 - `customerNotes`、`saveAsNewAddress`。
 - 游客的 `email`，以及 `_csrf`。
 
-模型中还包含 `items[i].selectedShippingRateId`，但 Halo 商城版 2.27 尚未实现配送方式选择与运费计算，不应依赖该字段完成配送计费。
+结算明细中的 `items[i].selectedShippingRateId`（以及准备结算条目中的同名字段）仅为兼容保留，在 Halo 商城版 2.28.0 中已弃用并被忽略，不能用于指定运费。
 
 地址字段和必填约束应按 API 模型 `CheckoutSubmitRequest`、`UserAddressUpsertRequest` 处理。游客不能借用用户地址簿，提交时使用自己的联系信息；订阅商品要求登录。
 
 展示金额时读取结算响应中的 `calculateResult`，优惠券可能部分成功，应同时处理 `appliedCoupons` 与 `rejectedCoupons`。重新计算失败时，保留用户已填写的表单并展示错误，不要把已有内容替换成空白页。
 
 提交成功返回重定向：待支付订单进入支付页，已经支付的订单进入对应订单页。游客跳转还可能携带访问令牌，**应遵循服务端返回地址**。使用原生表单可以直接完成页面跳转；若改用 `fetch`，需要自行处理浏览器导航，不能把最终 HTML 当作 JSON 解析。
+
+## 物流与运费
+
+Halo 商城版 2.27 不计算运费。2.28.0 起，服务端按商品的物流服务和收货省份计算运费。`POST /shop/checkout/{contextId}/shipping` 接受 JSON：
+
+- `selectedAddressId`：登录客户已保存的地址 ID，优先于 `provinceCode`。
+- `provinceCode`：未选择地址时按省份估算使用的中国大陆省级行政区编码；与 `selectedAddressId` 都为空时清除已选目的地。
+
+该接口会更新当前会话结算上下文的配送目的地并重算，返回 `CheckoutContextResponse`。有需要配送的商品但尚未选择地址或没有可用省份时，结算结果的 `shippingPending` 为 `true`、`shippingDetails` 为空且 `shippingFeeAmount` 为 `0`；仅包含无需配送商品时 `shippingPending` 为 `false`。提交订单时，服务端会按最终地址再次计算并执行价格一致性校验。
+
+`CalculateResult.shippingDetails` 按物流服务返回，每条包含 `shippingProfileId`、`shippingProfileName`、`shippingZoneId`、`shippingZoneName` 和 `shippingFee`，按物流服务 ID 排序。商品解析顺序是商品关联的 `shippingProfileId`、默认物流服务，再到不计算运费。同一物流服务的商品按收货省份匹配区域（未命中时使用省份为空的兜底区域），合并件数或重量后只计一次，不同物流服务的金额相加。按重量计费时，参与计算的规格都必须有大于 0 的重量，否则计算失败，不按 0 克处理。完整计费规则见[物流与运费](../../../guide/shop/shipping.mdx#配置配送区域与计费规则)。
+
+订单响应中的 `shippingDetails` 保存下单时的明细快照，之后修改物流服务不会改写历史订单。`selectedShippingRateId` 保留用于兼容但已弃用且不再影响运费；`shippingFeeAmount` 与 `payableAmount` 仍以服务端结算结果为准。
 
 ## 支付
 

@@ -647,6 +647,7 @@ UI 效果：
 - `weekStartsOn`：每周的第一天，`0` 为周日。
 - `numberOfMonths`：并排显示的月数，默认为 `1`。
 - `minDate`、`maxDate`：可选的最小和最大日期，格式为 `YYYY-MM-DD`。
+- `readonly`：是否只读，默认为 `false`；只读时可以打开面板浏览和切换月份，但不能修改值。
 
 #### 示例
 

@@ -5,7 +5,7 @@ description: 使用 VEmpty 在 Halo 插件列表中展示无数据时的占位�
 
 当列表或页面没有数据时，使用 `VEmpty` 展示友好的空状态提示，并提供下一步操作。
 
-从 2.28.0 开始，`VEmpty` 新增 `size`、`showImage`、`imageAlt` 属性和 `#title` 插槽，并只渲染实际提供了内容的部分；不传这些属性时，默认外观与之前一致。
+从 2.28.0 开始，`VEmpty` 新增 `size`、`showImage`、`imageAlt`、`role` 和 `live` 属性以及 `#title` 插槽，并只渲染实际提供了内容的部分；不传这些属性时，默认外观与之前一致。
 
 ## 引入
 
@@ -13,7 +13,7 @@ description: 使用 VEmpty 在 Halo 插件列表中展示无数据时的占位�
 import { VEmpty } from "@halo-dev/components";
 ```
 
-从 2.28.0 开始还导出了尺寸类型 `EmptySize`（`"sm" | "md"`）。
+从 2.28.0 开始还导出了类型 `EmptySize`（`"sm" | "md"`）、`EmptyRole` 和 `EmptyLive`。
 
 ## 示例
 
@@ -93,16 +93,22 @@ import { VEmpty } from "@halo-dev/components";
 </template>
 ```
 
+## 无障碍
+
+`VEmpty` 的根元素默认使用 `role="status"` 和 `aria-live="polite"`，与之前的行为保持兼容。从 2.28.0 开始可以通过 `role` 和 `live` 调整：`role="alert"` 时 `live` 默认改为 `assertive`，`role="none"` 时默认关闭播报，显式传入的 `live` 始终优先。
+
 ## Props
 
-| 属性        | 类型           | 默认值      | 说明                                                               |
-| ----------- | -------------- | ----------- | ------------------------------------------------------------------ |
-| `title`     | `string`       | `undefined` | 空状态标题，从 2.28.0 开始也可以用 `#title` 插槽                   |
-| `message`   | `string`       | `undefined` | 补充说明                                                           |
-| `image`     | `string`       | `undefined` | 自定义图片地址，默认使用内置插图                                   |
-| `imageAlt`  | `string`       | `""`        | 插图的替代文本，从 2.28.0 开始支持；默认留空，因为内置插图仅作装饰 |
-| `size`      | `"sm" \| "md"` | `"md"`      | 空状态尺寸，从 2.28.0 开始支持；`sm` 会缩小插图、间距和内边距      |
-| `showImage` | `boolean`      | `true`      | 是否显示插图，从 2.28.0 开始支持；设为 `false` 得到纯文字空状态    |
+| 属性        | 类型                                      | 默认值         | 说明                                                                                                   |
+| ----------- | ----------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------ |
+| `title`     | `string`                                  | `undefined`    | 空状态标题，从 2.28.0 开始也可以用 `#title` 插槽                                                       |
+| `message`   | `string`                                  | `undefined`    | 补充说明                                                                                               |
+| `image`     | `string`                                  | `undefined`    | 自定义图片地址，默认使用内置插图                                                                       |
+| `imageAlt`  | `string`                                  | `""`           | 插图的替代文本，从 2.28.0 开始支持；默认留空，因为内置插图仅作装饰                                     |
+| `size`      | `"sm" \| "md"`                            | `"md"`         | 空状态尺寸，从 2.28.0 开始支持；`sm` 会缩小插图、间距和内边距                                          |
+| `showImage` | `boolean`                                 | `true`         | 是否显示插图，从 2.28.0 开始支持；设为 `false` 得到纯文字空状态                                        |
+| `role`      | `"status" \| "alert" \| "none" \| string` | `"status"`     | 无障碍角色；设为 `none` 可关闭状态播报，从 2.28.0 开始支持                                             |
+| `live`      | `"assertive" \| "polite" \| "off"`        | 按 `role` 决定 | 读屏播报的紧急程度：`alert` 默认 `assertive`，`none` 默认 `off`，其余默认 `polite`，从 2.28.0 开始支持 |
 
 ## Slots
 
