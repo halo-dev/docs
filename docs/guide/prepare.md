@@ -107,7 +107,7 @@ Halo 理论上可以运行在任何支持 Docker 及 Java 的平台。
 
 如果使用 Docker 镜像部署，那么无需在服务器上安装 JRE。但目前我们也提供了 jar 文件部署的方式，文档可参考：
 
-- [使用 JAR 文件部署](./install/jar-file.md)
+- [使用 JAR 文件部署](./install/jar-file.mdx)
 
 :::info Java 版本要求
 版本要求：
@@ -126,7 +126,7 @@ Halo 目前支持以下数据库：
 - MariaDB
 - H2
 
-其中，H2 不需要单独运行，其他数据库需要单独安装并配置。一般情况下，推荐按照 [使用 Docker Compose 部署](./install/docker-compose.md) 文档将 Halo 和数据库容器编排在一起。
+其中，H2 不需要单独运行，其他数据库需要单独安装并配置。一般情况下，推荐按照 [使用 Docker Compose 部署](./install/docker-compose.mdx) 文档将 Halo 和数据库容器编排在一起。
 
 :::warning 不建议在生产环境使用 H2
 不推荐在生产环境使用默认的 H2 数据库，这可能因为操作不当导致数据文件损坏。如果因为某些原因（如内存不足以运行独立数据库）必须要使用，建议按时[备份数据](../guide/use/backup.md)。
@@ -180,7 +180,7 @@ Halo 目前支持以下数据库：
 
 包含了各种站点页面模板的资源包。用户访问 Halo 站点浏览到的内容及样式，由 Halo 管理端所配置使用的主题所决定。
 
-相关使用文档：[主题管理相关功能说明](../guide/use/themes.md)
+相关使用文档：[主题管理相关功能说明](../guide/use/themes.mdx)
 
 ### 插件
 
