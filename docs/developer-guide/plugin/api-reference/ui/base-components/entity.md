@@ -33,7 +33,7 @@ const items = [
         <VEntityField :title="item.name" :description="item.description" />
       </template>
       <template #end>
-        <span class="text-xs text-gray-500">已发布</span>
+        <span class="text-xs text-foreground-muted">已发布</span>
       </template>
     </VEntity>
   </VEntityContainer>
@@ -143,11 +143,13 @@ const items = [
 | `width`       | `string \| number` | `undefined` | 固定宽度，数字会按像素处理 |
 | `maxWidth`    | `string \| number` | `undefined` | 最大宽度，数字会按像素处理 |
 
+未设置 `route` 且监听了 `click` 事件时，标题会渲染为可聚焦的按钮角色，按 Enter 或空格可触发 `click`；设置了 `route` 时标题渲染为路由链接，不再额外添加按钮角色。
+
 ## Emits
 
-| 组件           | 事件    | 参数 | 说明           |
-| -------------- | ------- | ---- | -------------- |
-| `VEntityField` | `click` | -    | 点击标题时触发 |
+| 组件           | 事件    | 参数         | 说明                                                                              |
+| -------------- | ------- | ------------ | --------------------------------------------------------------------------------- |
+| `VEntityField` | `click` | `MouseEvent` | 点击标题时触发；从 Halo 2.28.0 开始传递原生鼠标事件，通过键盘激活标题时同样会触发 |
 
 ## Slots
 

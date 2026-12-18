@@ -102,7 +102,7 @@ description: Halo 插件安装、启用与卸载，及应用市场等获取渠�
 
 ![Extension point settings entry](/img/user-guide/plugins/extension-point-settings-entry.png)
 
-进入插件管理，点击右上角的 `扩展配置` 按钮即可进入扩展配置页面。
+进入插件管理，在左侧导航栏展开「插件」，点击「扩展配置」即可进入扩展配置页面。
 
 ![Extension point settings](/img/user-guide/plugins/extension-point-settings.png)
 

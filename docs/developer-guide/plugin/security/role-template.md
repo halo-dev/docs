@@ -17,6 +17,7 @@ description: 为 Halo 插件的资源型和非资源型 API 定义 Role 角色�
 - **UI 权限**：如果需要在前端界面上控制某个角色的权限，可以通过 `rbac.authorization.halo.run/ui-permissions` 作为 key 的 `metadata.annotations` 来声明。
 - **角色模板分组**：如果需要将多个角色模板归为一组显示，可以通过 `rbac.authorization.halo.run/module` 作为 key 的 `metadata.annotations` 来声明分组名称。
 - **角色显示名称**：如果需要在前端界面上显示角色的友好名称，可以通过 `rbac.authorization.halo.run/display-name` 作为 key 的 `metadata.annotations` 来声明显示名称。
+- **角色描述**：如果需要在前端界面上为角色模板显示说明文本，可以通过 `rbac.authorization.halo.run/description` 作为 key 的 `metadata.annotations` 来声明描述（Halo 2.28.0 起支持，服务端常量为 `Role.DESCRIPTION_ANNO`）。控制台会按当前界面语言查找对应翻译，找不到时直接显示注解原文；未设置时不显示描述。
 - **隐藏角色模板**：如果不想在前端界面上显示某个角色模板，可以通过 `halo.run/hidden: "true"` 的 `metadata.labels` 来隐藏角色模板。
 
 角色模板定义的基本框架如下：
@@ -106,6 +107,7 @@ metadata:
   annotations:
     rbac.authorization.halo.run/module: "Persons Management"
     rbac.authorization.halo.run/display-name: "Person Manage"
+    rbac.authorization.halo.run/description: "View persons and their basic information"
     rbac.authorization.halo.run/ui-permissions: |
       ["plugin:my-plugin:person:view"]
 rules:
@@ -124,6 +126,7 @@ metadata:
       [ "role-template-view-person" ]
     rbac.authorization.halo.run/module: "Persons Management"
     rbac.authorization.halo.run/display-name: "Person Manage"
+    rbac.authorization.halo.run/description: "Manage persons and their detailed information"
     rbac.authorization.halo.run/ui-permissions: |
       ["plugin:my-plugin:person:manage"]
 rules:
@@ -153,6 +156,7 @@ rules:
 - `rbac.authorization.halo.run/dependencies`：用于声明角色间的依赖关系，例如管理角色必须要依赖查看角色，以避免分配了管理权限却没有查看权限的情况。
 - `rbac.authorization.halo.run/module`：角色模板分组名称。在此示例中，管理 Person 的模板角色将和查看 Person 的模板角色将被在 UI 层面归为一组展示。
 - `rbac.authorization.halo.run/display-name`：模板角色的显示名称，用于展示为用户可读的名称信息。
+- `rbac.authorization.halo.run/description`：模板角色的描述文本（Halo 2.28.0 起支持），用于在角色管理和个人访问令牌的权限选择器中展示权限说明。未设置时不显示描述。
 
 ### UI 权限控制 {#ui-permissions}
 

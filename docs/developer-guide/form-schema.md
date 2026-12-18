@@ -113,6 +113,7 @@ Halo 只会从 `formSchema` 的直接子节点中提取同时具有 `name` 和 `
 | [`attachmentGroupSelect`](#attachmentgroupselect) / [`attachmentPolicySelect`](#attachmentpolicyselect)                                   | 选择附件分组或存储策略 | `string`               |
 | [`code`](#code)                                                                                                                           | 编辑代码或结构化文本   | `string`               |
 | [`color`](#color)                                                                                                                         | 选择颜色               | `string`               |
+| [`datepicker`](#datepicker) / [`datetimepicker`](#datetimepicker)                                                                         | 选择日期或日期时间     | `string`               |
 | [`menuSelect`](#menuselect) / [`menuItemSelect`](#menuitemselect) / [`menuCheckbox`](#menucheckbox) / [`menuRadio`](#menuradio)           | 选择菜单或菜单项       | 资源名称或资源名称数组 |
 | [`postSelect`](#postselect) / [`singlePageSelect`](#singlepageselect)                                                                     | 选择文章或独立页面     | 资源名称               |
 | [`categorySelect`](#categoryselect) / [`tagSelect`](#tagselect) / [`categoryCheckbox`](#categorycheckbox) / [`tagCheckbox`](#tagcheckbox) | 选择分类或标签         | `string` 或 `string[]` |
@@ -631,6 +632,55 @@ UI 效果：
   value: "#2563eb"
 ```
 
+### datepicker
+
+日期选择器，点击后在日历中选择日期，保存 `YYYY-MM-DD` 格式的字符串。
+
+**引入版本**：2.28.0
+
+#### 参数
+
+- `placeholder`：未选择时显示的提示文字。
+- `format`：把保存值转换为显示文字的函数，例如 `(value) => value.replaceAll("-", "/")`。只能在以 JavaScript 定义 Schema 时使用，YAML 中无法声明函数。
+- `clearable`：是否显示清除按钮，默认为 `true`。
+- `calendarLocale`：日历使用的语言，默认使用 Console 当前语言。
+- `weekStartsOn`：每周的第一天，`0` 为周日。
+- `numberOfMonths`：并排显示的月数，默认为 `1`。
+- `minDate`、`maxDate`：可选的最小和最大日期，格式为 `YYYY-MM-DD`。
+- `readonly`：是否只读，默认为 `false`；只读时可以打开面板浏览和切换月份，但不能修改值。
+
+#### 示例
+
+```yaml
+- $formkit: datepicker
+  name: start_date
+  label: 开始日期
+  minDate: "2026-01-01"
+  value: "2026-01-01"
+```
+
+### datetimepicker
+
+日期时间选择器，选择日期后在面板底部设置时间，保存 `YYYY-MM-DDTHH:mm` 格式的字符串，精确到分钟。
+
+**引入版本**：2.28.0
+
+#### 参数
+
+除 [`datepicker`](#datepicker) 的参数外，还支持：
+
+- `defaultTime`：还没有选择时间时使用的时间，默认为 `00:00`。
+- `hourCycle`：时间输入的 12 或 24 小时制，默认为 `24`。
+
+#### 示例
+
+```yaml
+- $formkit: datetimepicker
+  name: publish_time
+  label: 发布时间
+  defaultTime: "09:00"
+```
+
 ### menuSelect
 
 #### 描述
@@ -857,6 +907,7 @@ menuSelect 基于 select，并兼容 select 的[参数](#select-params)。
   - `name`：Iconify 的图标名称，需要在使用的地方自行加载图标
 - `value-only`：是否仅返回图标数据，默认为 `false`
 - `popper-placement`：图标选择弹窗的打开位置，默认为 `auto`，可以为：`auto`、`auto-end`、`auto-start`、`bottom`、`bottom-end`、`bottom-start`、`left`、`left-end`、`left-start`、`right`、`right-end`、`right-start`、`top`、`top-end`、`top-start`
+  - 自 2.28.0 起，弹窗由共享的弹出层组件渲染，`auto`、`auto-end`、`auto-start` 均使用默认的 `bottom-start` 位置，并在空间不足时自动翻转和偏移，不再区分 start / end 对齐。需要固定方向时，请显式指定 `bottom`、`top-start` 等具体值。
 - `sizing`：图标尺寸配置对象（引入版本：2.23.0），包含以下属性：
   - `enabled`：是否显示图标尺寸配置，默认为 `false`
   - `default`：默认尺寸，字符串类型，默认为 `"24"`
@@ -914,11 +965,22 @@ UI 效果：
 - `addAttrs`：添加按钮的额外属性
 - `emptyText`: 当数组为空时显示的文本
 - `itemLabels`: 列表元素上显示的内容，数据类型为 `{ type: "image" | "text" | "iconify" | "color"; label: string }[]`
+- `itemFormMode`：条目子表单的展示方式。默认值为 `modal`，点击条目后打开弹窗编辑；设为 `accordion` 时改为在当前表单中以内联折叠面板展开编辑（引入版本：2.28.0）
 
 :::tip 建议设置 itemLabels
 强烈建议为 `array` 设置 `itemLabels` 属性，以便于更直观的展示元素内容，设置的元素内容将按照设置顺序展示在列表元素上。
 
 在 `itemLabels` 中定义 `label` 时，可以使用 `$value` 指向当前项的值，也可以使用 `$value.name`、`$value.profile.name` 等路径读取嵌套字段。
+:::
+
+:::info 折叠面板模式
+`itemFormMode: accordion` 与默认的 `modal` 模式在数据结构和校验规则上一致，只改变条目的编辑方式：
+
+- 条目直接展开在当前表单中，可以同时看到列表的其余内容和条目摘要，减少弹窗切换。
+- 支持拖拽排序、新增、编辑、取消和删除，`min` 限制下的条目不能删除；校验信息显示在展开的条目内。
+- 展开的条目在切换、保存或删除时写入表单值。若表单由自定义代码提交，需要在提交前调用 `array` 组件实例上的 `commitOpenAccordionItem()` 提交尚未保存的条目，该方法在校验不通过时返回 `false`。
+
+已有的表单不设置 `itemFormMode` 时行为不变。
 :::
 
 #### 示例

@@ -94,7 +94,7 @@ Halo 还提供附件、文章、单页面、分类、标签、菜单、图标和
 
 插件 UI 应先在目标版本的 Halo Core 或当前官方插件中查找相同页面类型，再选择组件：
 
-- 普通管理页使用 `VPageHeader` 和 `VCard`。
+- 普通管理页使用 `VPageShell` 包裹 `VPageHeader` 和内容；Halo 2.28.0 之前的版本直接使用 `VPageHeader`。
 - 资源列表使用 `VEntityContainer`、`VEntity`、`VEntityField`、`VEmpty` 和 `VLoading`。
 - 关键词搜索使用 [`SearchInput`](../../api-reference/ui/components/search-input.md)。
 - 确认和删除操作使用 `Dialog`，操作结果使用 `Toast`。

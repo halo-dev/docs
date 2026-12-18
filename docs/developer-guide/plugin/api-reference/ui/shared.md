@@ -5,7 +5,7 @@ description: 使用 Halo 2.22.0 起提供的 @halo-dev/ui-shared 共享工具库
 
 从 Halo 2.22 开始，Halo 为插件的 UI 部分提供了共享的工具库并放置在了 `@halo-dev/ui-shared` 中，利用这些工具，可以减少部分开发工作量。
 
-使用这些工具需要将插件项目的 `@halo-dev/ui-shared`（前 [@halo-dev/console-shared](../../api-changelog.md#halo-devconsole-shared-改名)）依赖升级到 2.22.0。并在发布新版本插件时，将 [plugin.yaml#spec.requires](../../basics/manifest.md#字段详解) 提升到 `>=2.22.0`。
+使用这些工具需要将插件项目的 `@halo-dev/ui-shared`（前 [@halo-dev/console-shared](../../api-changelog.mdx#halo-devconsole-shared-改名)）依赖升级到 2.22.0。并在发布新版本插件时，将 [plugin.yaml#spec.requires](../../basics/manifest.md#字段详解) 提升到 `>=2.22.0`。
 
 ## stores
 
@@ -121,21 +121,16 @@ const { globalInfo } = storeToRefs(stores.globalInfo());
 
 #### 属性
 
-- `globalInfo`: 全局配置信息，类型为 `GlobalInfo | undefined`，包含以下字段：
+- `globalInfo`: 全局配置信息，类型为 `GlobalInfo | undefined`，当前接口返回以下字段：
   - `externalUrl`: 外部访问地址
   - `siteTitle`: 站点标题
   - `timeZone`: 时区
   - `locale`: 语言区域
-  - `allowComments`: 是否允许评论
   - `allowAnonymousComments`: 是否允许匿名评论
   - `allowRegistration`: 是否允许注册
-  - `useAbsolutePermalink`: 是否使用绝对路径
-  - `userInitialized`: 用户是否已初始化
-  - `dataInitialized`: 数据是否已初始化
   - `favicon`: 网站图标
   - `postSlugGenerationStrategy`: 文章 Slug 生成策略
   - `mustVerifyEmailOnRegistration`: 注册时是否必须验证邮箱
-  - `socialAuthProviders`: 社交认证提供商列表
 
 #### 方法
 
@@ -148,6 +143,8 @@ const { globalInfo } = storeToRefs(stores.globalInfo());
 ### date
 
 日期时间处理工具，基于 [dayjs](https://day.js.org/) 实现。
+
+`format()`、`timeAgo()` 等方法的语言取决于 dayjs 当前 locale。默认使用英文；在 Console 中会随界面语言调用 `setLocale`，独立使用时需自行设置。
 
 #### format(date, format?)
 
@@ -178,7 +175,7 @@ utils.date.format(null); // ""
 
 - `date`: 要转换的日期（string | Date | undefined | null）
 
-**返回值：** ISO 8601 格式的日期字符串
+**返回值：** ISO 8601 格式的日期字符串，如果日期为空则返回空字符串
 
 **示例：**
 
@@ -196,7 +193,7 @@ utils.date.toISOString(new Date("2025-10-22")); // "2025-10-22T00:00:00.000Z"
 
 - `date`: 要转换的日期（string | Date | undefined | null）
 
-**返回值：** datetime-local 格式的字符串（YYYY-MM-DDTHH:mm）
+**返回值：** datetime-local 格式的字符串（YYYY-MM-DDTHH:mm），如果日期为空则返回空字符串
 
 **示例：**
 
@@ -214,12 +211,14 @@ utils.date.toDatetimeLocal(new Date("2025-10-22 14:30")); // "2025-10-22T14:30"
 
 - `date`: 目标日期（string | Date | undefined | null）
 
-**返回值：** 人类可读的相对时间字符串（如 "2 小时后"、"3 天前"）
+**返回值：** 人类可读的相对时间字符串（如 `"2 小时后"`、`"3 天前"`），如果日期为空则返回 `undefined`
 
 **示例：**
 
 ```ts
 import { utils } from "@halo-dev/ui-shared";
+
+utils.date.setLocale("zh-CN");
 
 // 假设当前时间是 2025-10-22
 utils.date.timeAgo("2025-10-23"); // "1 天后"
@@ -227,7 +226,22 @@ utils.date.timeAgo("2025-10-21"); // "1 天前"
 utils.date.timeAgo("2025-11-22"); // "1 个月后"
 ```
 
-#### dayjs()
+#### setLocale(locale)
+
+设置日期格式化与相对时间使用的语言。支持 `en`、`es`、`zh`、`en-US`、`es-ES`、`zh-CN`、`zh-TW`，不支持的语言会回退到英文。
+
+**示例：**
+
+```ts
+import { utils } from "@halo-dev/ui-shared";
+
+utils.date.setLocale("zh-CN");
+utils.date.timeAgo("2025-10-21"); // "1 天前"
+utils.date.setLocale("en");
+utils.date.timeAgo("2025-10-21"); // "a day ago"
+```
+
+#### dayjs
 
 原始的 dayjs 实例，如果上述方法不能满足需求，可以手动调用 dayjs 方法，具体使用文档可查阅：[Day.js](https://day.js.org/zh-CN/)。
 
@@ -250,6 +264,7 @@ utils.date.timeAgo("2025-11-22"); // "1 个月后"
 
 **特殊情况：**
 
+- 在插件中，Console 会在初始化时设置当前用户的权限；在独立环境或测试中需先调用 `utils.permission.setUserPermissions(permissions)`，否则调用 `has()` 会抛出 `Error("User permissions not set in PermissionUtils")`
 - 如果用户拥有通配符权限 `*`，则始终返回 true
 - 如果不需要检查任何权限（空数组），则返回 true
 - 如果用户没有任何权限，则返回 false
@@ -259,14 +274,19 @@ utils.date.timeAgo("2025-11-22"); // "1 个月后"
 ```ts
 import { utils } from "@halo-dev/ui-shared";
 
+// 假设当前用户拥有 ["system:posts:manage", "system:attachments:view"]
+
 // 检查是否拥有任意一个权限
-utils.permission.has(["core:posts:manage"], true); // true
-utils.permission.has(["core:posts:delete"], true); // false
+utils.permission.has(["system:posts:manage"], true); // true
+utils.permission.has(["system:comments:manage"], true); // false
 
 // 检查是否拥有所有权限
-utils.permission.has(["core:posts:manage", "core:attachments:view"], false); // true
+utils.permission.has(["system:posts:manage", "system:attachments:view"], false); // true
 
-utils.permission.has(["core:posts:manage", "core:posts:delete"], false); // false
+utils.permission.has(
+  ["system:posts:manage", "system:attachments:manage"],
+  false,
+); // false
 ```
 
 #### getUserPermissions()
@@ -281,7 +301,7 @@ utils.permission.has(["core:posts:manage", "core:posts:delete"], false); // fals
 import { utils } from "@halo-dev/ui-shared";
 
 const permissions = utils.permission.getUserPermissions();
-console.log(permissions); // ["core:posts:manage", "core:attachments:view"]
+console.log(permissions); // ["system:posts:manage", "system:attachments:view"]
 ```
 
 ### attachment
@@ -305,8 +325,10 @@ console.log(permissions); // ["core:posts:manage", "core:attachments:view"]
 
 **处理逻辑：**
 
-1. 如果 URL 是当前域名或相对路径：添加 `?width={尺寸}` 查询参数
-2. 如果 URL 是外部链接：通过 Halo 的缩略图 API 代理
+1. 如果 `size` 不是有效取值，原样返回原始 URL
+2. 如果 URL 是 `data:` URL，原样返回
+3. 如果 URL 与当前站点同源或以 `/` 开头：添加 `?width={尺寸}` 查询参数
+4. 如果 URL 是外部链接：通过 Halo 的缩略图 API 代理
 
 **示例：**
 
@@ -320,6 +342,31 @@ utils.attachment.getThumbnailUrl("/uploads/image.jpg", "M");
 // 当前域名图片
 utils.attachment.getThumbnailUrl("https://example.com/image.jpg", "S");
 // 返回: "https://example.com/image.jpg?width=400" (如果当前域名是 example.com)
+
+// 外部图片
+utils.attachment.getThumbnailUrl("https://external.com/image.jpg", "L");
+// 返回: "/apis/api.storage.halo.run/v1alpha1/thumbnails/-/via-uri?uri=https%3A%2F%2Fexternal.com%2Fimage.jpg&width=1200"
+```
+
+#### handleThumbnailError(event, originalUrl)
+
+当缩略图请求失败时，将图片元素回退到原始 URL。缩略图接口只会代理已登记为附件的外部链接，未登记的外部链接会请求失败，因此建议在 `<img>` 的 `error` 事件中使用。
+
+**示例：**
+
+```vue
+<script lang="ts" setup>
+import { utils } from "@halo-dev/ui-shared";
+
+const url = "https://external.com/image.jpg";
+</script>
+
+<template>
+  <img
+    :src="utils.attachment.getThumbnailUrl(url, 'S')"
+    @error="utils.attachment.handleThumbnailError($event, url)"
+  />
+</template>
 ```
 
 #### getUrl(attachment)
@@ -330,7 +377,7 @@ utils.attachment.getThumbnailUrl("https://example.com/image.jpg", "S");
 
 - `attachment`: 附件对象（string | Attachment | AttachmentSimple）
 
-**返回值：** URL 字符串（string | undefined）
+**返回值：** URL 字符串（string | undefined）。如果传入的值不是字符串、Attachment 或 AttachmentSimple，则抛出 `Error("Invalid attachment")`。
 
 **示例：**
 
@@ -358,7 +405,7 @@ utils.attachment.getUrl({ url: "https://example.com/image.jpg" });
 
 - `attachment`: 附件对象（string | Attachment | AttachmentSimple）
 
-**返回值：** AttachmentSimple | undefined
+**返回值：** AttachmentSimple | undefined。如果传入的值不是字符串、Attachment 或 AttachmentSimple，则抛出 `Error("Invalid attachment")`。
 
 **AttachmentSimple 类型：**
 

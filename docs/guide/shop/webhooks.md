@@ -4,7 +4,7 @@ description: 配置 Halo 商城 Webhook，选择订单、支付、发货与订�
 ---
 
 :::note 适用范围
-本页适用于控制台已经显示 **Webhook** 菜单的 Halo 商城版。可选事件以当前安装版本的创建表单为准。
+本页适用于 Halo 商城版。Webhook 位于 **商店 -> 设置** 的 **集成** 分组；较早版本中它是侧边栏的独立 **Webhook** 菜单。可选事件以当前安装版本的创建表单为准。
 :::
 
 Webhook 会把订单、支付、发货和订阅事件以 HTTP `POST` 请求发送到外部系统，可用于对接 ERP、物流、营销或订阅服务。
@@ -13,7 +13,7 @@ Webhook 会把订单、支付、发货和订阅事件以 HTTP `POST` 请求发�
 
 ## 创建 Webhook
 
-登录 Halo 控制台，进入 **Webhook**，点击新建并填写：
+登录 Halo 控制台，进入 **商店 -> 设置**，在 **集成** 分组中打开 **Webhook**，点击新建并填写：
 
 - 名称：用于在控制台中辨认配置。
 - URL：接收事件的 HTTPS 地址。
@@ -60,6 +60,8 @@ Webhook 会把订单、支付、发货和订阅事件以 HTTP `POST` 请求发�
 
 零元订单在创建时即视为已支付，会同时触发 `ORDER_CREATED` 和 `ORDER_PAID`。当前没有退款事件。订阅事件的含义、载荷与处理方式见[订阅 Webhook](../../developer-guide/shop/integration/subscription-webhook.md)。
 
+当订单中还有未履约的订阅行或采用 Webhook 外部发卡模式的虚拟商品行时，支付后会发送 `FULFILLMENT_REQUESTED` 请求接入方交付；接入方完成交付后需要调用[履约回调](../../developer-guide/shop/integration/fulfillment-callback.md)上报。虚拟商品行的规格快照会附带 `virtualDeliveryType`、`virtualDeliveryMessage` 和 `virtualNotifyCustomer` 字段。
+
 ## 验证签名
 
 使用 Webhook 密钥，对未经解析的原始请求正文计算 HMAC-SHA256，并使用常量时间比较校验签名：
@@ -94,7 +96,7 @@ Webhook 采用至少一次投递，同一事件可能被重复发送。接收端
 
 ## 查看投递记录
 
-在 **Webhook -> 投递记录** 中可以按状态和事件类型筛选记录，查看请求头、请求正文及响应结果。失败记录修复后，可以手动重新投递。
+在 Webhook 列表中打开投递记录，可以按状态和事件类型筛选记录，查看请求头、请求正文及响应结果。失败记录修复后，可以手动重新投递。
 
 :::warning 数据与密钥安全
 Webhook 数据可能包含订单金额、姓名、地址和手机号。请只使用 HTTPS，不要把密钥放入前端代码或日志，并限制投递记录和接收端日志的访问权限。

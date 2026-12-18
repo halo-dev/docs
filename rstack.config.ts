@@ -14,6 +14,7 @@ define.doc(async () => {
     { default: Icons },
     { pluginVue },
     { pluginPreview },
+    { pluginTailwindcss },
   ] = await Promise.all([
     import("@rsbuild/plugin-sass"),
     import("@rspress/core/shiki-transformers"),
@@ -23,6 +24,7 @@ define.doc(async () => {
     import("unplugin-icons/rspack"),
     import("@rsbuild/plugin-vue"),
     import("@rspress/plugin-preview"),
+    import("@rsbuild/plugin-tailwindcss"),
   ]);
 
   return {
@@ -64,18 +66,41 @@ define.doc(async () => {
         iframeOptions: {
           customEntry: ({ demoPath }) => `
 import { createApp } from "vue";
+import { setComponentsLocale, vClosePopper, vTooltip } from "@halo-dev/components";
+import { createMemoryHistory, createRouter } from "vue-router";
 import "@halo-dev/components/dist/style.css";
+import ${JSON.stringify(path.join(import.meta.dirname, "styles/preview.css"))};
 import Demo from ${JSON.stringify(demoPath)};
 
+const applyTheme = () => {
+  document.documentElement.dataset.theme = document.documentElement.classList.contains("dark")
+    ? "dark"
+    : "light";
+};
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["class"],
+});
+
 const style = document.createElement("style");
-style.textContent =
-  "#root { padding: 24px; } select { padding-top: 0; padding-bottom: 0; }";
+style.textContent = "#root { padding: 24px; }";
 document.head.appendChild(style);
 
-createApp(Demo).mount("#root");
+const app = createApp(Demo);
+app.directive("tooltip", vTooltip);
+app.directive("close-popper", vClosePopper);
+app.use(
+  createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: "/:pathMatch(.*)*", component: { template: "<div />" } }],
+  }),
+);
+setComponentsLocale("zh-CN");
+app.mount("#root");
 `,
           builderConfig: {
-            plugins: [pluginVue()],
+            plugins: [pluginVue(), pluginTailwindcss()],
           },
         },
       }),
