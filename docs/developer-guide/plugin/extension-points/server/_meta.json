@@ -7,6 +7,7 @@
   "element-tag-post-processor",
   "excerpt-generator",
   "halo-documents-provider",
+  "localizable-data-source",
   "notifier",
   "search-engine",
   "template-head-processor",

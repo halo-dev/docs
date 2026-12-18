@@ -5,6 +5,18 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 新增插件驱动的内容本地化扩展点与展示读取边界
+
+从 Halo 2.28.0 开始，Core 提供内容本地化的只读展示边界：新增内容本地化相关扩展点及共享事件 `LocalizableResourceChangedEvent`。插件可使用共享 Bean `resourcePresentationService`（`ResourcePresentationService`）展示 Extension、非 Extension 对象、设置与链接，或注入只读的 `ReactivePresentationExtensionClient`（`reactivePresentationExtensionClient`）进行公开读取；写入、Console 与内部流程继续使用 `ReactiveExtensionClient`。公开页面、站点/主题/插件设置及错误页会在已启用的公开本地化上下文中返回当前语言展示值，失败时回退源数据。详细说明请参考[非 Extension 本地化数据源](./extension-points/server/localizable-data-source.md)、[扩展客户端](./api-reference/server/extension-client.md)和[设置获取器](./api-reference/server/setting-fetcher.md)。
+
+### 公开 API 支持可选的 language 查询参数
+
+从 Halo 2.28.0 开始，公开 API 的 `GET`、`HEAD` 接口以及公开搜索接口 `POST /apis/api.halo.run/v1alpha1/indices/-/search` 支持可选的 `language` 查询参数，用于请求 BCP 47 内容语言的展示结果。该参数由已启用的本地化插件解析，未启用本地化插件或解析失败时返回源内容；Console 与用户中心 API 不受影响。OpenAPI 文档与 `@halo-dev/api-client` 的公开 API 客户端已同步包含该可选参数。详细说明请参考 [RESTful API 介绍](../restful-api/introduction.md#内容语言)。
+
+### 搜索索引支持语言变体、按 Ref 刷新与 localizedOnly 选项
+
+从 Halo 2.28.0 开始，`HaloDocument` 新增内部字段 `locale`、`sourceId` 和 `resourceRef`，`SearchOption` 新增内部字段 `locale`，`SearchEngine` 新增默认返回 `false` 的 `supportsLocalizedDocuments()` 方法，`HaloDocumentsProvider` 新增默认返回空的 `fetchByRef(Ref)` 方法。新增共享事件 `HaloDocumentRefreshRequestEvent`，`HaloDocumentRebuildRequestEvent` 与刷新事件均支持通过 `localizedOnly` 仅在支持语言文档的搜索引擎上执行。语言变体相关字段不参与 JSON 序列化，也不出现在公开 OpenAPI 中。详细说明请参考[搜索引擎](./extension-points/server/search-engine.md)和[搜索文档提供者](./extension-points/server/halo-documents-provider.md)。
+
 ### 角色模板支持描述注解
 
 从 Halo 2.28.0 开始，角色模板可以通过 `metadata.annotations` 中的 `rbac.authorization.halo.run/description` 声明描述文本，服务端常量见 `Role.DESCRIPTION_ANNO`。控制台会根据当前界面语言查找对应翻译，找不到时显示注解原文；未设置时不显示描述。角色管理和个人访问令牌的权限选择器也同步支持按模块分组折叠、全选/半选、关键词搜索以及依赖联动的自动勾选与取消。详细说明请参考 [API 权限控制](./security/role-template.md)。

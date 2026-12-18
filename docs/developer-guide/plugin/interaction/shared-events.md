@@ -60,7 +60,11 @@ public class HaloEventListener {
 
 - HaloDocumentAddRequestEvent：请求向搜索索引添加或更新文档
 - HaloDocumentDeleteRequestEvent：请求从搜索索引删除指定文档；未提供文档 ID（`null`）时表示删除全部文档
-- HaloDocumentRebuildRequestEvent：请求重建搜索索引
+- HaloDocumentRebuildRequestEvent：请求重建搜索索引；自 Halo 2.28.0 起构造函数支持 `localizedOnly`，为 `true` 时仅在启用的搜索引擎支持语言文档时执行
+- HaloDocumentRefreshRequestEvent：自 Halo 2.28.0 起可用，按 `Ref` 增量刷新指定资源的搜索文档；可通过 `localizedOnly` 限定仅在支持语言文档的搜索引擎执行
+- LocalizableResourceChangedEvent：自 Halo 2.28.0 起可用，由非 Extension 数据的所有者在提交公开数据变更后发布，携带稳定 `Ref` 与 `PUBLISHED`、`UPDATED` 或 `DELETED` 变更类型，供本地化插件重新读取记录
+
+数据所有者接入内容本地化可参考[非 Extension 本地化数据源](../extension-points/server/localizable-data-source.md)。
 
 ## 发布自定义共享事件
 
