@@ -5,6 +5,8 @@ description: 在 Thymeleaf 中查询商城商品、分类和订阅计划，了�
 
 商城 Finder 用于在首页、侧边栏或自定义页面中读取商品数据，不需要浏览器额外发送请求。以下示例以 Halo 商城版 2.27 为基线。
 
+自 Halo 商城版 2.28.0 起，Finder 遵循当前请求的本地化上下文：启用内容本地化插件后，商品、分类、标签和订阅的展示字段返回当前语言译文，商品 `permalink` 返回本地化链接；未启用时返回源内容。请求语言解析方式见[内容语言](./storefront-api.md#内容语言)。
+
 ## productFinder.list(params)
 
 商品 Finder 自 Halo 商城版 2.23 起提供，**2.23.2 起返回 `ListResult`**；2.23.0 和 2.23.1 返回 `Page`，字段差异见[版本差异](./api-changelog.md#halo-商城版-2232)。2.27 支持下表中的参数。

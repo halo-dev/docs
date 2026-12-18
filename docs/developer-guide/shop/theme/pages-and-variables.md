@@ -5,6 +5,8 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 
 本页以 Halo 商城版 2.27 为基线。商品 handle 路由、订阅页面和游客订单支持自 2.27 起可用；早期版本差异见[版本差异](./api-changelog.md)。
 
+自 Halo 商城版 2.28.0 起，启用内容本地化插件后，商品列表、详情、相关商品、分类树、标签选项以及购物车、结算和订单摘要等变量会按当前请求语言返回展示副本，商品 `permalink` 使用本地化链接。语言解析方式见[内容语言](./storefront-api.md#内容语言)。
+
 ## 页面路由
 
 以下模板路径均相对于主题的 `templates/`：
@@ -100,6 +102,8 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 | `relatedProductIds`                         | 人工配置的相关商品 ID 列表，顺序即前台展示顺序，自 2.28.0 起提供 |
 
 `relatedProducts` 是商品详情页的专属变量，列表元素与 `product` 使用相同的 `ProductResponse` 结构。控制台人工配置了相关商品时，按配置顺序返回，且只包含已发布商品；没有可展示的配置时，若商店开启了同类目推荐，则返回同一分类下最新发布的 4 个商品，否则为空列表。该变量自 Halo 商城版 2.28.0 起提供。
+
+自 Halo 商城版 2.28.0 起，商品详情页面向模板暴露 `_resourceReference` 变量，值为当前商品稳定的 `Ref`（`ecommerce.halo.run/v1alpha1`、`Product` 与商品 ID），可供本地化插件识别当前商品并生成语言切换链接。`/shop/products/{handle}`、`/shop/product/{id}` 与 `/shop/subscription/{handle}` 渲染商品详情时提供该变量，商品列表页不提供。
 
 ```html
 <h1 th:text="${product.title}"></h1>

@@ -23,7 +23,7 @@ Halo 提供了 RESTful 风格的 API，Halo 的前端（主要为 Console 和 UC
 
 ## 内容语言
 
-自 Halo 2.28.0 起，公开 API 支持可选查询参数 `language`，值为 BCP 47 内容语言标签，例如 `zh-CN` 或 `en`。该参数适用于公开的 `GET`、`HEAD` 接口以及公开搜索接口 `POST /apis/api.halo.run/v1alpha1/indices/-/search`；是否返回译文取决于已启用的本地化插件，未提供插件、语言未启用或解析失败时返回源内容。`language` 只影响展示语言，不改变访问权限，Console API 和用户中心 API 不受影响。OpenAPI 文档与 `@halo-dev/api-client` 的公开 API 客户端已包含这个可选参数。
+自 Halo 2.28.0 起，公开 API 支持可选查询参数 `language`，值为 BCP 47 内容语言标签，例如 `zh-CN` 或 `en`。该参数适用于公开的 `GET`、`HEAD` 接口以及公开搜索接口 `POST /apis/api.halo.run/v1alpha1/indices/-/search`；是否返回译文取决于已启用的本地化插件，未提供插件、语言未启用或解析失败时返回源内容。`language` 只影响展示语言，不改变访问权限，Console API 不受影响。Halo 商城版的电商用户中心和小程序接口也支持按语言返回展示结果，具体接口范围与 Cookie 回退规则见[前台接口与交易流程](../shop/theme/storefront-api.md#内容语言)。OpenAPI 文档与 `@halo-dev/api-client` 的公开 API 客户端已包含这个可选参数。
 
 ## 认证方式
 

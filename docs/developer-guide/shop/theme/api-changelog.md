@@ -7,6 +7,7 @@ description: Halo 商城主题开发相关的 Finder 返回结构、商品永久
 
 ## Halo 商城版 2.28.0
 
+- 商城数据支持内容本地化：商品、分类、标签、订阅等级与计划、优惠券、折扣、支付方式、店铺设置和小程序首页设置接入 Halo 内容本地化。启用本地化插件后，`/shop/**` 页面与接口、电商用户中心和小程序接口、主题 Finder 和商城页面变量会按当前语言返回展示副本和本地化链接；用户中心接口支持 `language` 查询参数并回退到 `language` Cookie，小程序接口只识别 `language` 查询参数。商品详情页面向模板新增 `_resourceReference` 变量，值为当前商品稳定的 `Ref`。未启用本地化插件时行为不变。详见[内容语言](./storefront-api.md#内容语言)。
 - 商品支持标签：商品响应新增 `tags`（`id`、`name`、`slug`），`/shop/products` 与 `productFinder.list` 新增 `tag` 筛选参数，`/shop/products` 页面新增 `tagOptions` 变量。
 - 标签筛选在多个标签之间是“或”的关系，与其他筛选条件是“且”的关系。
 - 新增主题端 `productTagFinder`，可通过 `productTagFinder.list({page, size})` 分页获取已发布商品的标签及对应商品数量。

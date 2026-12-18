@@ -169,7 +169,7 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ### 公开 API 支持可选的 language 查询参数
 
-从 Halo 2.28.0 开始，公开 API 的 `GET`、`HEAD` 接口以及公开搜索接口支持可选的 `language` 查询参数，用于按 BCP 47 语言标签返回对应展示结果；未启用本地化插件或解析失败时返回源内容。Console 与用户中心 API 不受影响。详细说明请参考 [RESTful API 介绍](../restful-api/introduction.md#内容语言)。
+从 Halo 2.28.0 开始，公开 API 的 `GET`、`HEAD` 接口以及公开搜索接口支持可选的 `language` 查询参数，用于按 BCP 47 语言标签返回对应展示结果；未启用本地化插件或解析失败时返回源内容。Console API 不受影响；Halo 商城版电商用户中心和小程序接口的 `language` 支持见[前台接口与交易流程](../shop/theme/storefront-api.md#内容语言)。详细说明请参考 [RESTful API 介绍](../restful-api/introduction.md#内容语言)。
 
 ### 搜索索引支持语言变体、按 Ref 刷新与 localizedOnly 选项
 
