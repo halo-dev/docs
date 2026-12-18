@@ -33,7 +33,7 @@ const items = [
         <VEntityField :title="item.name" :description="item.description" />
       </template>
       <template #end>
-        <span class="text-xs text-gray-500">已发布</span>
+        <span class="text-xs text-foreground-muted">已发布</span>
       </template>
     </VEntity>
   </VEntityContainer>

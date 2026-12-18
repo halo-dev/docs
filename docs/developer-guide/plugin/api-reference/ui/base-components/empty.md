@@ -39,7 +39,7 @@ import { VButton, VEmpty } from "@halo-dev/components";
 <template>
   <VEmpty title="还没有插件" message="从应用市场安装插件来扩展功能。">
     <template #actions>
-      <VButton type="primary">前往应用市场</VButton>
+      <VButton color="primary">前往应用市场</VButton>
     </template>
   </VEmpty>
 </template>

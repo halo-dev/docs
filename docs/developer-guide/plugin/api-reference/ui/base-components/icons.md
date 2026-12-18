@@ -26,7 +26,7 @@ import {
 </script>
 
 <template>
-  <div class="flex items-center gap-4 text-xl text-gray-600">
+  <div class="flex items-center gap-4 text-xl text-foreground-secondary">
     <IconAddCircle />
     <IconSearch />
     <IconDeleteBin />
@@ -42,7 +42,7 @@ import { IconAddCircle, VButton } from "@halo-dev/components";
 </script>
 
 <template>
-  <VButton type="primary">
+  <VButton color="primary">
     <template #icon>
       <IconAddCircle />
     </template>
@@ -75,7 +75,7 @@ const icons = [
     <div
       v-for="icon in icons"
       :key="icon.name"
-      class="flex items-center gap-2 rounded-base bg-gray-50 px-3 py-2 text-sm text-gray-600"
+      class="flex items-center gap-2 rounded-base bg-surface-subtle px-3 py-2 text-sm text-foreground-secondary"
     >
       <component :is="icon.component" class="text-lg" />
       {{ icon.name }}
@@ -119,6 +119,7 @@ const icons = [
 | `IconExternalLinkLine`      | `ri/external-link-line`         |
 | `IconEye`                   | `ri/eye-line`                   |
 | `IconEyeOff`                | `ri/eye-off-line`               |
+| `IconFilter3Line`           | `ri/filter-3-line`              |
 | `IconFolder`                | `ri/folder-2-line`              |
 | `IconForbidLine`            | `ri/forbid-line`                |
 | `IconGitBranch`             | `ri/git-branch-line`            |

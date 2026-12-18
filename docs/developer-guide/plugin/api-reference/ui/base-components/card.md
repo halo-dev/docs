@@ -39,7 +39,7 @@ import { VButton, VCard } from "@halo-dev/components";
 <template>
   <VCard title="文章">
     <template #actions>
-      <VButton size="sm" type="primary">新建文章</VButton>
+      <VButton size="sm" color="primary">新建文章</VButton>
     </template>
     这里展示文章列表。
   </VCard>
@@ -59,7 +59,7 @@ import { VCard, VTag } from "@halo-dev/components";
   <VCard>
     <template #title>
       <span>插件设置</span>
-      <VTag class="ml-2" theme="primary">已启用</VTag>
+      <VTag class="ml-2" color="primary">已启用</VTag>
     </template>
     插件设置内容。
   </VCard>
@@ -80,10 +80,10 @@ import { VButton, VCard } from "@halo-dev/components";
     <template #toolbar>
       <div class="flex items-center gap-2">
         <VButton size="sm">批量删除</VButton>
-        <span class="ml-auto text-sm text-gray-500">共 12 篇</span>
+        <span class="ml-auto text-sm text-foreground-muted">共 12 篇</span>
       </div>
     </template>
-    <div class="divide-y divide-gray-100">
+    <div class="divide-y divide-border">
       <div class="py-2">如何使用 Halo 搭建个人博客</div>
       <div class="py-2">插件开发入门</div>
     </div>
@@ -102,7 +102,7 @@ import { VCard } from "@halo-dev/components";
 
 <template>
   <VCard title="标签" flush>
-    <div class="divide-y divide-gray-100">
+    <div class="divide-y divide-border">
       <div class="px-4 py-3">Halo</div>
       <div class="px-4 py-3">建站</div>
       <div class="px-4 py-3">插件</div>
@@ -133,7 +133,7 @@ import { VCard } from "@halo-dev/components";
 
 ### 悬停与阴影
 
-`shadow` 控制阴影：`always`（默认）、`hover`（悬停时才出现）、`never`（始终没有）。`hoverable` 在悬停时同时加深边框颜色，适合可点击的卡片；在 `shadow="never"` 时 `hoverable` 不生效。
+`shadow` 控制阴影显示时机：`always`（始终）、`hover`（悬停时出现）、`never`（始终没有），省略时 `outline` 变体默认为 `always`，`soft` 变体默认为 `never`。`hoverable` 让卡片在悬停时提供反馈：`outline` 变体且阴影不为 `never` 时加深边框并显示阴影，`shadow="never"` 时不生效；`soft` 变体则加深背景色。
 
 ```vue preview
 <script lang="ts" setup>
@@ -147,6 +147,7 @@ import { VCard, VSpace } from "@halo-dev/components";
       >默认状态下没有阴影。</VCard
     >
     <VCard title="没有阴影" shadow="never">始终与背景平齐。</VCard>
+    <VCard title="嵌套表面" variant="soft" hoverable>悬停时背景加深。</VCard>
   </VSpace>
 </template>
 ```
@@ -157,11 +158,7 @@ import { VCard, VSpace } from "@halo-dev/components";
 
 `soft` 变体下工具栏背景会自动加深一档，保证嵌套时仍有层次；`hoverable` 也不再加深阴影和边框，而是把背景加深一档。
 
-:::warning
-`variant` 需要 Halo 2.28.0 及以上的 `@halo-dev/components`，下面的示例未开启实时预览。
-:::
-
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VCard } from "@halo-dev/components";
 </script>
@@ -184,10 +181,10 @@ import { VButton, VCard, VSpace } from "@halo-dev/components";
 
 <template>
   <VCard title="站点信息">
-    <p class="text-sm text-gray-600">修改站点名称和描述。</p>
+    <p class="text-sm text-foreground-secondary">修改站点名称和描述。</p>
     <template #footer>
       <VSpace>
-        <VButton size="sm" type="primary">保存</VButton>
+        <VButton size="sm" color="primary">保存</VButton>
         <VButton size="sm">取消</VButton>
       </VSpace>
     </template>
@@ -209,7 +206,7 @@ import { VCard, VTag } from "@halo-dev/components";
     <template #header>
       <div class="flex w-full items-center justify-between px-4 py-3">
         <span class="text-base font-medium">插件设置</span>
-        <VTag theme="primary">已启用</VTag>
+        <VTag color="primary">已启用</VTag>
       </div>
     </template>
     插件设置内容。
@@ -219,19 +216,19 @@ import { VCard, VTag } from "@halo-dev/components";
 
 ## Props
 
-| 属性         | 类型                             | 默认值      | 说明                                                                                           |
-| ------------ | -------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
-| `title`      | `string`                         | `undefined` | 卡片标题，渲染为 `h3`                                                                          |
-| `bodyClass`  | `string \| string[]`             | `undefined` | 应用到卡片主体区域的 class 列表                                                                |
-| `bodyStyle`  | `CSSProperties`                  | `undefined` | 应用到卡片主体区域的内联样式，从 2.28.0 开始支持                                               |
-| `flush`      | `boolean`                        | `false`     | 去掉主体内边距，从 2.28.0 开始支持                                                             |
-| `fullHeight` | `boolean`                        | `false`     | 高度占满父容器，主体在剩余空间中伸缩，从 2.28.0 开始支持                                       |
-| `scrollable` | `boolean`                        | `false`     | 主体内容超出高度时滚动，从 2.28.0 开始支持                                                     |
-| `overflow`   | `"hidden" \| "visible"`          | `"hidden"`  | 主体是否允许溢出显示，用于浮层、下拉菜单等场景，从 2.28.0 开始支持                             |
-| `variant`    | `"outline" \| "soft"`            | `"outline"` | 表面样式，`soft` 用于嵌套在外层卡片或面板内的次级内容，从 2.28.0 开始支持                      |
-| `hoverable`  | `boolean`                        | `false`     | 悬停时加深边框颜色，`soft` 变体下改为加深背景，`shadow="never"` 时不生效，从 2.28.0 开始支持   |
-| `shadow`     | `"always" \| "hover" \| "never"` | `undefined` | 阴影显示时机，覆盖变体的默认值（`outline` 为 `always`，`soft` 为 `never`），从 2.28.0 开始支持 |
-| `as`         | `string`                         | `"div"`     | 卡片根元素，例如 `"section"`，从 2.28.0 开始支持                                               |
+| 属性         | 类型                             | 默认值      | 说明                                                                                                                                |
+| ------------ | -------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `title`      | `string`                         | `undefined` | 卡片标题，渲染为 `h3`                                                                                                               |
+| `bodyClass`  | `string \| string[]`             | `undefined` | 应用到卡片主体区域的 class 列表                                                                                                     |
+| `bodyStyle`  | `CSSProperties`                  | `undefined` | 应用到卡片主体区域的内联样式，从 2.28.0 开始支持                                                                                    |
+| `flush`      | `boolean`                        | `false`     | 去掉主体内边距，从 2.28.0 开始支持                                                                                                  |
+| `fullHeight` | `boolean`                        | `false`     | 高度占满父容器，主体在剩余空间中伸缩，从 2.28.0 开始支持                                                                            |
+| `scrollable` | `boolean`                        | `false`     | 主体内容超出高度时滚动，从 2.28.0 开始支持                                                                                          |
+| `overflow`   | `"hidden" \| "visible"`          | `"hidden"`  | 主体是否允许溢出显示，用于浮层、下拉菜单等场景，从 2.28.0 开始支持                                                                  |
+| `variant`    | `"outline" \| "soft"`            | `"outline"` | 表面样式，`soft` 用于嵌套在外层卡片或面板内的次级内容，从 2.28.0 开始支持                                                           |
+| `hoverable`  | `boolean`                        | `false`     | `outline` 变体在阴影不为 `never` 时于悬停时加深边框和阴影，`shadow="never"` 时无效；`soft` 变体在悬停时加深背景，从 2.28.0 开始支持 |
+| `shadow`     | `"always" \| "hover" \| "never"` | `undefined` | 阴影显示时机，覆盖变体的默认值（`outline` 为 `always`，`soft` 为 `never`），从 2.28.0 开始支持                                      |
+| `as`         | `string`                         | `"div"`     | 卡片根元素，例如 `"section"`，从 2.28.0 开始支持                                                                                    |
 
 ## Slots
 
@@ -248,9 +245,10 @@ import { VCard, VTag } from "@halo-dev/components";
 
 卡片在根元素上暴露以下变量，可以按卡片单独覆盖，例如 `<VCard style="--v-card-padding-x: 24px">`，改动只影响这张卡片。
 
-| 变量                          | 默认值    | 说明                         |
-| ----------------------------- | --------- | ---------------------------- |
-| `--v-card-border-color`       | `#eaecf0` | 卡片边框与区域分隔线的颜色   |
-| `--v-card-border-color-hover` | `#d0d5dd` | `hoverable` 悬停时的边框颜色 |
-| `--v-card-padding-x`          | `16px`    | 头部、主体、页脚的水平内边距 |
-| `--v-card-padding-y`          | `12px`    | 头部、主体、页脚的垂直内边距 |
+| 变量                          | 默认值                           | 说明                                                          |
+| ----------------------------- | -------------------------------- | ------------------------------------------------------------- |
+| `--v-card-border-color`       | `var(--ui-color-border)`         | 卡片边框与区域分隔线的颜色                                    |
+| `--v-card-border-color-hover` | `var(--ui-color-border-strong)`  | `hoverable` 悬停时的边框颜色                                  |
+| `--v-card-toolbar-bg`         | `var(--ui-color-surface-subtle)` | 工具栏背景色，`soft` 变体使用 `var(--ui-color-surface-muted)` |
+| `--v-card-padding-x`          | `16px`                           | 头部、主体、页脚的水平内边距                                  |
+| `--v-card-padding-y`          | `12px`                           | 头部、主体、页脚的垂直内边距                                  |

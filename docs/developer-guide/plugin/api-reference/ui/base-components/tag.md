@@ -15,22 +15,7 @@ description: 使用 VTag 在 Halo 插件中展示分类、状态等标记，支�
 import { VTag } from "@halo-dev/components";
 ```
 
-`color` 是 2.28.0 起的推荐写法，示例中的旧属性只是为了保持兼容：
-
-```vue
-<template>
-  <VTag>草稿</VTag>
-  <VTag color="primary">已发布</VTag>
-  <VTag color="neutral" variant="solid">置顶</VTag>
-  <VTag custom-color="#FDE68A">自定义颜色</VTag>
-</template>
-```
-
-## 示例
-
-### 不同主题
-
-`theme` 决定标签的语义颜色，从 2.28.0 开始新增 `success`、`warning` 和 `info`。新代码请使用 `color`，`theme` 仅作为兼容属性，计划在 2.31 移除。
+`color` 是 2.28.0 起的推荐写法，下面的示例均使用 `color` 和 `variant`：
 
 ```vue preview
 <script lang="ts" setup>
@@ -40,12 +25,33 @@ import { VSpace, VTag } from "@halo-dev/components";
 <template>
   <VSpace>
     <VTag>草稿</VTag>
-    <VTag theme="primary">已发布</VTag>
-    <VTag theme="secondary">置顶</VTag>
-    <VTag theme="danger">审核失败</VTag>
-    <VTag theme="success">运行中</VTag>
-    <VTag theme="warning">待审核</VTag>
-    <VTag theme="info">计划发布</VTag>
+    <VTag color="primary">已发布</VTag>
+    <VTag color="neutral" variant="solid">置顶</VTag>
+    <VTag custom-color="#FDE68A">自定义颜色</VTag>
+  </VSpace>
+</template>
+```
+
+## 示例
+
+### 不同颜色
+
+`color` 决定标签的语义颜色，支持 `primary`、`neutral`、`danger`、`success`、`warning` 和 `info`。旧属性 `theme` 仅作为兼容别名，计划在 2.31 移除。
+
+```vue preview
+<script lang="ts" setup>
+import { VSpace, VTag } from "@halo-dev/components";
+</script>
+
+<template>
+  <VSpace wrap>
+    <VTag>草稿</VTag>
+    <VTag color="primary">已发布</VTag>
+    <VTag color="neutral">置顶</VTag>
+    <VTag color="danger">审核失败</VTag>
+    <VTag color="success">运行中</VTag>
+    <VTag color="warning">待审核</VTag>
+    <VTag color="info">计划发布</VTag>
   </VSpace>
 </template>
 ```
@@ -60,13 +66,13 @@ import { VSpace, VTag } from "@halo-dev/components";
 </script>
 
 <template>
-  <VSpace>
+  <VSpace wrap>
     <VTag variant="soft">草稿</VTag>
-    <VTag variant="soft" theme="primary">已发布</VTag>
-    <VTag variant="soft" theme="danger">审核失败</VTag>
-    <VTag variant="soft" theme="success">运行中</VTag>
-    <VTag variant="soft" theme="warning">待审核</VTag>
-    <VTag variant="soft" theme="info">计划发布</VTag>
+    <VTag variant="soft" color="primary">已发布</VTag>
+    <VTag variant="soft" color="danger">审核失败</VTag>
+    <VTag variant="soft" color="success">运行中</VTag>
+    <VTag variant="soft" color="warning">待审核</VTag>
+    <VTag variant="soft" color="info">计划发布</VTag>
   </VSpace>
 </template>
 ```
@@ -85,7 +91,7 @@ import { IconSettings, VSpace, VTag } from "@halo-dev/components";
     <VTag size="sm">小尺寸</VTag>
     <VTag size="md">中等尺寸</VTag>
     <VTag size="lg">大尺寸</VTag>
-    <VTag size="lg" theme="primary">
+    <VTag size="lg" color="primary">
       <template #leftIcon>
         <IconSettings />
       </template>
@@ -107,7 +113,7 @@ import { VSpace, VTag } from "@halo-dev/components";
 <template>
   <VSpace direction="column" align="start">
     <VTag max-width="8rem">一个非常非常长的文章标签名称也不会撑破布局</VTag>
-    <VTag max-width="16rem" theme="primary"
+    <VTag max-width="16rem" color="primary"
       >一个非常非常长的文章标签名称也不会撑破布局</VTag
     >
   </VSpace>
@@ -136,7 +142,7 @@ function removeTag(tag: string) {
       v-for="tag in tags"
       :key="tag"
       closable
-      theme="secondary"
+      color="neutral"
       @close="removeTag(tag)"
     >
       {{ tag }}
@@ -164,13 +170,13 @@ const selected = ref("文章");
         v-for="type in ['文章', '页面', '瞬间']"
         :key="type"
         clickable
-        :theme="selected === type ? 'primary' : 'default'"
+        :color="selected === type ? 'primary' : 'neutral'"
         @click="selected = type"
       >
         {{ type }}
       </VTag>
     </VSpace>
-    <span class="text-sm text-gray-500">当前选择：{{ selected }}</span>
+    <span class="text-sm text-foreground-muted">当前选择：{{ selected }}</span>
   </VSpace>
 </template>
 ```
@@ -190,10 +196,10 @@ const checked = ref(false);
 <template>
   <VSpace>
     <VTag v-model:checked="checked" checkable>标签筛选</VTag>
-    <VTag checkable default-checked theme="success" variant="soft">
+    <VTag checkable default-checked color="success" variant="soft">
       已选中
     </VTag>
-    <span class="text-sm text-gray-500">
+    <span class="text-sm text-foreground-muted">
       {{ checked ? "已选中" : "未选中" }}
     </span>
   </VSpace>
@@ -212,8 +218,8 @@ import { VSpace, VTag } from "@halo-dev/components";
 <template>
   <VSpace>
     <VTag disabled>不可用</VTag>
-    <VTag disabled closable theme="secondary">不可用</VTag>
-    <VTag disabled clickable theme="primary">不可用</VTag>
+    <VTag disabled closable color="neutral">不可用</VTag>
+    <VTag disabled clickable color="primary">不可用</VTag>
   </VSpace>
 </template>
 ```
@@ -228,7 +234,7 @@ import { VSpace, VTag } from "@halo-dev/components";
 <template>
   <VSpace>
     <VTag rounded>已发布</VTag>
-    <VTag rounded theme="primary">草稿</VTag>
+    <VTag rounded color="primary">草稿</VTag>
   </VSpace>
 </template>
 ```
@@ -247,13 +253,13 @@ import {
 
 <template>
   <VSpace>
-    <VTag theme="primary">
+    <VTag color="primary">
       <template #leftIcon>
         <IconCheckboxCircle />
       </template>
       已发布
     </VTag>
-    <VTag theme="secondary">
+    <VTag color="neutral">
       <template #leftIcon>
         <IconTimerLine />
       </template>
@@ -265,25 +271,7 @@ import {
 
 ### 状态点
 
-从 2.28.0 开始，`dot` 在标签文字前显示一个小圆点，颜色跟随标签的主题（`theme` 或 `color`），尺寸随 `size` 变化，适合「状态 + 文字」的紧凑标记。
-
-```vue
-<script lang="ts" setup>
-import { VSpace, VTag } from "@halo-dev/components";
-</script>
-
-<template>
-  <VSpace>
-    <VTag dot theme="success">运行中</VTag>
-    <VTag dot theme="warning">待审核</VTag>
-    <VTag dot variant="soft" theme="danger">已停止</VTag>
-  </VSpace>
-</template>
-```
-
-### 自定义颜色
-
-从 2.28.0 开始，`customColor` 直接设置背景色，文字颜色按 WCAG 对比度自动选择黑或白，浅色和深色背景都能保持可读；无法从取色值计算对比度时退回到 CSS `contrast-color()`。旧版本中用于该用途的 `color` 仍然兼容，新代码请使用 `customColor`；下面的示例为兼容写法。
+从 2.28.0 开始，`dot` 在标签文字前显示一个小圆点，颜色跟随标签的语义颜色，尺寸随 `size` 变化，适合「状态 + 文字」的紧凑标记。
 
 ```vue preview
 <script lang="ts" setup>
@@ -292,9 +280,27 @@ import { VSpace, VTag } from "@halo-dev/components";
 
 <template>
   <VSpace>
-    <VTag color="#FDE68A">浅色背景</VTag>
-    <VTag color="#312E81">深色背景</VTag>
-    <VTag rounded color="#4CCBA0">品牌色</VTag>
+    <VTag dot color="success">运行中</VTag>
+    <VTag dot color="warning">待审核</VTag>
+    <VTag dot variant="soft" color="danger">已停止</VTag>
+  </VSpace>
+</template>
+```
+
+### 自定义颜色
+
+从 2.28.0 开始，`customColor` 直接设置背景色，文字颜色按 WCAG 对比度自动选择黑或白，浅色和深色背景都能保持可读；无法从取色值计算对比度时退回到 CSS `contrast-color()`。旧版本中用于该用途的 `color` 仍然兼容，但新代码请使用 `customColor`。
+
+```vue preview
+<script lang="ts" setup>
+import { VSpace, VTag } from "@halo-dev/components";
+</script>
+
+<template>
+  <VSpace>
+    <VTag custom-color="#FDE68A">浅色背景</VTag>
+    <VTag custom-color="#312E81">深色背景</VTag>
+    <VTag rounded custom-color="#4CCBA0">品牌色</VTag>
   </VSpace>
 </template>
 ```
@@ -302,30 +308,30 @@ import { VSpace, VTag } from "@halo-dev/components";
 ## 交互与无障碍
 
 - 只有设置了 `clickable` 或 `checkable` 的标签才会显示手型光标、加入 Tab 顺序并响应 `Enter` 和空格。从 2.28.0 开始默认不再显示手型光标，点击标签后需要跳转或筛选的场景请显式设置 `clickable`。
-- 可交互标签使用 `role="button"`，可选中标签通过 `aria-pressed` 暴露选中状态；关闭按钮有独立的无障碍名称，图标插槽对读屏软件隐藏。从 2.28.0 开始，当可关闭标签同时设置了 `clickable` 或 `checkable` 时，触发器与关闭按钮会拆分为两个同级按钮：文字、图标和状态点所在的触发器承担 `Enter`/空格激活、`aria-pressed`、`aria-disabled`、提示和键盘焦点，关闭按钮独立响应关闭，不再出现按钮嵌套在 `role="button"` 内的结构；其他组合保持原有结构。
+- 可交互标签使用 `role="button"`，可选中标签通过 `aria-pressed` 暴露选中状态；关闭按钮有独立的无障碍名称，左侧图标插槽对读屏软件隐藏，右侧图标插槽不会自动隐藏，需要时由调用方提供无障碍说明。从 2.28.0 开始，当可关闭标签同时设置了 `clickable` 或 `checkable` 时，触发器与关闭按钮会拆分为两个同级按钮：文字、图标和状态点所在的触发器承担 `Enter`/空格激活、`aria-pressed`、`aria-disabled`、提示和键盘焦点，关闭按钮独立响应关闭，不再出现按钮嵌套在 `role="button"` 内的结构；其他组合保持原有结构。
 - 被截断的标签在悬浮时才显示完整内容，未截断时不显示提示；传入 `title` 可以指定固定的提示内容。
 - `disabled` 的标签使用 `aria-disabled` 标记为不可用，点击、关闭和键盘操作都会被忽略。
 
 ## Props
 
-| 属性             | 类型                                                                                    | 默认值      | 说明                                                                                       |
-| ---------------- | --------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------ |
-| `color`          | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"`                | `"neutral"` | 标签的语义颜色，从 2.28.0 开始支持；传入 CSS 颜色时按 `customColor` 处理                   |
-| `variant`        | `"solid" \| "outline" \| "soft"`                                                        | 按颜色决定  | 实心、描边或浅色背景，从 2.28.0 开始支持                                                   |
-| `size`           | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`                                                  | `"md"`      | 尺寸，图标与关闭按钮随之缩放，从 2.28.0 开始支持                                           |
-| `rounded`        | `boolean`                                                                               | `false`     | 是否显示为圆角标签                                                                         |
-| `dot`            | `boolean`                                                                               | `false`     | 是否在文字前显示状态圆点，从 2.28.0 开始支持                                               |
-| `closable`       | `boolean`                                                                               | `false`     | 是否显示内置关闭按钮，从 2.28.0 开始支持                                                   |
-| `clickable`      | `boolean`                                                                               | `false`     | 是否显示为可点击标签，从 2.28.0 开始支持                                                   |
-| `checkable`      | `boolean`                                                                               | `false`     | 是否可在点击时切换选中状态，从 2.28.0 开始支持                                             |
-| `checked`        | `boolean`                                                                               | `undefined` | 选中状态，传入时为受控模式，配合 `v-model:checked` 使用                                    |
-| `defaultChecked` | `boolean`                                                                               | `false`     | 非受控模式下的初始选中状态，从 2.28.0 开始支持                                             |
-| `disabled`       | `boolean`                                                                               | `false`     | 是否禁用，从 2.28.0 开始支持                                                               |
-| `maxWidth`       | `string`                                                                                | `"12rem"`   | 最大宽度，超出时单行省略，同时不会超过父容器宽度，从 2.28.0 开始支持                       |
-| `title`          | `string`                                                                                | `undefined` | 悬浮提示内容，省略时仅在文本被截断后显示完整标签                                           |
-| `customColor`    | `string`                                                                                | `undefined` | 自定义背景色，文字颜色按对比度自动选择，从 2.28.0 开始支持                                 |
-| `theme`          | `"default" \| "primary" \| "secondary" \| "danger" \| "success" \| "warning" \| "info"` | `undefined` | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 和 `secondary` 映射为 `neutral` |
-| `styles`         | `CSSProperties`                                                                         | `{}`        | 自定义样式，从 2.28.0 标记为废弃，请改用原生 `style` 属性或 `customColor`                  |
+| 属性             | 类型                                                                                                           | 默认值      | 说明                                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`          | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info" \| "default" \| "secondary" \| string` | `"neutral"` | 标签的语义颜色，从 2.28.0 开始支持；传入 CSS 颜色时按 `customColor` 处理；兼容值 `default` 和 `secondary` 映射为 `neutral` 并输出废弃警告 |
+| `variant`        | `"solid" \| "outline" \| "soft"`                                                                               | 按颜色决定  | 实心、描边或浅色背景，从 2.28.0 开始支持；省略时 `neutral` 使用 `outline`，其他颜色使用 `solid`                                           |
+| `size`           | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`                                                                         | `"md"`      | 尺寸，图标与关闭按钮随之缩放，从 2.28.0 开始支持                                                                                          |
+| `rounded`        | `boolean`                                                                                                      | `false`     | 是否显示为圆角标签                                                                                                                        |
+| `dot`            | `boolean`                                                                                                      | `false`     | 是否在文字前显示状态圆点，从 2.28.0 开始支持                                                                                              |
+| `closable`       | `boolean`                                                                                                      | `false`     | 是否显示内置关闭按钮，从 2.28.0 开始支持                                                                                                  |
+| `clickable`      | `boolean`                                                                                                      | `false`     | 是否显示为可点击标签，从 2.28.0 开始支持                                                                                                  |
+| `checkable`      | `boolean`                                                                                                      | `false`     | 是否可在点击时切换选中状态，从 2.28.0 开始支持                                                                                            |
+| `checked`        | `boolean`                                                                                                      | `undefined` | 选中状态，传入时为受控模式，配合 `v-model:checked` 使用                                                                                   |
+| `defaultChecked` | `boolean`                                                                                                      | `false`     | 非受控模式下的初始选中状态，从 2.28.0 开始支持                                                                                            |
+| `disabled`       | `boolean`                                                                                                      | `false`     | 是否禁用，从 2.28.0 开始支持                                                                                                              |
+| `maxWidth`       | `string`                                                                                                       | `"12rem"`   | 最大宽度，超出时单行省略，同时不会超过父容器宽度，从 2.28.0 开始支持                                                                      |
+| `title`          | `string`                                                                                                       | `undefined` | 悬浮提示内容，省略时仅在文本被截断后显示完整标签                                                                                          |
+| `customColor`    | `string`                                                                                                       | `undefined` | 自定义背景色，文字颜色按对比度自动选择，从 2.28.0 开始支持                                                                                |
+| `theme`          | `"default" \| "primary" \| "secondary" \| "danger" \| "success" \| "warning" \| "info"`                        | `undefined` | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 和 `secondary` 映射为 `neutral`，计划在 2.31 移除                              |
+| `styles`         | `CSSProperties`                                                                                                | `{}`        | 自定义样式，从 2.28.0 标记为废弃，请改用原生 `style` 属性或 `customColor`                                                                 |
 
 ## Emits
 

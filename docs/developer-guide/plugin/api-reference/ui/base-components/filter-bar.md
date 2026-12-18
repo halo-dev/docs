@@ -23,7 +23,7 @@ import {
 
 ### 组合筛选下拉
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VFilterBar, VFilterDropdown } from "@halo-dev/components";
 import { ref } from "vue";
@@ -60,9 +60,9 @@ const authorOptions = [
 
 ### 自动收纳
 
-默认的 `toolbar` 模式在宽度小于 1024px 时隐藏行内筛选，改为显示一个筛选图标按钮。按钮上的角标是已启用的筛选数量，点击后展开统一面板：面板先列出全部筛选项，当前的筛选值显示在对应项右侧，点击某一项后进入该筛选的选项面板，可以继续选择或点击「清除」。
+默认的 `toolbar` 模式在视口宽度小于 1024px（Tailwind `lg` 断点）时隐藏行内筛选，改为显示一个筛选图标按钮。按钮上的角标是已启用的筛选数量，点击后展开统一面板：面板先列出全部筛选项，当前的筛选值显示在对应项右侧，点击某一项后进入该筛选的选项面板，可以选择选项、点击「清除」，或点击「返回」回到筛选项列表。选择选项后会自动返回筛选项列表并更新右侧的当前值。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import {
   VFilterBar,
@@ -76,23 +76,21 @@ const createdAt = ref<{ start?: string; end?: string }>();
 </script>
 
 <template>
-  <div class="max-w-lg">
-    <VFilterBar>
-      <VFilterDropdown
-        v-model="status"
-        label="状态"
-        :options="[
-          { label: '已发布', value: 'published' },
-          { label: '草稿', value: 'draft' },
-        ]"
-      />
-      <VFilterDateRangeDropdown v-model="createdAt" label="创建时间" />
-    </VFilterBar>
-  </div>
+  <VFilterBar>
+    <VFilterDropdown
+      v-model="status"
+      label="状态"
+      :options="[
+        { label: '已发布', value: 'published' },
+        { label: '草稿', value: 'draft' },
+      ]"
+    />
+    <VFilterDateRangeDropdown v-model="createdAt" label="创建时间" />
+  </VFilterBar>
 </template>
 ```
 
-收纳基于筛选栏自身的可用宽度，而不是整个窗口，因此侧边栏折叠或列表容器变窄时也会生效。设置 `collapsible` 为 `false` 可以始终保留行内筛选；把 `mode` 设为 `inline` 时筛选始终可见，空间不足时换行显示，不会收纳。
+收纳由视口宽度而不是父容器宽度决定：容器变窄不会触发收纳，只有视口宽度不足 1024px 时才会显示筛选图标按钮。设置 `collapsible` 为 `false` 可以始终保留行内筛选；把 `mode` 设为 `inline` 时筛选始终可见，空间不足时换行显示，不会收纳。
 
 如果没有任何可以出现在统一面板中的筛选项（例如只设置了外部筛选，或者自定义控件没有注册为筛选项），窄屏下不会显示统一筛选图标按钮，避免展开一个空面板；清除按钮仍按筛选状态正常显示。已禁用的筛选项会在统一面板中显示为禁用，无法选择或展开；正在查看的筛选项变为禁用时，面板会返回筛选项列表。
 
@@ -100,7 +98,7 @@ const createdAt = ref<{ start?: string; end?: string }>();
 
 任意筛选有值时，筛选栏最前面出现一个清除按钮，点击后清空所有已注册的筛选，并触发 `clear` 事件。如果页面中还有不属于筛选栏的筛选条件，可以用 `hasExternalFilters` 让它们也计入筛选状态，并在 `clear` 事件里重置：
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VFilterBar, VFilterDropdown } from "@halo-dev/components";
 import { ref } from "vue";
@@ -110,30 +108,37 @@ const status = ref<string>();
 </script>
 
 <template>
-  <VFilterBar :has-external-filters="!!keyword" @clear="keyword = ''">
-    <VFilterDropdown
-      v-model="status"
-      label="状态"
-      :options="[
-        { label: '已发布', value: 'published' },
-        { label: '草稿', value: 'draft' },
-      ]"
+  <div class="space-y-3">
+    <input
+      v-model="keyword"
+      placeholder="搜索标题"
+      class="rounded-base border border-input border-solid px-2 py-1 text-sm"
     />
-  </VFilterBar>
+    <VFilterBar :has-external-filters="!!keyword" @clear="keyword = ''">
+      <VFilterDropdown
+        v-model="status"
+        label="状态"
+        :options="[
+          { label: '已发布', value: 'published' },
+          { label: '草稿', value: 'draft' },
+        ]"
+      />
+    </VFilterBar>
+  </div>
 </template>
 ```
 
-`hasExternalFilters` 适合只有一个外部筛选条件的场景，此时它在统一触发按钮上也计为 1 个已启用筛选。如果有多个外部筛选条件需要分别计数，改用 `externalFilterCount` 传入实际数量，它会和筛选栏内的筛选项一起计入 `activeCount`、触发按钮的角标和无障碍名称；未设置 `externalFilterCount` 时才按 `hasExternalFilters` 计算。
+`hasExternalFilters` 适合只有一个外部筛选条件的场景，此时它在统一触发按钮上也计为 1 个已启用筛选。如果有多个外部筛选条件需要分别计数，改用 `externalFilterCount` 传入实际数量，它会和筛选栏内可出现在统一面板中的筛选项一起计入 `activeCount`、触发按钮的角标和无障碍名称；未设置 `externalFilterCount` 时才按 `hasExternalFilters` 计算。
 
 通过 `clear` 插槽可以替换默认的清除按钮，插槽参数为 `clear`、`hasFilters` 和 `clearDisabled`。
 
-禁用或只读的筛选不会被共享清除操作清空。当有值的筛选都不可清除时，清除按钮会被禁用；替换默认按钮时可以用 `clearDisabled` 同步禁用状态，`VFilterBar` 实例也暴露了同名属性。
+禁用或只读的筛选不会被共享清除操作清空。只有在筛选栏内存在生效的筛选、没有生效的外部筛选、且栏内没有任何可清除的筛选项时，清除按钮才会被禁用；存在外部筛选时清除按钮保持可用，以便通过 `clear` 事件重置外部条件。替换默认按钮时可以用 `clearDisabled` 同步禁用状态，`VFilterBar` 实例也暴露了同名属性。
 
 ### 接入自定义筛选
 
-自定义控件可以直接放进筛选栏，但只有通过 `VFilterBarItem` 或 `useFilterBarEntry` 注册后，它才能出现在窄屏的统一面板中，并参与清除和数量统计。`VFilterBarItem` 的默认插槽渲染自定义触发器，`panel` 插槽渲染该筛选在统一面板中的内容：
+自定义控件可以直接放进筛选栏，但需要先通过 `VFilterBarItem` 或 `useFilterBarEntry` 注册，才能参与共享清除；只有还提供了面板内容（`VFilterBarItem` 的 `panel` 插槽，或条目的 `getOptions` / `renderPanel`）时，它才会出现在窄屏的统一面板中并计入 `activeCount`。`VFilterBarItem` 的默认插槽渲染自定义触发器，`panel` 插槽渲染该筛选在统一面板中的内容：
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VFilterBar, VFilterBarItem } from "@halo-dev/components";
 import { computed, ref } from "vue";
@@ -166,7 +171,7 @@ function select(value: string, close: () => void) {
     >
       <select
         v-model="priority"
-        class="rounded-base border border-input px-2 py-1 text-sm"
+        class="rounded-base border border-input border-solid px-2 py-1 text-sm"
       >
         <option :value="undefined">全部</option>
         <option
@@ -229,12 +234,12 @@ function select(value: string, close: () => void) {
 
 通过模板引用访问：
 
-| 属性/方法       | 说明                                                                                      |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| `hasFilters`    | 是否有生效的筛选条件                                                                      |
-| `activeCount`   | 已启用的筛选项数量，包含通过 `externalFilterCount` 或 `hasExternalFilters` 计入的外部筛选 |
-| `clearDisabled` | 当前是否没有可清除的筛选，清除按钮据此禁用                                                |
-| `clearAll()`    | 清空筛选栏内所有可清除的筛选                                                              |
+| 属性/方法       | 说明                                                                                                                          |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `hasFilters`    | 是否有生效的筛选条件                                                                                                          |
+| `activeCount`   | 已启用的筛选项数量，只统计可出现在统一面板中的栏内筛选，以及通过 `externalFilterCount` 或 `hasExternalFilters` 计入的外部筛选 |
+| `clearDisabled` | 当前是否没有可清除的筛选，清除按钮据此禁用                                                                                    |
+| `clearAll()`    | 清空筛选栏内所有可清除的筛选                                                                                                  |
 
 ## VFilterBarItem Props
 
@@ -279,7 +284,7 @@ useFilterBarEntry({
 });
 ```
 
-回调在筛选栏渲染时调用，应读取响应式状态，不要只在注册时计算一次值。没有 `getOptions` 也没有 `renderPanel` 的项不会出现在统一面板中，但仍参与清除和数量统计。
+回调在筛选栏渲染时调用，应读取响应式状态，不要只在注册时计算一次值。没有 `getOptions` 也没有 `renderPanel` 的项不会出现在统一面板中，也不计入 `activeCount` 和窄屏角标；但只要 `isActive` 返回 `true`，它仍会计入 `hasFilters` 并参与共享清除。
 
 ## 类型
 

@@ -33,7 +33,7 @@ import {
 | 日期时间面板、日期时间下拉（`mode` 为 `datetime`） | `string \| undefined`         | `YYYY-MM-DDTHH:mm`，精确到分钟                         |
 | 日期范围面板与下拉、筛选日期范围                   | `DateRangeValue \| undefined` | `{ start?: string; end?: string }`，两端使用上面的格式 |
 
-范围值允许只包含 `start` 或只包含 `end`，例如用户只选了开始日期；两者都为空时值为 `undefined`。面板会按原样输出用户当前的选择，下拉组件则在范围完整后才提交。
+范围值允许只包含 `start` 或只包含 `end`，例如用户只选了开始日期；两者都为空时值为 `undefined`。面板会按原样输出用户当前的选择；`date-range` 下拉在两端完整后提交，`datetime-range` 下拉则通过确认按钮提交当前草稿。
 
 ## 日期面板 VDatePickerPanel
 
@@ -50,11 +50,11 @@ const date = ref<string>();
 <template>
   <div class="space-y-2">
     <div
-      class="inline-flex overflow-hidden rounded-md border border-gray-200 bg-white"
+      class="inline-flex overflow-hidden rounded-md border border-border bg-surface"
     >
       <VDatePickerPanel v-model="date" locale="zh-CN" :week-starts-on="1" />
     </div>
-    <p class="text-sm text-gray-500">{{ date ?? "未选择日期" }}</p>
+    <p class="text-sm text-foreground-muted">{{ date ?? "未选择日期" }}</p>
   </div>
 </template>
 ```
@@ -76,7 +76,7 @@ const publishTime = ref<string>();
 <template>
   <div class="space-y-2">
     <div
-      class="inline-flex overflow-hidden rounded-md border border-gray-200 bg-white"
+      class="inline-flex overflow-hidden rounded-md border border-border bg-surface"
     >
       <VDateTimePickerPanel
         v-model="publishTime"
@@ -85,7 +85,9 @@ const publishTime = ref<string>();
         :week-starts-on="1"
       />
     </div>
-    <p class="text-sm text-gray-500">{{ publishTime ?? "未选择时间" }}</p>
+    <p class="text-sm text-foreground-muted">
+      {{ publishTime ?? "未选择时间" }}
+    </p>
   </div>
 </template>
 ```
@@ -135,7 +137,7 @@ const presets: DatePickerPreset<DateRangeValue>[] = [
 <template>
   <div class="space-y-2">
     <div
-      class="inline-flex overflow-hidden rounded-md border border-gray-200 bg-white"
+      class="inline-flex max-w-full overflow-x-auto rounded-md border border-border bg-surface"
     >
       <VDateRangePickerPanel
         v-model="range"
@@ -144,7 +146,7 @@ const presets: DatePickerPreset<DateRangeValue>[] = [
         :week-starts-on="1"
       />
     </div>
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-foreground-muted">
       {{ range ? `${range.start ?? "…"} ~ ${range.end ?? "…"}` : "未选择范围" }}
     </p>
   </div>
@@ -171,7 +173,7 @@ const range = ref<{
 <template>
   <div class="space-y-2">
     <div
-      class="inline-flex overflow-hidden rounded-md border border-gray-200 bg-white"
+      class="inline-flex overflow-hidden rounded-md border border-border bg-surface"
     >
       <VDateTimeRangePickerPanel
         v-model="range"
@@ -179,7 +181,7 @@ const range = ref<{
         :week-starts-on="1"
       />
     </div>
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-foreground-muted">
       {{ range ? `${range.start ?? "…"} ~ ${range.end ?? "…"}` : "未选择范围" }}
     </p>
   </div>
@@ -205,11 +207,11 @@ const date = ref<string>();
     <template #trigger="{ open }">
       <button
         type="button"
-        class="inline-flex h-9 items-center gap-2 rounded-md border bg-white px-3 text-sm"
-        :class="open ? 'border-primary' : 'border-gray-300'"
+        class="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-surface px-3 text-sm"
+        :class="open ? 'border-primary' : 'border-input'"
       >
-        <IconCalendar class="size-4 text-gray-500" />
-        <span :class="date ? 'text-gray-900' : 'text-gray-400'">
+        <IconCalendar class="size-4 text-foreground-muted" />
+        <span :class="date ? 'text-foreground' : 'text-foreground-subtle'">
           {{ date ?? "选择日期" }}
         </span>
       </button>
@@ -218,7 +220,9 @@ const date = ref<string>();
 </template>
 ```
 
-`mode` 为 `date` 时，选中日期后立即更新 `v-model` 并触发 `select` 事件，同时关闭面板。`mode` 为 `datetime` 时，面板底部会出现清除和确认按钮：选择过程只修改草稿，点击确认后才更新值并触发 `select`，点击清除只清空草稿。用 `v-model:open` 可以控制面板的打开状态。
+`mode` 为 `date` 时，选中日期后立即更新 `v-model` 并触发 `select` 事件，同时关闭面板。`mode` 为 `datetime` 时，面板底部会出现清除和确认按钮：选择过程只修改草稿，点击确认后才提交值并关闭面板，有值时触发 `select`；点击清除只清空草稿。用 `v-model:open` 可以控制面板的打开状态。
+
+在 `datetime` 模式下，`VDatePickerDropdown` 还接受 `defaultTime`、`hourCycle` 和 `timeLabel`，含义与日期时间面板的同名属性相同。
 
 日期模式下没有底部操作栏。需要在界面中清除已有值时，由调用方提供清除按钮并把值设为 `undefined`。
 
@@ -245,11 +249,11 @@ function display() {
     <template #trigger="{ open }">
       <button
         type="button"
-        class="inline-flex h-9 items-center gap-2 rounded-md border bg-white px-3 text-sm"
-        :class="open ? 'border-primary' : 'border-gray-300'"
+        class="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-surface px-3 text-sm"
+        :class="open ? 'border-primary' : 'border-input'"
       >
-        <IconCalendar class="size-4 text-gray-500" />
-        <span :class="range ? 'text-gray-900' : 'text-gray-400'">
+        <IconCalendar class="size-4 text-foreground-muted" />
+        <span :class="range ? 'text-foreground' : 'text-foreground-subtle'">
           {{ display() }}
         </span>
       </button>
@@ -258,13 +262,13 @@ function display() {
 </template>
 ```
 
-`mode` 为 `date-range` 时，两端都选择完成后才更新值并关闭面板；`mode` 为 `datetime-range` 时使用底部的确认按钮提交，范围不完整时确认按钮不可用。
+`mode` 为 `date-range` 时，两端都选择完成后才更新值并关闭面板；`mode` 为 `datetime-range` 时使用底部的确认按钮提交。只有一端有值时确认按钮不可用；两端均为空时仍可点击确认，此时会提交 `undefined` 清空值，但不会触发 `select`。
 
 ## 筛选日期范围 VFilterDateRangeDropdown
 
 筛选栏中的日期范围筛选，配合 [VFilterBar](./filter-bar.md) 使用：
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import {
   VFilterBar,
@@ -294,26 +298,26 @@ const category = ref<string>();
 
 筛选变体会把自身注册到所在的 `VFilterBar`，因此筛选栏的清除按钮可以同时清空日期范围。触发器使用筛选栏的紧凑样式：未选择时只显示 `label`，选择后在标签后以胶囊样式显示 `2026-11-01 ~ 2026-11-20`，缺失的一端用省略号表示；开始与结束之间的分隔符可以通过 `rangeSeparator` 修改。设置 `variant` 只在筛选栏外生效，放进筛选栏后会被忽略。
 
-筛选变体只保留筛选栏需要的参数，不支持最小、最大日期和最多天数等限制。需要这些限制时，直接使用 `VDateRangePickerDropdown` 并自行渲染筛选样式的触发器。
+筛选变体只保留筛选栏需要的参数，不接受 `minValue`、`maxValue`、`isDateDisabled`、`maximumDays` 等限制。需要这些限制时，直接使用 `VDateRangePickerDropdown` 并自行渲染筛选样式的触发器。
 
 ## 面板通用属性
 
 以下属性适用于全部面板，也被对应的下拉组件透传：
 
-| 属性                 | 类型                              | 默认值      | 说明                                                              |
-| -------------------- | --------------------------------- | ----------- | ----------------------------------------------------------------- |
-| `modelValue`         | 见[值与格式](#值与格式)           | `undefined` | 当前值，支持 `v-model`                                            |
-| `locale`             | `string`                          | `undefined` | 日历使用的语言，例如 `zh-CN`；省略时跟随 Console 和用户中心的语言 |
-| `weekStartsOn`       | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | -           | 每周的第一天，`0` 为周日                                          |
-| `numberOfMonths`     | `number`                          | `1`         | 并排显示的月数，范围面板默认为 `2`                                |
-| `fixedWeeks`         | `boolean`                         | `true`      | 始终渲染六周，保持面板高度稳定                                    |
-| `minValue`           | `string`                          | -           | 可选的最小日期，`YYYY-MM-DD`，在日期时间中按日期比较              |
-| `maxValue`           | `string`                          | -           | 可选的最大日期，格式同上                                          |
-| `isDateDisabled`     | `(date: string) => boolean`       | -           | 为每个渲染的日期调用，参数为 `YYYY-MM-DD`，返回 `true` 表示不可选 |
-| `defaultPickerValue` | `string`                          | -           | 没有值时面板显示的月份                                            |
-| `calendarLabel`      | `string`                          | `undefined` | 日历网格的无障碍标签，未设置时使用组件库内置文案                  |
-| `disabled`           | `boolean`                         | `false`     | 是否禁用，禁用时不可交互                                          |
-| `readonly`           | `boolean`                         | `false`     | 是否只读，只读时可浏览但不能修改值                                |
+| 属性                 | 类型                              | 默认值      | 说明                                                                                                                                                                                                                  |
+| -------------------- | --------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `modelValue`         | 见[值与格式](#值与格式)           | `undefined` | 当前值，支持 `v-model`                                                                                                                                                                                                |
+| `locale`             | `string`                          | `undefined` | 日历使用的语言，例如 `zh-CN`；省略时使用 `@halo-dev/components` 的当前组件语言（默认 `en`）。在 Halo Console 中，宿主会把组件语言同步为当前界面语言；独立使用时需要先调用 `setComponentsLocale()` 或显式传入 `locale` |
+| `weekStartsOn`       | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | -           | 每周的第一天，`0` 为周日                                                                                                                                                                                              |
+| `numberOfMonths`     | `number`                          | `1`         | 并排显示的月数，范围面板默认为 `2`                                                                                                                                                                                    |
+| `fixedWeeks`         | `boolean`                         | `true`      | 始终渲染六周，保持面板高度稳定                                                                                                                                                                                        |
+| `minValue`           | `string`                          | -           | 可选的最小日期，`YYYY-MM-DD`，在日期时间中按日期比较                                                                                                                                                                  |
+| `maxValue`           | `string`                          | -           | 可选的最大日期，格式同上                                                                                                                                                                                              |
+| `isDateDisabled`     | `(date: string) => boolean`       | -           | 为每个渲染的日期调用，参数为 `YYYY-MM-DD`，返回 `true` 表示不可选                                                                                                                                                     |
+| `defaultPickerValue` | `string`                          | -           | 没有值时面板显示的月份                                                                                                                                                                                                |
+| `calendarLabel`      | `string`                          | `undefined` | 日历网格的无障碍标签，未设置时使用组件库内置文案                                                                                                                                                                      |
+| `disabled`           | `boolean`                         | `false`     | 是否禁用，禁用时不可交互                                                                                                                                                                                              |
+| `readonly`           | `boolean`                         | `false`     | 是否只读，只读时可浏览但不能修改值                                                                                                                                                                                    |
 
 ## 面板专属属性
 
@@ -347,7 +351,7 @@ const category = ref<string>();
 | 属性           | 类型                                                         | 默认值                    | 说明                                                           |
 | -------------- | ------------------------------------------------------------ | ------------------------- | -------------------------------------------------------------- |
 | `mode`         | `"date" \| "datetime"` 或 `"date-range" \| "datetime-range"` | `"date"` / `"date-range"` | 渲染哪种面板                                                   |
-| `placement`    | `VDropdownPlacement`                                         | `"bottom-start"`          | 面板出现的位置，可选值参考 [VDropdown](./dropdown.md)          |
+| `placement`    | `VPopoverPlacement`                                          | `"bottom-start"`          | 面板出现的位置，可选值参考 [VPopover](./popover.md)            |
 | `panelWidth`   | `string`                                                     | -                         | 面板宽度，例如 `20rem`；默认根据内容自适应                     |
 | `panelLabel`   | `string`                                                     | `undefined`               | 面板的无障碍标签，未设置时使用组件库内置文案                   |
 | `open`         | `boolean`                                                    | -                         | 受控的打开状态，支持 `v-model:open`                            |
@@ -374,24 +378,24 @@ const category = ref<string>();
 
 ## VFilterDateRangeDropdown 属性
 
-| 属性             | 类型                                 | 默认值           | 说明                                                |
-| ---------------- | ------------------------------------ | ---------------- | --------------------------------------------------- |
-| `label`          | `string`                             | 无，必填         | 触发器上的文字                                      |
-| `modelValue`     | `DateRangeValue \| undefined`        | `undefined`      | 当前范围，支持 `v-model`                            |
-| `mode`           | `"date-range" \| "datetime-range"`   | `"date-range"`   | 渲染哪种范围面板                                    |
-| `variant`        | `"default" \| "outline" \| "plain"`  | `"default"`      | 触发器的样式，在筛选栏内被忽略                      |
-| `presets`        | `DatePickerPreset<DateRangeValue>[]` | -                | 面板左侧的快捷范围列表                              |
-| `rangeSeparator` | `string`                             | `" ~ "`          | 开始与结束之间的分隔符                              |
-| `confirmLabel`   | `string`                             | `undefined`      | 确认按钮的文字，未设置时使用组件库内置文案          |
-| `clearLabel`     | `string`                             | `undefined`      | 清除按钮的文字，未设置时使用组件库内置文案          |
-| `hourCycle`      | `12 \| 24`                           | `24`             | 时间输入的 12 或 24 小时制                          |
-| `startTimeLabel` | `string`                             | `undefined`      | 开始时间左侧的文字，未设置时使用组件库内置文案      |
-| `endTimeLabel`   | `string`                             | `undefined`      | 结束时间左侧的文字，未设置时使用组件库内置文案      |
-| `locale`         | `string`                             | `undefined`      | 日历使用的语言，省略时跟随 Console 和用户中心的语言 |
-| `disabled`       | `boolean`                            | `false`          | 是否禁用                                            |
-| `readonly`       | `boolean`                            | `false`          | 是否只读                                            |
-| `placement`      | `VDropdownPlacement`                 | `"bottom-start"` | 面板出现的位置                                      |
-| `panelWidth`     | `string`                             | -                | 面板宽度                                            |
+| 属性             | 类型                                            | 默认值           | 说明                                                                        |
+| ---------------- | ----------------------------------------------- | ---------------- | --------------------------------------------------------------------------- |
+| `label`          | `string`                                        | 无，必填         | 触发器上的文字                                                              |
+| `modelValue`     | `DateRangeValue \| undefined`                   | `undefined`      | 当前范围，支持 `v-model`                                                    |
+| `mode`           | `"date-range" \| "datetime-range"`              | `"date-range"`   | 渲染哪种范围面板                                                            |
+| `variant`        | `"default" \| "outline" \| "plain" \| "inline"` | `"default"`      | 触发器的样式，`inline` 为紧凑样式，在筛选栏内始终使用 `inline`              |
+| `presets`        | `DatePickerPreset<DateRangeValue>[]`            | -                | 面板左侧的快捷范围列表                                                      |
+| `rangeSeparator` | `string`                                        | `" ~ "`          | 开始与结束之间的分隔符                                                      |
+| `confirmLabel`   | `string`                                        | `undefined`      | 确认按钮的文字，未设置时使用组件库内置文案                                  |
+| `clearLabel`     | `string`                                        | `undefined`      | 清除按钮的文字，未设置时使用组件库内置文案                                  |
+| `hourCycle`      | `12 \| 24`                                      | `24`             | 时间输入的 12 或 24 小时制                                                  |
+| `startTimeLabel` | `string`                                        | `undefined`      | 开始时间左侧的文字，未设置时使用组件库内置文案                              |
+| `endTimeLabel`   | `string`                                        | `undefined`      | 结束时间左侧的文字，未设置时使用组件库内置文案                              |
+| `locale`         | `string`                                        | `undefined`      | 日历使用的语言，省略时使用组件库当前语言；在 Console 中由宿主同步为界面语言 |
+| `disabled`       | `boolean`                                       | `false`          | 是否禁用                                                                    |
+| `readonly`       | `boolean`                                       | `false`          | 是否只读                                                                    |
+| `placement`      | `VPopoverPlacement`                             | `"bottom-start"` | 面板出现的位置，可选值参考 [VPopover](./popover.md)                         |
+| `panelWidth`     | `string`                                        | -                | 面板宽度                                                                    |
 
 ## VFilterDateRangeDropdown 事件与方法
 

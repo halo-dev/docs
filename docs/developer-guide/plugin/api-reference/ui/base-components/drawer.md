@@ -30,21 +30,21 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开抽屉</VButton>
+  <VButton color="primary" @click="visible = true">打开抽屉</VButton>
 
   <VDrawer
     v-model:visible="visible"
     title="文章设置"
     description="调整发布选项和展示方式"
   >
-    <div class="space-y-3 text-sm text-gray-600">
+    <div class="space-y-3 text-sm text-foreground-secondary">
       <p>抽屉适合承载次级任务，不会打断当前的阅读和编辑流程。</p>
       <p>头部和底部固定，正文区域独立滚动，内容再长也不会撑破抽屉。</p>
     </div>
 
     <template #footer>
       <VSpace spacing="sm">
-        <VButton type="primary" @click="visible = false">保存</VButton>
+        <VButton color="primary" @click="visible = false">保存</VButton>
         <VButton @click="visible = false">取消</VButton>
       </VSpace>
     </template>
@@ -77,14 +77,14 @@ function open(value: keyof typeof labels) {
 </script>
 
 <template>
-  <VSpace>
+  <VSpace wrap>
     <VButton v-for="(label, value) in labels" :key="value" @click="open(value)">
       {{ label }}
     </VButton>
   </VSpace>
 
   <VDrawer v-model:visible="visible" :placement="placement" title="方向示例">
-    <p class="text-sm text-gray-600">当前方向：{{ placement }}</p>
+    <p class="text-sm text-foreground-secondary">当前方向：{{ placement }}</p>
   </VDrawer>
 </template>
 ```
@@ -102,10 +102,10 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开宽抽屉</VButton>
+  <VButton color="primary" @click="visible = true">打开宽抽屉</VButton>
 
   <VDrawer v-model:visible="visible" :size="720" title="宽抽屉">
-    <p class="text-sm text-gray-600">
+    <p class="text-sm text-foreground-secondary">
       使用数字时单位为像素，也可以传入 24rem、50% 等 CSS 长度。
     </p>
   </VDrawer>
@@ -125,10 +125,10 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开内嵌抽屉</VButton>
+  <VButton color="primary" @click="visible = true">打开内嵌抽屉</VButton>
 
   <VDrawer v-model:visible="visible" inset :size="420" title="内嵌抽屉">
-    <p class="text-sm text-gray-600">
+    <p class="text-sm text-foreground-secondary">
       在宽屏下与视口保持间距，移动端自动改为贴边。
     </p>
   </VDrawer>
@@ -148,7 +148,7 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开非模态抽屉</VButton>
+  <VButton color="primary" @click="visible = true">打开非模态抽屉</VButton>
 
   <VDrawer
     v-model:visible="visible"
@@ -156,7 +156,9 @@ const visible = ref(false);
     :size="360"
     title="非模态抽屉"
   >
-    <p class="text-sm text-gray-600">没有遮罩，也不会锁定页面滚动。</p>
+    <p class="text-sm text-foreground-secondary">
+      没有遮罩，也不会锁定页面滚动。
+    </p>
   </VDrawer>
 </template>
 ```
@@ -177,7 +179,7 @@ const snapPoint = ref<number | string>(0.4);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开吸附抽屉</VButton>
+  <VButton color="primary" @click="visible = true">打开吸附抽屉</VButton>
 
   <VDrawer
     v-model:visible="visible"
@@ -187,8 +189,10 @@ const snapPoint = ref<number | string>(0.4);
     show-handle
     title="底部抽屉"
   >
-    <p class="text-sm text-gray-600">当前吸附点：{{ snapPoint }}</p>
-    <p class="mt-2 text-sm text-gray-600">向上拖动可展开到更高的吸附点。</p>
+    <p class="text-sm text-foreground-secondary">当前吸附点：{{ snapPoint }}</p>
+    <p class="mt-2 text-sm text-foreground-secondary">
+      向上拖动可展开到更高的吸附点。
+    </p>
   </VDrawer>
 </template>
 ```
@@ -224,7 +228,7 @@ function beforeClose() {
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开抽屉</VButton>
+  <VButton color="primary" @click="visible = true">打开抽屉</VButton>
 
   <VDrawer
     v-model:visible="visible"
@@ -233,7 +237,7 @@ function beforeClose() {
   >
     <input
       v-model="content"
-      class="block h-9 w-full rounded-md border border-gray-300 px-3 text-sm text-gray-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+      class="block h-9 w-full rounded-md border border-input border-solid px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       placeholder="填写一些内容后再关闭"
       type="text"
     />
@@ -292,7 +296,7 @@ function beforeClose() {
 | `description` | 描述内容，默认为 `description` 属性                        |
 | `actions`     | 头部右侧、关闭按钮之前的操作区                             |
 | `footer`      | 底部操作区，仅在提供插槽时渲染                             |
-| `handle`      | 拖拽条内容，替换默认的短横条                               |
+| `handle`      | 设置 `showHandle` 后，替换默认的短横条                     |
 
 ## Emits
 
@@ -302,6 +306,7 @@ function beforeClose() {
 | `update:snapPoint` | `DrawerSnapPoint` | 当前吸附点变化时触发                                                         |
 | `open`             | -                 | 抽屉打开后触发；受控模式需父组件接受打开请求后才会触发                       |
 | `close`            | -                 | 抽屉关闭后触发；受控模式需父组件接受关闭请求后才会触发                       |
+| `after-close`      | -                 | 关闭动画结束且内容卸载后触发                                                 |
 
 ## 暴露的方法
 
@@ -317,7 +322,7 @@ function beforeClose() {
 - 模态抽屉会把焦点限制在面板内，关闭后焦点回到打开前的元素。设置 `layerClosable` 为 `false` 时，点击面板外或聚焦到面板外都不会关闭抽屉；点击遮罩会给抽屉一个轻微的缩放反馈，与 `VModal`、`VDialog` 一致。
 - 模态抽屉只在点击自身遮罩时按遮罩点击处理，挂载到 `body` 的浮层在抽屉打开时仍可接收指针事件，不会被当作外部点击；非模态抽屉（`modal` 为 `false`）继续按 `layerClosable` 处理点击面板外。
 - 点击遮罩、按 Esc、点击关闭按钮都会经过 `beforeClose`；关闭请求尚未结束时重复触发不会重复执行。
-- 拖拽在指针抬起后按方向和速度结算：超过 `swipeThreshold` 或快速滑动会关闭抽屉，否则回到最近的吸附点。用户开启「减少动态效果」时，过渡动画会被简化。
+- 拖拽在指针抬起后按方向和速度结算：普通抽屉超过 `swipeThreshold` 或快速滑动会关闭，否则回弹；设置了 `snapPoints` 的底部抽屉会落到最近的吸附点，拖过最小吸附点的一半或快速滑动会关闭，`snapToSequentialPoints` 可限制一次只移动一个吸附点。用户开启「减少动态效果」时，过渡动画会被简化。
 
 ## 与 VModal 的关系
 

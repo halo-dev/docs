@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "@halo-dev/design-tokens/tokens.css";
+@import "@halo-dev/design-tokens/tailwind.css";
+@import "@halo-dev/design-tokens/base.css";
+
+@plugin "@tailwindcss/forms";
+
+@source "../docs/developer-guide/plugin/api-reference/ui";
+
+/* 与 Console 的 styles/tailwind.css 保持一致，避免 forms 插件默认样式覆盖组件样式 */
+@layer components {
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="number"],
+  input[type="url"],
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"],
+  input[type="time"],
+  input[type="search"],
+  input[type="tel"],
+  input:where(:not([type])),
+  select,
+  textarea {
+    @apply border-none bg-transparent outline-0 focus:ring-0 focus:outline-0;
+  }
+}
+
+@layer base {
+  input[type="checkbox"] {
+    @apply border-border-strong bg-surface text-primary disabled:border-border disabled:opacity-disabled rounded-sm checked:border-transparent disabled:cursor-not-allowed disabled:checked:border-none;
+
+    &:checked,
+    &:indeterminate {
+      background-color: currentColor;
+      border-color: transparent;
+    }
+
+    &:focus,
+    &:focus-visible {
+      @apply ring-ring/30 ring-2 ring-offset-0 outline-hidden;
+    }
+  }
+
+  input[type="radio"] {
+    @apply border-border-strong bg-surface text-primary disabled:border-border disabled:opacity-disabled disabled:cursor-not-allowed;
+
+    &:checked {
+      background-color: currentColor;
+      border-color: transparent;
+    }
+
+    &:focus,
+    &:focus-visible {
+      @apply ring-ring/30 ring-2 ring-offset-0 outline-hidden;
+    }
+  }
+}
+
+html {
+  font-family: var(--ui-font-sans);
+}
+
+html[data-theme] body {
+  background-color: var(--ui-color-background) !important;
+  color: var(--ui-color-foreground);
+}

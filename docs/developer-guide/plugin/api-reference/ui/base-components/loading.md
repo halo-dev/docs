@@ -33,7 +33,9 @@ import { VLoading } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="flex h-40 items-center justify-center rounded-base bg-gray-50">
+  <div
+    class="flex h-40 items-center justify-center rounded-base bg-surface-subtle"
+  >
     <VLoading />
   </div>
 </template>
@@ -51,4 +53,4 @@ import { VLoading } from "@halo-dev/components";
 | `role`  | `"status" \| "alert" \| "none" \| string` | `"status"`         | 无障碍角色；设为 `none` 或 `presentation` 时视为纯装饰，不输出 `aria-label` 并默认关闭播报，从 2.28.0 开始支持           |
 | `live`  | `"assertive" \| "polite" \| "off"`        | 按 `role` 决定     | 读屏播报的紧急程度：`alert` 默认 `assertive`，`none` 和 `presentation` 默认 `off`，其余默认 `polite`，从 2.28.0 开始支持 |
 
-`VLoading` 没有事件和插槽，大小由所在容器决定。
+`VLoading` 没有事件、插槽和尺寸属性，旋转图标固定为 20px。

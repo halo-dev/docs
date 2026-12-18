@@ -60,7 +60,7 @@ function showToast() {
 
 ### 加载中与异步结果
 
-`Toast.loading` 显示的提示不会自动消失，需要用 `Toast.update` 或 `Toast.dismiss` 结束；`Toast.promise` 把这三步合并在一起，等待期间显示加载状态，成功或失败后自动变成对应类型的提示。
+`Toast.loading` 显示的提示不会自动消失，需要用 `Toast.update` 或 `Toast.dismiss` 结束；`Toast.loading` 会把时长设为 `0`，用 `Toast.update` 结束加载时若未传入 `duration`，会沿用 `0` 而不会自动关闭。`Toast.promise` 把这三步合并在一起，等待期间显示加载状态，成功或失败后自动变成对应类型的提示，并在未指定 `duration` 时使用默认的 `3000` 毫秒。
 
 ```vue preview
 <script lang="ts" setup>
@@ -81,6 +81,7 @@ function manual() {
       type: "success",
       content: "同步完成",
       status: "success",
+      duration: 3000,
     });
   }, 1500);
 }
@@ -88,7 +89,7 @@ function manual() {
 
 <template>
   <VSpace>
-    <VButton type="primary" @click="save">保存</VButton>
+    <VButton color="primary" @click="save">保存</VButton>
     <VButton @click="manual">手动更新</VButton>
   </VSpace>
 </template>
@@ -159,39 +160,39 @@ function showToast() {
 
 ## Toast 函数
 
-| 方法                              | 参数                                   | 说明                                                  |
-| --------------------------------- | -------------------------------------- | ----------------------------------------------------- |
-| `Toast(options)`                  | `ToastProps`                           | 按配置显示提示                                        |
-| `Toast.success(content, props?)`  | `string`, `ToastApiProps`              | 显示成功提示                                          |
-| `Toast.info(content, props?)`     | `string`, `ToastApiProps`              | 显示信息提示                                          |
-| `Toast.warning(content, props?)`  | `string`, `ToastApiProps`              | 显示警告提示                                          |
-| `Toast.error(content, props?)`    | `string`, `ToastApiProps`              | 显示错误提示                                          |
-| `Toast.loading(content, props?)`  | `string`, `ToastApiProps`              | 显示加载提示，不会自动关闭，也不会合并重复消息        |
-| `Toast.promise(promise, options)` | `Promise<T>`, `ToastPromiseOptions<T>` | 显示加载提示，并在 Promise 结束后更新为成功或失败提示 |
-| `Toast.update(id, props?)`        | `string`, `ToastProps`                 | 更新仍未关闭的提示，未传入的属性沿用原值              |
-| `Toast.dismiss(id?)`              | `string`                               | 关闭指定提示；不传 `id` 时关闭全部提示                |
-| `Toast.clear()`                   | —                                      | 关闭全部提示                                          |
+| 方法                              | 参数                                   | 说明                                                        |
+| --------------------------------- | -------------------------------------- | ----------------------------------------------------------- |
+| `Toast(options)`                  | `ToastProps`                           | 按配置显示提示                                              |
+| `Toast.success(content, props?)`  | `string`, `ToastApiProps`              | 显示成功提示                                                |
+| `Toast.info(content, props?)`     | `string`, `ToastApiProps`              | 显示信息提示                                                |
+| `Toast.warning(content, props?)`  | `string`, `ToastApiProps`              | 显示警告提示                                                |
+| `Toast.error(content, props?)`    | `string`, `ToastApiProps`              | 显示错误提示                                                |
+| `Toast.loading(content, props?)`  | `string`, `ToastApiProps`              | 显示加载提示，不会自动关闭，也不会合并重复消息              |
+| `Toast.promise(promise, options)` | `Promise<T>`, `ToastPromiseOptions<T>` | 显示加载提示，并在 Promise 结束后更新为成功或失败提示       |
+| `Toast.update(id, props?)`        | `string`, `ToastProps`                 | 更新仍未关闭的提示，未传入的属性沿用原值（包括 `duration`） |
+| `Toast.dismiss(id?)`              | `string`                               | 关闭指定提示；不传 `id` 时关闭全部提示                      |
+| `Toast.clear()`                   | —                                      | 关闭全部提示                                                |
 
 `ToastApiProps` 是去掉 `type` 和 `content` 的 `ToastProps`，因为这两个属性由具体方法决定。
 
 ## Props
 
-| 属性            | 类型                                          | 默认值      | 说明                                                           |
-| --------------- | --------------------------------------------- | ----------- | -------------------------------------------------------------- |
-| `type`          | `"success" \| "info" \| "warning" \| "error"` | `"success"` | 提示类型，决定图标与颜色                                       |
-| `content`       | `string`                                      | `""`        | 提示内容                                                       |
-| `title`         | `string`                                      | `undefined` | 内容上方的标题                                                 |
-| `duration`      | `number`                                      | `3000`      | 显示时长（毫秒），设为 `0` 或负数时不自动关闭                  |
-| `closable`      | `boolean`                                     | `true`      | 是否显示关闭按钮                                               |
-| `icon`          | `Component`                                   | `undefined` | 覆盖由 `type` 推导出的图标                                     |
-| `action`        | `ToastActionOptions`                          | `undefined` | 内容下方的操作按钮                                             |
-| `customClass`   | `string`                                      | `undefined` | 追加到提示元素上的类名                                         |
-| `key`           | `string`                                      | `undefined` | 固定标识，相同 `key` 会更新同一条提示而不是新增                |
-| `grouping`      | `boolean`                                     | `true`      | 合并类型和内容都相同的提示，并显示重复次数                     |
-| `status`        | `"loading" \| "success" \| "error"`           | `undefined` | 通知状态，影响读屏播报方式和图标；`loading` 时提示不会自动关闭 |
-| `count`         | `number`                                      | `0`         | 重复次数，合并提示时由组件累加，一般不需要手动传入             |
-| `frozenOnHover` | `boolean`                                     | `true`      | 已废弃：现在始终在鼠标悬停或键盘焦点进入通知区域时暂停倒计时   |
-| `onClose`       | `() => void`                                  | `undefined` | 提示关闭时调用                                                 |
+| 属性            | 类型                                          | 默认值      | 说明                                                                                    |
+| --------------- | --------------------------------------------- | ----------- | --------------------------------------------------------------------------------------- |
+| `type`          | `"success" \| "info" \| "warning" \| "error"` | `"success"` | 提示类型，决定图标与颜色                                                                |
+| `content`       | `string`                                      | `""`        | 提示内容                                                                                |
+| `title`         | `string`                                      | `undefined` | 内容上方的标题                                                                          |
+| `duration`      | `number`                                      | `3000`      | 显示时长（毫秒），设为 `0` 或负数时不自动关闭                                           |
+| `closable`      | `boolean`                                     | `true`      | 是否显示关闭按钮                                                                        |
+| `icon`          | `Component`                                   | `undefined` | 覆盖由 `type` 推导出的图标                                                              |
+| `action`        | `ToastActionOptions`                          | `undefined` | 内容下方的操作按钮                                                                      |
+| `customClass`   | `string`                                      | `undefined` | 追加到提示元素上的类名                                                                  |
+| `key`           | `string`                                      | `undefined` | 固定标识，相同 `key` 会更新同一条提示而不是新增                                         |
+| `grouping`      | `boolean`                                     | `true`      | 合并类型和内容都相同的提示，并显示重复次数                                              |
+| `status`        | `"loading" \| "success" \| "error"`           | `undefined` | 通知状态；设为 `loading` 时显示旋转图标且不会自动关闭。图标与读屏播报方式由 `type` 决定 |
+| `count`         | `number`                                      | `0`         | 重复次数，合并提示时由组件累加，一般不需要手动传入                                      |
+| `frozenOnHover` | `boolean`                                     | `true`      | 已废弃：现在始终在鼠标悬停或键盘焦点进入通知区域时暂停倒计时                            |
+| `onClose`       | `() => void`                                  | `undefined` | 提示关闭时调用                                                                          |
 
 ### ToastActionOptions
 

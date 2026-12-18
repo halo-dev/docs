@@ -40,7 +40,7 @@ const options = [
 
 ### 清除选项与一键清空
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VFilterBar, VFilterDropdown } from "@halo-dev/components";
 import { ref } from "vue";
@@ -79,13 +79,40 @@ const sort = ref<string>();
 
 如果页面中还有不属于 `VFilterDropdown` 的筛选控件，可以通过筛选栏的 `hasExternalFilters` 把它们的值也计入筛选状态，并在 `clear` 事件中重置这些控件：
 
-```vue
-<VFilterBar
-  :has-external-filters="!!selectedUser"
-  @clear="selectedUser = undefined"
->
-  <!-- 筛选下拉 -->
-</VFilterBar>
+```vue preview
+<script lang="ts" setup>
+import { VFilterBar, VFilterDropdown } from "@halo-dev/components";
+import { ref } from "vue";
+
+const selectedUser = ref<string>();
+const status = ref<string>();
+</script>
+
+<template>
+  <div class="space-y-3">
+    <select
+      v-model="selectedUser"
+      class="rounded-base border border-input border-solid px-2 py-1 text-sm"
+    >
+      <option :value="undefined">全部作者</option>
+      <option value="zhangsan">张三</option>
+      <option value="lisi">李四</option>
+    </select>
+    <VFilterBar
+      :has-external-filters="!!selectedUser"
+      @clear="selectedUser = undefined"
+    >
+      <VFilterDropdown
+        v-model="status"
+        label="状态"
+        :options="[
+          { label: '已发布', value: 'published' },
+          { label: '草稿', value: 'draft' },
+        ]"
+      />
+    </VFilterBar>
+  </div>
+</template>
 ```
 
 有多个外部筛选条件时，改用筛选栏的 `externalFilterCount` 传入实际数量，让统一触发按钮的角标和无障碍名称准确反映已启用的筛选数量，详见[筛选栏](./filter-bar.md)。
@@ -94,7 +121,7 @@ const sort = ref<string>();
 
 `VFilterDropdown` 放进 `VFilterBar` 后自动注册为筛选栏的一项，不需要额外配置：
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VFilterBar, VFilterDropdown } from "@halo-dev/components";
 import { ref } from "vue";
@@ -285,13 +312,13 @@ const options = [
   <VFilterDropdown v-model="author" label="作者" searchable :options="options">
     <template #option="{ option }">
       <span
-        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs text-gray-600"
+        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs text-foreground-secondary"
       >
         {{ option.label.slice(0, 1) }}
       </span>
       <div class="flex min-w-0 flex-1 flex-col">
         <span class="truncate text-sm">{{ option.label }}</span>
-        <span class="truncate text-xs text-gray-500">
+        <span class="truncate text-xs text-foreground-muted">
           {{ option.description }}
         </span>
       </div>
@@ -302,28 +329,28 @@ const options = [
 
 ## VFilterDropdown Props
 
-| 属性                | 类型                                | 默认值           | 说明                                                               |
-| ------------------- | ----------------------------------- | ---------------- | ------------------------------------------------------------------ |
-| `label`             | `string`                            | 无，必填         | 触发器上的文字                                                     |
-| `modelValue`        | `string \| number \| boolean`       | `undefined`      | 当前选中的值，支持 `v-model`                                       |
-| `options`           | `FilterDropdownItem[]`              | `[]`             | 面板中的选项，支持选项和分组                                       |
-| `title`             | `string`                            | -                | 面板顶部的标题                                                     |
-| `searchable`        | `boolean`                           | `false`          | 显示搜索框并在本地过滤选项                                         |
-| `remoteSearch`      | `boolean`                           | `false`          | 不在本地过滤，输入时防抖触发 `search` 事件                         |
-| `searchPlaceholder` | `string`                            | `undefined`      | 搜索框占位文字，未设置时使用组件库内置文案                         |
-| `searchDelay`       | `number`                            | `300`            | `search` 事件的防抖延迟，单位毫秒                                  |
-| `emptyText`         | `string`                            | `undefined`      | 无选项时的提示文字，未设置时使用组件库内置文案                     |
-| `loading`           | `boolean`                           | `false`          | 是否正在加载选项，配合 `hasMore` 使用                              |
-| `hasMore`           | `boolean`                           | `false`          | 是否还有更多选项，为 `true` 时滚动到底部会触发 `load-more`         |
-| `disabled`          | `boolean`                           | `false`          | 是否禁用                                                           |
-| `showClearOption`   | `boolean`                           | `false`          | 在面板顶部显示清除选项                                             |
-| `clearLabel`        | `string`                            | `undefined`      | 清除选项的文字，未设置时使用组件库内置文案                         |
-| `selectedLabel`     | `string`                            | -                | 选中项不在 `options` 中时，触发器显示的文字                        |
-| `ariaLabel`         | `string`                            | `undefined`      | 触发器的无障碍名称；在筛选栏外默认使用可见文字，在筛选栏内自动生成 |
-| `placement`         | `VDropdownPlacement`                | `"bottom-start"` | 面板出现的位置，可选值参考 [VDropdown](./dropdown.md)              |
-| `panelWidth`        | `string`                            | -                | 面板宽度，例如 `20rem`；默认根据内容在 12rem 到 20rem 之间自适应   |
-| `variant`           | `"default" \| "outline" \| "plain"` | `"default"`      | 触发器的样式；在筛选栏内被忽略                                     |
-| `deselectable`      | `boolean`                           | `true`           | 再次选择已选中的选项时是否清除选择                                 |
+| 属性                | 类型                                            | 默认值           | 说明                                                                  |
+| ------------------- | ----------------------------------------------- | ---------------- | --------------------------------------------------------------------- |
+| `label`             | `string`                                        | 无，必填         | 触发器上的文字                                                        |
+| `modelValue`        | `string \| number \| boolean`                   | `undefined`      | 当前选中的值，支持 `v-model`                                          |
+| `options`           | `FilterDropdownItem[]`                          | `[]`             | 面板中的选项，支持选项和分组                                          |
+| `title`             | `string`                                        | -                | 面板顶部的标题                                                        |
+| `searchable`        | `boolean`                                       | `false`          | 显示搜索框并在本地过滤选项                                            |
+| `remoteSearch`      | `boolean`                                       | `false`          | 不在本地过滤，输入时防抖触发 `search` 事件                            |
+| `searchPlaceholder` | `string`                                        | `undefined`      | 搜索框占位文字，未设置时使用组件库内置文案                            |
+| `searchDelay`       | `number`                                        | `300`            | `search` 事件的防抖延迟，单位毫秒                                     |
+| `emptyText`         | `string`                                        | `undefined`      | 无选项时的提示文字，未设置时使用组件库内置文案                        |
+| `loading`           | `boolean`                                       | `false`          | 是否正在加载选项，配合 `hasMore` 使用                                 |
+| `hasMore`           | `boolean`                                       | `false`          | 是否还有更多选项，为 `true` 时滚动到底部会触发 `load-more`            |
+| `disabled`          | `boolean`                                       | `false`          | 是否禁用                                                              |
+| `showClearOption`   | `boolean`                                       | `false`          | 在面板顶部显示清除选项                                                |
+| `clearLabel`        | `string`                                        | `undefined`      | 清除选项的文字，未设置时使用组件库内置文案                            |
+| `selectedLabel`     | `string`                                        | -                | 选中项不在 `options` 中时，触发器显示的文字                           |
+| `ariaLabel`         | `string`                                        | `undefined`      | 触发器的无障碍名称；在筛选栏外默认使用可见文字，在筛选栏内自动生成    |
+| `placement`         | `VPopoverPlacement`                             | `"bottom-start"` | 面板出现的位置，可选值参考 [VPopover](./popover.md)                   |
+| `panelWidth`        | `string`                                        | -                | 面板宽度，例如 `20rem`；默认根据内容在 12rem 到 20rem 之间自适应      |
+| `variant`           | `"default" \| "outline" \| "plain" \| "inline"` | `"default"`      | 触发器的样式；`inline` 通常由筛选栏内部使用，在筛选栏内该属性会被忽略 |
+| `deselectable`      | `boolean`                                       | `true`           | 再次选择已选中的选项时是否清除选择                                    |
 
 ## VFilterDropdown 事件
 
@@ -372,4 +399,4 @@ const options = [
 
 ## 键盘操作
 
-组件支持键盘操作：`↑`、`↓` 切换选项，`Home`、`End` 跳到首尾，`Enter` 或空格选择，`←`、`→` 收起或展开树形节点，`Esc` 关闭面板。搜索框聚焦时同样可以使用方向键切换结果。
+组件支持键盘操作：焦点在触发器上时按 `↓` 展开面板；焦点在选项列表上时，`↑`、`↓` 切换选项，`Home`、`End` 跳到首尾，`Enter` 或空格选择，`←`、`→` 收起或展开树形节点，`Esc` 关闭面板。焦点在搜索框上时，`↑`、`↓` 切换结果，`Enter` 选择，`←`、`→` 在未输入关键词时收起或展开树形节点，`Esc` 关闭面板；`Home`、`End` 和空格选择仅在选项列表聚焦时可用。

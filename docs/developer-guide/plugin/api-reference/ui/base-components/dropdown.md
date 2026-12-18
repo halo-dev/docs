@@ -78,7 +78,7 @@ const sort = ref("created");
         <VDropdownItem checkable disabled>访问量最多</VDropdownItem>
       </template>
     </VDropdown>
-    <p class="text-sm text-gray-500">当前排序：{{ sort }}</p>
+    <p class="text-sm text-foreground-muted">当前排序：{{ sort }}</p>
   </div>
 </template>
 ```
@@ -187,18 +187,18 @@ import {
 
 ## VDropdown Props
 
-| 属性             | 类型                                            | 默认值      | 说明                                                                                       |
-| ---------------- | ----------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------ |
-| `shown`          | `boolean`                                       | `undefined` | 受控的展开状态，支持 `v-model:shown`；显式传入（包括 `false`）即受控，省略时由组件自己管理 |
-| `triggers`       | `string[]`                                      | `["click"]` | 打开菜单的触发方式，目前支持 `click`；传空数组时只能通过 `show()` 或 `shown` 打开          |
-| `placement`      | `VDropdownPlacement`                            | `"bottom"`  | 弹出位置，可选 `top`、`bottom`、`left`、`right` 及 `-start`、`-end` 组合                   |
-| `distance`       | `number`                                        | `5`         | 弹出层与触发元素的间距，单位为像素                                                         |
-| `arrow`          | `boolean`                                       | `true`      | 是否显示指向触发元素的箭头                                                                 |
-| `autoHide`       | `boolean`                                       | `true`      | 点击外部或焦点移出时是否关闭                                                               |
-| `popperClass`    | `string \| string[] \| Record<string, boolean>` | -           | 追加到弹出层的 class                                                                       |
-| `unmountOnHide`  | `boolean`                                       | `true`      | 关闭后是否卸载弹出层内容；菜单内含弹窗等有状态组件时设为 `false`                           |
-| `popperTriggers` | `string[]`                                      | `[]`        | 为兼容 floating-vue 保留，暂不影响行为                                                     |
-| `disposeTimeout` | `number \| null`                                | `150`       | 已废弃，为兼容 floating-vue 保留，不再影响行为                                             |
+| 属性             | 类型                                            | 默认值      | 说明                                                                                                                                  |
+| ---------------- | ----------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `shown`          | `boolean`                                       | `undefined` | 受控的展开状态，支持 `v-model:shown`；显式传入（包括 `false`）即受控，省略时由组件自己管理                                            |
+| `triggers`       | `string[]`                                      | `["click"]` | 打开菜单的触发方式。传入空数组时完全由 `show()` 或 `shown` 控制；传入其他非空数组（例如 `["hover"]`）仍按点击打开，不会响应悬停或聚焦 |
+| `placement`      | `VDropdownPlacement`                            | `"bottom"`  | 弹出位置，可选 `top`、`bottom`、`left`、`right` 及 `-start`、`-end` 组合                                                              |
+| `distance`       | `number`                                        | `5`         | 弹出层与触发元素的间距，单位为像素                                                                                                    |
+| `arrow`          | `boolean`                                       | `true`      | 是否显示指向触发元素的箭头                                                                                                            |
+| `autoHide`       | `boolean`                                       | `true`      | 点击外部或焦点移出时是否关闭                                                                                                          |
+| `popperClass`    | `string \| string[] \| Record<string, boolean>` | -           | 追加到弹出层的 class                                                                                                                  |
+| `unmountOnHide`  | `boolean`                                       | `true`      | 关闭后是否卸载弹出层内容；菜单内含弹窗等有状态组件时设为 `false`                                                                      |
+| `popperTriggers` | `string[]`                                      | `[]`        | 为兼容 floating-vue 保留，暂不影响行为                                                                                                |
+| `disposeTimeout` | `number \| null`                                | `150`       | 已废弃，为兼容 floating-vue 保留，不再影响行为                                                                                        |
 
 ## VDropdownItem Props
 
@@ -223,7 +223,7 @@ import {
 
 通过模板 ref 调用 `show()` 和 `hide()` 可以手动控制展开状态，适合把 `triggers` 设为空数组后完全由代码控制的场景。受控模式下 `show()`、`hide()` 只发出 `update:shown` 请求，需要父组件更新 `shown` 才会生效。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { useTemplateRef } from "vue";
 import { VButton, VDropdown, VDropdownItem } from "@halo-dev/components";
@@ -232,7 +232,12 @@ const dropdown = useTemplateRef<InstanceType<typeof VDropdown>>("dropdown");
 </script>
 
 <template>
-  <VDropdown ref="dropdown" :triggers="[]">
+  <VDropdown
+    ref="dropdown"
+    :triggers="[]"
+    placement="bottom-start"
+    :distance="6"
+  >
     <VButton @click="dropdown?.show()">打开菜单</VButton>
     <template #popper>
       <VDropdownItem @click="dropdown?.hide()">关闭</VDropdownItem>
@@ -253,10 +258,24 @@ const dropdown = useTemplateRef<InstanceType<typeof VDropdown>>("dropdown");
 
 ## 指令
 
-`vClosePopper` 可以在弹出层内的元素上使用，点击后关闭当前弹出层。
+`vClosePopper` 可以在弹出层内的元素上使用，点击后关闭当前弹出层。使用前需要通过 `app.directive("close-popper", vClosePopper)` 全局注册。
 
-```vue
-<VButton v-close-popper>点击后关闭</VButton>
+```vue preview
+<script lang="ts" setup>
+import { VButton, VDropdown, VDropdownItem } from "@halo-dev/components";
+</script>
+
+<template>
+  <VDropdown placement="bottom-start" :distance="6">
+    <VButton>打开菜单</VButton>
+    <template #popper>
+      <VDropdownItem>普通操作</VDropdownItem>
+      <div class="p-1">
+        <VButton v-close-popper size="sm" block>点击后关闭</VButton>
+      </div>
+    </template>
+  </VDropdown>
+</template>
 ```
 
 `VDropdown` 的根元素使用 `display: contents`，直接写在组件上的 `v-permission` 等指令仍然生效。

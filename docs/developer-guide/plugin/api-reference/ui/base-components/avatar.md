@@ -3,7 +3,7 @@ title: VAvatar 头像
 description: 使用 VAvatar 和 VAvatarGroup 在 Halo 插件界面中展示用户或应用头像，支持尺寸、圆形、加载失败占位和头像组
 ---
 
-头像用于展示用户、应用或站点的图片标识。`VAvatar` 在图片加载失败时会显示 `alt` 的首字母作为占位，`VAvatarGroup` 用于把多个头像组合在一起。
+头像用于展示用户、应用或站点的图片标识。`VAvatar` 在图片加载失败时会用 `alt` 生成占位文字：单个单词显示首字母，多个单词显示前两个单词的首字母（例如 `Halo Team` 显示 `HT`）。`VAvatarGroup` 用于把多个头像组合在一起。
 
 ## 引入
 
@@ -62,7 +62,7 @@ const avatar = "https://www.halo.run/logo";
 
 ### 无图片或加载失败
 
-没有图片地址或图片无法加载时，会显示 `alt` 的首字母；没有 `alt` 时显示警告图标。
+没有图片地址或图片无法加载时，会用 `alt` 生成占位文字：单个单词显示首字母，多个单词显示前两个单词的首字母；没有 `alt` 时显示警告图标。
 
 ```vue preview
 <script lang="ts" setup>
@@ -72,6 +72,7 @@ import { VAvatar, VSpace } from "@halo-dev/components";
 <template>
   <VSpace>
     <VAvatar alt="Halo" />
+    <VAvatar alt="Halo Team" />
     <VAvatar />
   </VSpace>
 </template>
@@ -113,14 +114,14 @@ const avatar = "https://www.halo.run/logo";
 
 ## VAvatar Props
 
-| 属性     | 类型                                   | 默认值      | 说明                                       |
-| -------- | -------------------------------------- | ----------- | ------------------------------------------ |
-| `src`    | `string`                               | `undefined` | 图片地址                                   |
-| `alt`    | `string`                               | `undefined` | 图片替代文本，加载失败时取其首字母作为占位 |
-| `size`   | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 头像尺寸，`xl` 从 2.28.0 开始支持          |
-| `width`  | `string`                               | `undefined` | 自定义宽度，优先级高于 `size`              |
-| `height` | `string`                               | `undefined` | 自定义高度，优先级高于 `size`              |
-| `circle` | `boolean`                              | `false`     | 是否显示为圆形                             |
+| 属性     | 类型                                   | 默认值      | 说明                                                       |
+| -------- | -------------------------------------- | ----------- | ---------------------------------------------------------- |
+| `src`    | `string`                               | `undefined` | 图片地址                                                   |
+| `alt`    | `string`                               | `undefined` | 图片替代文本，加载失败时取首字母或前两个单词首字母作为占位 |
+| `size`   | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      | 头像尺寸，`xl` 从 2.28.0 开始支持                          |
+| `width`  | `string`                               | `undefined` | 自定义宽度，优先级高于 `size`                              |
+| `height` | `string`                               | `undefined` | 自定义高度，优先级高于 `size`                              |
+| `circle` | `boolean`                              | `false`     | 是否显示为圆形                                             |
 
 ## VAvatarGroup Props
 

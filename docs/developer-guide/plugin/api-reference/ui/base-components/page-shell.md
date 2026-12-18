@@ -29,7 +29,7 @@ import { VButton, VCard, VPageHeader, VPageShell } from "@halo-dev/components";
     <template #header>
       <VPageHeader title="项目管理">
         <template #actions>
-          <VButton size="sm" type="primary">新建项目</VButton>
+          <VButton size="sm" color="primary">新建项目</VButton>
         </template>
       </VPageHeader>
     </template>
@@ -50,19 +50,17 @@ import { VButton, VPageHeader, VPageShell } from "@halo-dev/components";
 </script>
 
 <template>
-  <div
-    class="flex h-96 flex-col overflow-hidden rounded border border-gray-200"
-  >
+  <div class="flex h-96 flex-col overflow-hidden rounded border border-border">
     <VPageShell fill>
       <template #header>
         <VPageHeader title="文章编辑器" subtitle="全高页面">
           <template #actions>
-            <VButton size="sm" type="primary">发布</VButton>
+            <VButton size="sm" color="primary">发布</VButton>
           </template>
         </VPageHeader>
       </template>
       <div
-        class="flex h-full items-center justify-center rounded border border-dashed border-gray-300 text-sm text-gray-500"
+        class="flex h-full items-center justify-center rounded border border-dashed border-border-strong text-sm text-foreground-muted"
       >
         内容区域占满剩余高度
       </div>
@@ -81,13 +79,13 @@ import { VPageHeader, VPageShell } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-200">
+  <div class="overflow-hidden rounded border border-border">
     <VPageShell bleed>
       <template #header>
         <VPageHeader title="画布" subtitle="无内边距内容" />
       </template>
       <div
-        class="flex h-56 items-center justify-center border-t border-dashed border-gray-300 bg-gray-50 text-sm text-gray-500"
+        class="flex h-56 items-center justify-center border-t border-dashed border-border-strong bg-surface-subtle text-sm text-foreground-muted"
       >
         内容区域与页面边缘对齐
       </div>
@@ -98,10 +96,25 @@ import { VPageHeader, VPageShell } from "@halo-dev/components";
 
 需要同时占满高度并贴边时，组合使用两个属性：
 
-```vue
-<VPageShell fill bleed>
-  <!-- 页头与内容 -->
-</VPageShell>
+```vue preview
+<script lang="ts" setup>
+import { VPageHeader, VPageShell } from "@halo-dev/components";
+</script>
+
+<template>
+  <div class="flex h-56 flex-col overflow-hidden rounded border border-border">
+    <VPageShell fill bleed>
+      <template #header>
+        <VPageHeader title="全高画布" subtitle="同时使用 fill 和 bleed" />
+      </template>
+      <div
+        class="flex h-full items-center justify-center bg-surface-subtle text-sm text-foreground-muted"
+      >
+        内容区域占满剩余高度并贴合边缘
+      </div>
+    </VPageShell>
+  </div>
+</template>
 ```
 
 ## Props

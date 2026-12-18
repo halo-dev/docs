@@ -28,7 +28,7 @@ const enabled = ref(false);
 <template>
   <div class="flex items-center gap-3">
     <VSwitch v-model="enabled" />
-    <span class="text-sm text-gray-500">
+    <span class="text-sm text-foreground-muted">
       {{ enabled ? "已开启" : "已关闭" }}
     </span>
   </div>
@@ -135,3 +135,10 @@ function readFormData() {
 | ------------------- | --------- | ------------------ |
 | `update:modelValue` | `boolean` | 开关状态变化时触发 |
 | `change`            | `boolean` | 开关状态变化时触发 |
+
+## Slots
+
+| 插槽    | 说明                                             |
+| ------- | ------------------------------------------------ |
+| `label` | 自定义开关旁的文字，会替换 `label` 属性          |
+| `icon`  | 自定义开关圆点中的图标，加载状态下仍显示加载动画 |

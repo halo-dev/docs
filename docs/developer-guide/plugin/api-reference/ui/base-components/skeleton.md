@@ -31,7 +31,7 @@ import { VSkeleton } from "@halo-dev/components";
 
 ### 不同形状
 
-`shape` 决定圆角与默认高度：`rect` 是直角矩形容器，`text` 表示一行文字，`circle` 用于头像和图标。
+`shape` 决定圆角与默认高度：`rect` 是矩形容器（沿用 `--ui-radius`），`text` 表示一行文字（默认高度 `1em`），`circle` 用于头像和图标（正圆）。
 
 ```vue preview
 <script lang="ts" setup>
@@ -131,7 +131,7 @@ import { VSkeleton, VSkeletonText } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="max-w-md rounded-base border border-gray-100 bg-white p-5">
+  <div class="max-w-md rounded-base border border-border bg-surface p-5">
     <div class="flex items-start gap-3">
       <VSkeleton width="2.5rem" shape="circle" />
       <div class="min-w-0 flex-1 space-y-2">
@@ -180,11 +180,11 @@ import { VSkeleton, VSkeletonText } from "@halo-dev/components";
 
 两个组件都暴露以下变量，可以在外层或元素上覆盖，例如 `<VSkeleton style="--v-skeleton-bg: #eef2ff">`：
 
-| 变量                     | 默认值    | 说明                   |
-| ------------------------ | --------- | ---------------------- |
-| `--v-skeleton-bg`        | `#f3f4f6` | 骨架的基础颜色         |
-| `--v-skeleton-highlight` | `#e5e7eb` | 闪烁动画扫过的高光颜色 |
-| `--v-skeleton-duration`  | `1.25s`   | 闪烁动画一个周期的时长 |
+| 变量                     | 默认值                          | 说明                   |
+| ------------------------ | ------------------------------- | ---------------------- |
+| `--v-skeleton-bg`        | `var(--ui-color-surface-muted)` | 骨架的基础颜色         |
+| `--v-skeleton-highlight` | `var(--ui-color-border)`        | 闪烁动画扫过的高光颜色 |
+| `--v-skeleton-duration`  | `1.25s`                         | 闪烁动画一个周期的时长 |
 
 ## 无障碍
 

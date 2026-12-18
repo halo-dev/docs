@@ -19,12 +19,18 @@ import { VAlert } from "@halo-dev/components";
 
 从 2.28.0 开始还导出了 `AlertRole` 和 `AlertLive` 类型。
 
-`color` 是 2.28.0 起的推荐写法，示例中的旧属性只是为了保持兼容：
+`color` 是 2.28.0 起的推荐写法，下面的示例均使用 `color`：
 
-```vue
+```vue preview
+<script lang="ts" setup>
+import { VAlert, VSpace } from "@halo-dev/components";
+</script>
+
 <template>
-  <VAlert color="success" title="已保存" />
-  <VAlert color="danger" title="同步失败" />
+  <VSpace direction="column" align="stretch">
+    <VAlert color="success" title="已保存" />
+    <VAlert color="danger" title="同步失败" />
+  </VSpace>
 </template>
 ```
 
@@ -39,14 +45,14 @@ import { VAlert } from "@halo-dev/components";
 
 <template>
   <VAlert
-    type="info"
+    color="info"
     title="内容已保存为草稿"
     description="发布前仍可继续编辑，草稿会保留最近一次保存的内容。"
   />
 </template>
 ```
 
-### 不同类型
+### 不同颜色
 
 ```vue preview
 <script lang="ts" setup>
@@ -56,22 +62,22 @@ import { VAlert, VSpace } from "@halo-dev/components";
 <template>
   <VSpace direction="column" align="stretch">
     <VAlert
-      type="success"
+      color="success"
       title="站点配置已更新"
       description="新的 SEO 和缓存设置已经生效。"
     />
     <VAlert
-      type="info"
+      color="info"
       title="发现新版本"
       description="Halo 2.27.0 已发布，包含若干问题修复。"
     />
     <VAlert
-      type="warning"
+      color="warning"
       title="插件需要重新加载"
       description="检测到插件配置发生变化，重新加载后才能应用到前台页面。"
     />
     <VAlert
-      type="error"
+      color="danger"
       title="同步失败"
       description="远程内容源暂时不可用，请检查网络连接后重试。"
     />
@@ -83,7 +89,11 @@ import { VAlert, VSpace } from "@halo-dev/components";
 
 `variant` 控制提示的视觉强度，默认为 `soft`：
 
-```vue
+```vue preview
+<script lang="ts" setup>
+import { VAlert, VSpace } from "@halo-dev/components";
+</script>
+
 <template>
   <VSpace direction="column" align="stretch">
     <VAlert
@@ -109,10 +119,10 @@ import { VAlert, VButton, VSpace } from "@halo-dev/components";
 </script>
 
 <template>
-  <VAlert type="warning" title="存在未保存的更改">
+  <VAlert color="warning" title="存在未保存的更改">
     <template #actions>
       <VSpace spacing="sm">
-        <VButton size="sm" type="primary">保存</VButton>
+        <VButton size="sm" color="primary">保存</VButton>
         <VButton size="sm">放弃</VButton>
       </VSpace>
     </template>
@@ -129,7 +139,7 @@ import { VAlert } from "@halo-dev/components";
 
 <template>
   <VAlert
-    type="default"
+    color="neutral"
     title="只读模式"
     description="当前账号没有修改权限。"
     :closable="false"
@@ -144,7 +154,7 @@ import { VAlert } from "@halo-dev/components";
 ```vue preview
 <script lang="ts" setup>
 import { ref } from "vue";
-import { VAlert, VButton } from "@halo-dev/components";
+import { VAlert, VButton, VSpace } from "@halo-dev/components";
 
 const visible = ref(true);
 </script>
@@ -194,16 +204,16 @@ import { VAlert, VSpace } from "@halo-dev/components";
 
 ## Props
 
-| 属性          | 类型                                                                     | 默认值          | 说明                                                                                                           |
-| ------------- | ------------------------------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------- |
-| `color`       | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"` | `"neutral"`     | 语义颜色，决定图标和配色，从 Halo 2.28.0 开始支持                                                              |
-| `type`        | `"default" \| "success" \| "info" \| "warning" \| "error"`               | `undefined`     | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 映射为 `neutral`，`error` 映射为 `danger`           |
-| `variant`     | `"soft" \| "outline"`                                                    | `"soft"`        | 外观强度：`soft` 使用语义色的浅色背景，`outline` 使用常规背景加 1px 语义色描边，从 Halo 2.28.0 开始支持        |
-| `title`       | `string`                                                                 | `""`            | 标题                                                                                                           |
-| `description` | `string`                                                                 | `""`            | 描述内容                                                                                                       |
-| `closable`    | `boolean`                                                                | `true`          | 是否显示关闭按钮                                                                                               |
-| `role`        | `"alert" \| "status" \| "none" \| string`                                | 按 `color` 决定 | 无障碍角色：`danger` 和 `warning` 默认 `alert`，其他颜色默认 `status`；`none` 关闭播报语义，从 2.28.0 开始支持 |
-| `live`        | `"assertive" \| "polite" \| "off"`                                       | 按 `role` 决定  | 读屏播报的紧急程度：`alert` 默认 `assertive`，`none` 默认 `off`，其余默认 `polite`，从 2.28.0 开始支持         |
+| 属性          | 类型                                                                                             | 默认值          | 说明                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `color`       | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info" \| "default" \| "error"` | `"neutral"`     | 语义颜色，决定图标和配色，从 Halo 2.28.0 开始支持；兼容值 `default` 和 `error` 分别映射为 `neutral` 和 `danger`，并输出废弃警告 |
+| `type`        | `"default" \| "success" \| "info" \| "warning" \| "error"`                                       | `undefined`     | 已废弃，请使用 `color`；同时传入时 `color` 优先，`default` 映射为 `neutral`，`error` 映射为 `danger`，计划在 2.31 移除          |
+| `variant`     | `"soft" \| "outline"`                                                                            | `"soft"`        | 外观强度：`soft` 使用语义色的浅色背景，`outline` 使用常规背景加 1px 语义色描边，从 Halo 2.28.0 开始支持                         |
+| `title`       | `string`                                                                                         | `""`            | 标题                                                                                                                            |
+| `description` | `string`                                                                                         | `""`            | 描述内容                                                                                                                        |
+| `closable`    | `boolean`                                                                                        | `true`          | 是否显示关闭按钮                                                                                                                |
+| `role`        | `"alert" \| "status" \| "none" \| string`                                                        | 按 `color` 决定 | 无障碍角色：`danger` 和 `warning` 默认 `alert`，其他颜色默认 `status`；`none` 关闭播报语义，从 2.28.0 开始支持                  |
+| `live`        | `"assertive" \| "polite" \| "off"`                                                               | 按 `role` 决定  | 读屏播报的紧急程度：`alert` 默认 `assertive`，`none` 默认 `off`，其余默认 `polite`，从 2.28.0 开始支持                          |
 
 ## Emits
 

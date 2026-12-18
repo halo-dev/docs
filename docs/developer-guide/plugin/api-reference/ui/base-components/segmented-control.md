@@ -47,7 +47,7 @@ const options = [
       aria-label="内容状态"
       :options="options"
     />
-    <p class="text-sm text-gray-500">当前值：{{ status }}</p>
+    <p class="text-sm text-foreground-muted">当前值：{{ status }}</p>
   </div>
 </template>
 ```
@@ -56,7 +56,9 @@ const options = [
 
 `badge` 在选项文字后显示一个圆角标签，可以是数量或短文本，适合展示文章状态的数量。值为 `undefined`、`null` 或空字符串时不显示。
 
-```vue
+数字会按当前界面语言格式化，达到 `10000` 时以紧凑形式显示，悬停时提示完整数值。
+
+```vue preview
 <script lang="ts" setup>
 import { VSegmentedControl } from "@halo-dev/components";
 import { ref } from "vue";
@@ -72,11 +74,13 @@ const options = [
 </script>
 
 <template>
-  <VSegmentedControl
-    v-model="status"
-    aria-label="内容状态"
-    :options="options"
-  />
+  <div class="max-w-full overflow-x-auto">
+    <VSegmentedControl
+      v-model="status"
+      aria-label="内容状态"
+      :options="options"
+    />
+  </div>
 </template>
 ```
 
@@ -105,7 +109,7 @@ const options = [
 <template>
   <div class="flex flex-col items-start gap-3">
     <div class="flex items-center gap-3">
-      <span class="w-7 text-xs text-gray-500">xs</span>
+      <span class="w-7 text-xs text-foreground-muted">xs</span>
       <VSegmentedControl
         v-model="xs"
         aria-label="内容状态（xs）"
@@ -114,7 +118,7 @@ const options = [
       />
     </div>
     <div class="flex items-center gap-3">
-      <span class="w-7 text-xs text-gray-500">sm</span>
+      <span class="w-7 text-xs text-foreground-muted">sm</span>
       <VSegmentedControl
         v-model="sm"
         aria-label="内容状态（sm）"
@@ -123,7 +127,7 @@ const options = [
       />
     </div>
     <div class="flex items-center gap-3">
-      <span class="w-7 text-xs text-gray-500">md</span>
+      <span class="w-7 text-xs text-foreground-muted">md</span>
       <VSegmentedControl
         v-model="md"
         aria-label="内容状态（md）"
@@ -199,7 +203,7 @@ const options = [
 
 `itemAlign` 控制每个选项内部图标和文字的对齐方式，可选 `start`、`center`、`end`。默认值随排列方向变化：水平排列（`orientation="horizontal"`，默认）居中，垂直排列左对齐，因此垂直分段控件的选项内容会靠左排列，不再出现内容居中、两侧留白不均。需要保持居中时显式传入 `item-align="center"`。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VSegmentedControl } from "@halo-dev/components";
 import { ref } from "vue";
@@ -216,7 +220,7 @@ const options = [
 <template>
   <div class="flex flex-wrap items-start gap-6">
     <div class="w-48 space-y-2">
-      <span class="text-xs text-gray-500">start</span>
+      <span class="text-xs text-foreground-muted">start</span>
       <VSegmentedControl
         v-model="start"
         aria-label="设置分类（start）"
@@ -227,7 +231,7 @@ const options = [
       />
     </div>
     <div class="w-48 space-y-2">
-      <span class="text-xs text-gray-500">end</span>
+      <span class="text-xs text-foreground-muted">end</span>
       <VSegmentedControl
         v-model="end"
         aria-label="设置分类（end）"
@@ -245,7 +249,7 @@ const options = [
 
 `trackPadding` 以像素为单位设置轨道四周的内边距，即胶囊与轨道之间的留白。默认值随尺寸变化：`xs` 为 2px、`sm` 为 3px、`md`、`lg`、`xl` 为 4px。胶囊高度由轨道高度减去两侧内边距得出，因此调整内边距不会改变控件的外框高度，与 `VButton`、`VTabs` 等控件的高度保持一致。负值按 0 处理。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VSegmentedControl } from "@halo-dev/components";
 import { ref } from "vue";
@@ -264,7 +268,7 @@ const options = [
 <template>
   <div class="flex flex-col items-start gap-4">
     <div class="flex items-center gap-3">
-      <span class="w-20 text-xs text-gray-500">2px</span>
+      <span class="w-20 text-xs text-foreground-muted">2px</span>
       <VSegmentedControl
         v-model="compact"
         aria-label="内容状态（2px 轨道内边距）"
@@ -273,7 +277,7 @@ const options = [
       />
     </div>
     <div class="flex items-center gap-3">
-      <span class="w-20 text-xs text-gray-500">默认</span>
+      <span class="w-20 text-xs text-foreground-muted">默认</span>
       <VSegmentedControl
         v-model="defaultPadding"
         aria-label="内容状态（默认轨道内边距）"
@@ -281,7 +285,7 @@ const options = [
       />
     </div>
     <div class="flex items-center gap-3">
-      <span class="w-20 text-xs text-gray-500">6px</span>
+      <span class="w-20 text-xs text-foreground-muted">6px</span>
       <VSegmentedControl
         v-model="roomy"
         aria-label="内容状态（6px 轨道内边距）"
@@ -401,7 +405,7 @@ const options = [
       aria-label="通知等级"
       :options="options"
     />
-    <p class="text-sm text-gray-500">当前值：{{ level }}</p>
+    <p class="text-sm text-foreground-muted">当前值：{{ level }}</p>
   </div>
 </template>
 ```

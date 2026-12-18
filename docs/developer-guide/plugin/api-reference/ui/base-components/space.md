@@ -137,7 +137,7 @@ import { VButton, VSpace } from "@halo-dev/components";
 
 <template>
   <VSpace block justify="between" class="w-full">
-    <span class="text-sm text-gray-600">共 12 篇文章</span>
+    <span class="text-sm text-foreground-secondary">共 12 篇文章</span>
     <VButton size="sm">刷新</VButton>
   </VSpace>
 </template>
@@ -178,7 +178,7 @@ import { VButton, VSpace } from "@halo-dev/components";
 <template>
   <VSpace block fill class="w-full">
     <VButton>取消</VButton>
-    <VButton type="primary">保存</VButton>
+    <VButton color="primary">保存</VButton>
   </VSpace>
 </template>
 ```
