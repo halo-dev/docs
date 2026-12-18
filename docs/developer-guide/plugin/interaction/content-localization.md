@@ -16,11 +16,13 @@ description: 说明业务插件如何适配 Halo 内容本地化，包括字段�
 
 ## 字段与数据
 
-可翻译字段必须显式声明，不能根据字段名、URL 或值内容推断。业务插件通过 YAML 清单描述资源 GVK、字段位置、类型、格式和策略；清单由本地化插件读取，Core 不解析字段映射。译文或本地化展示副本不得写回源数据。Extension 的公开可见性与索引资格由清单中的 `visibility` 约束；非 Extension 数据还由 `LocalizableDataSource` 负责公开资格与 `indexable()`。
+可翻译字段必须显式声明，不能根据字段名、URL 或值内容推断。业务插件通过 YAML 清单描述资源 GVK、字段位置、类型、格式和策略。译文或本地化展示副本不得写回源数据。Extension 的公开可见性与索引资格由清单中的 `visibility` 约束；非 Extension 数据还由 `LocalizableDataSource` 负责公开资格与 `indexable()`。
 
 ### Extension 类型
 
-先按[自定义模型](../api-reference/server/extension.md)定义并注册 Extension，再在 `src/main/resources/extensions` 中提供资源 YAML。例如：
+**1. 定义资源**
+
+按[自定义模型](../api-reference/server/extension.md)定义并注册 Extension，并在 `src/main/resources/extensions` 中提供资源 YAML：
 
 ```yaml title="src/main/resources/extensions/notices.yaml"
 apiVersion: example.com/v1alpha1
@@ -34,7 +36,9 @@ status:
   permalink: /notices/welcome
 ```
 
-上述 YAML 仅定义资源对象，不能表示哪些字段可翻译。字段清单需放在带指定标签的 `ConfigMap` 中，其 `data` 值里的 `apiVersion` 与 `kind` 必须对应目标 Extension：
+**2. 声明可翻译字段**
+
+资源 YAML 只描述业务数据，不能表示哪些字段可翻译。字段清单需放在带清单标签的 `ConfigMap` 中，并在 `data` 的 YAML 中使用相同 `apiVersion`、`kind`：
 
 ```yaml title="src/main/resources/extensions/notice-localization.yaml"
 apiVersion: v1alpha1
@@ -65,17 +69,57 @@ data:
       - htmlField: body
 ```
 
-- `multilingual.halo.run/resource-manifest: "true"` 标记字段清单；`plugin.halo.run/plugin-name` 填写所属插件的 `metadata.name`，同一 GVK 只声明一份生效清单。
-- `fields` 中，`key` 是稳定且唯一的语义键，`pointer` 是指向源对象字段的 JSON Pointer，不能彼此重叠。`type` 可选 `TEXT`、`IMAGE`、`LINK`、`NUMBER`、`BOOLEAN`、`OBJECT`、`ARRAY`；文本字段通过 `format` 区分普通文本、`HTML` 和 `RAW_CONTENT`，`policy` 支持 `TRANSLATE`、`REPLACE`、`PRESERVE`。文本默认 `TRANSLATE`，图片和链接默认 `REPLACE`，数字和布尔默认 `PRESERVE`；`RAW_CONTENT` 应显式设置 `policy: REPLACE`。
-- `documents` 通过 `htmlField` 关联已声明的 HTML 字段，可通过 `rawField` 关联可编辑源码；`rawType` 默认 `HTML`，带 `rawField` 时可设为其他受支持格式。
-- `titleField`、`summaryField` 引用 `fields.key`；`permalinkPointer`、`linkPointers`、`revisionPointer`、`updatedAtPointer` 声明 Extension 的公开地址与新鲜度来源，非 Extension 数据改由 `LocalizableDataSource` 对应方法提供。`visibility` 控制公开与索引资格；Extension 默认不公开，需声明 `publiclyVisible`、`publishedLabel` 或 `publicRule`。
-- 对象、数组和动态键值集合分别通过 `properties`、`items`、`fieldCollections` 声明；升级时应检查字段键与资源身份是否兼容。
+`multilingual.halo.run/resource-manifest: "true"` 标记字段清单；`plugin.halo.run/plugin-name` 填写所属插件的 `metadata.name`。同一 GVK 只声明一份生效清单，清单由本地化插件读取，Core 不解析字段映射。
+
+清单主体参数如下：
+
+| 参数                                  | 说明                                                                                                              |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `apiVersion`、`kind`                  | 目标资源 GVK；Extension 必须与注册模型一致，非 Extension 必须与 `resourceKind()` 一致。                           |
+| `titleField`、`summaryField`          | 引用 `fields[].key`，用于资源标题与摘要。                                                                         |
+| `permalinkPointer`、`linkPointers`    | 原文公开地址的 JSON Pointer，以及需要按当前语言改写的公开链接；仅 Extension 使用，非 Extension 由数据源方法提供。 |
+| `revisionPointer`、`updatedAtPointer` | Extension 中用于判断译文新鲜度、更新时间的字段指针。                                                              |
+| `fields`                              | 可翻译字段白名单，见下表。                                                                                        |
+| `documents`                           | HTML 与可编辑源码的绑定，见下表。                                                                                 |
+| `fieldCollections`                    | 动态键值字段集合，通过 `namespace`、`pointer`、`valueField`、`entries` 等声明。                                   |
+| `visibility`                          | 翻译、公开与索引资格规则，见下表。                                                                                |
+
+`fields[]` 中每个字段的声明如下：
+
+| 参数                                    | 说明                                                                   |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| `key`                                   | 稳定且唯一的语义键，不能从展示文本生成；升级时应保持兼容。             |
+| `pointer`                               | 指向源对象字段的绝对非根 JSON Pointer，与其他字段不能重叠。            |
+| `type`                                  | 可选 `TEXT`、`IMAGE`、`LINK`、`NUMBER`、`BOOLEAN`、`OBJECT`、`ARRAY`。 |
+| `format`                                | 仅 `TEXT` 使用，可选 `PLAIN_TEXT`、`HTML`、`RAW_CONTENT`。             |
+| `policy`                                | 可选 `TRANSLATE`、`REPLACE`、`PRESERVE`。                              |
+| `label`、`required`、`multiline`        | 展示名称及必填、多行编辑设置。                                         |
+| `properties`、`items`                   | `OBJECT` 的子属性、`ARRAY` 的元素类型。                                |
+| `identityField`、`independentStructure` | 数组元素身份，以及是否允许增删或重排。                                 |
+
+`TEXT` 默认 `TRANSLATE`，`IMAGE`、`LINK` 默认 `REPLACE`，`NUMBER`、`BOOLEAN` 默认 `PRESERVE`；`RAW_CONTENT` 应显式设置 `policy: REPLACE`。对象和数组的默认策略为 `REPLACE`，具体字段由其子字段策略决定。
+
+`documents[]` 用于成对声明 HTML 与可编辑源码：
+
+| 参数        | 说明                                                                      |
+| ----------- | ------------------------------------------------------------------------- |
+| `htmlField` | 必填，引用 `format: HTML` 的字段键。                                      |
+| `rawField`  | 可选，引用另一个 `format: RAW_CONTENT` 的字段键。                         |
+| `rawType`   | 源码格式，默认 `HTML`；声明 `rawField` 时可设为 `markdown` 等受支持格式。 |
+
+`visibility` 控制 Extension 的可见性与索引资格：
+
+| 参数                                              | 说明                                                                                                                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `eligible`                                        | 是否进入翻译目录和投影；规则支持 `equals`、`notEquals`、`notBlank`。                                                                       |
+| `publiclyVisible`、`publishedLabel`、`publicRule` | 公开可见性；Extension 默认不公开，需至少声明其中一项。`publishedLabel` 指向值为 `true` 的标签，`publicRule` 使用与 `eligible` 相同的规则。 |
+| `indexableRule`                                   | 在公开可见基础上限制搜索索引、Sitemap 和语言关联。                                                                                         |
 
 Core 只在公开读取时把已加载的源对象交给 `ResourceLocalizationProvider`，不会自动识别字段。投影结果必须保持输入顺序与数量，不修改源对象，也不在公开读取阶段执行翻译任务。
 
 ### 非 Extension 类型
 
-自定义数据表或独立模型中的公开数据应实现 `LocalizableDataSource<T>`，声明 `extensionPointName: localizable-data-source` 的 `ExtensionDefinition`，并提供与 `resourceKind()` 对应 GVK 一致的字段清单，格式同上文。
+自定义数据表或独立模型中的公开数据应实现 `LocalizableDataSource<T>`，声明 `extensionPointName: localizable-data-source` 的 `ExtensionDefinition`，并提供与 `resourceKind()` 对应 GVK 一致的字段清单。清单使用相同格式，但 `pointer` 指向 DTO 序列化后的 JSON。
 
 ```java
 @Component
