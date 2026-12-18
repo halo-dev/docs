@@ -99,7 +99,7 @@ docker run \
   --stop-timeout 120 \
   -p 8090:8090 \
   -v ~/.halo2:/root/.halo2 \
-  registry.fit2cloud.com/halo/halo-pro:2.27 \
+  registry.fit2cloud.com/halo/halo-pro:2.28 \
 
 # 第二个 Halo 容器
 docker run \
@@ -108,7 +108,7 @@ docker run \
   --stop-timeout 120 \
   -p 8091:8090 \
   -v ~/.halo2_2:/root/.halo2 \
-  registry.fit2cloud.com/halo/halo-pro:2.27 \
+  registry.fit2cloud.com/halo/halo-pro:2.28 \
 ```
 
 更多 Docker 相关的教程请参考：[使用 Docker 部署 Halo](./install/docker.mdx)
