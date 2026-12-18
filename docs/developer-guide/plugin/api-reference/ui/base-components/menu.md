@@ -102,6 +102,10 @@ import { VMenu, VMenuItem } from "@halo-dev/components";
 </template>
 ```
 
+### 父菜单点击行为
+
+带有子菜单的 `VMenuItem`（父菜单项）在子菜单项处于选中状态时点击，会选中父菜单项并保持子菜单展开；直接点击当前已选中的父菜单项时，则切换子菜单的展开状态。将 `navigable` 设为 `false` 后，点击父菜单项只会切换子菜单的展开状态，不会触发 `select` 事件。
+
 ### 分组标签
 
 ```vue preview
@@ -128,11 +132,12 @@ import { VMenu, VMenuItem, VMenuLabel } from "@halo-dev/components";
 
 ## VMenuItem Props
 
-| 属性     | 类型      | 默认值  | 说明           |
-| -------- | --------- | ------- | -------------- |
-| `id`     | `string`  | `""`    | 菜单项唯一标识 |
-| `title`  | `string`  | `""`    | 菜单项文字     |
-| `active` | `boolean` | `false` | 是否为选中状态 |
+| 属性        | 类型      | 默认值  | 说明                                                                           |
+| ----------- | --------- | ------- | ------------------------------------------------------------------------------ |
+| `id`        | `string`  | `""`    | 菜单项唯一标识                                                                 |
+| `title`     | `string`  | `""`    | 菜单项文字                                                                     |
+| `active`    | `boolean` | `false` | 是否为选中状态                                                                 |
+| `navigable` | `boolean` | `true`  | 点击时是否触发 `select` 事件；为 `false` 时仅切换子菜单展开状态（2.28.0 新增） |
 
 ## Emits
 

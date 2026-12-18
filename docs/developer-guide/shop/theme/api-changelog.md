@@ -13,6 +13,11 @@ description: Halo 商城主题开发相关的 Finder 返回结构、商品永久
 - 商品支持相关商品：商品响应新增 `relatedProductIds`，商品详情页新增 `relatedProducts` 变量，按配置顺序返回已发布的相关商品；该变量在商品没有可展示的相关商品且开启同类目推荐时，返回同一分类下最新发布的 4 个商品。
 - 新增控制台接口 `PUT /products/{id}/related-products`，请求体为 `productIds`（有序，最多 8 个）和 `bidirectional`（是否同步到对方商品），用于单独保存相关商品配置，不影响产品的其他字段。
 - 商店设置新增 `relatedProductsFallbackEnabled`，默认开启，控制没有相关商品时是否展示同类目推荐。
+- 商城新增物流服务和按地区运费。每个物流服务包含多个配送区域，区域通过 `billingType`（`FLAT` 统一运费、`BY_ITEM` 按件、`BY_WEIGHT` 按重量）定义一条计费规则。控制台启用 `GET /shipping-profiles`、`GET /shipping-profiles/{id}`、`POST /shipping-profiles`、`PUT /shipping-profiles/{id}`（返回 `204`）和 `DELETE /shipping-profiles/{id}`；请求使用 `isDefault` 和 `shippingZones`，区域项包含 `provinceCodes`、`billingType`、`firstUnit`、`firstPrice`、`additionalUnit`、`additionalPrice`（`provinceCodes` 为空表示兜底区域）；请求不再接收 `productVariantIds`，响应新增 `productCount`。
+- 新增控制台接口 `PUT /products/{id}/shipping-profile`，请求体中的 `shippingProfileId` 为物流服务 ID，传 `null` 表示回退默认物流服务；`ProductResponse` 新增 `shippingProfileId`，`ProductVariantPayload` 移除 `shippingProfileId`。新增 `PUT /product-categories/{id}/shipping-profile`，对该分类及全部子分类下的实体商品批量设置 `shippingProfileId` 并返回 `affectedCount`，不会产生运行时继承。
+- `CalculateResult` 新增 `shippingPending`，`shippingDetails` 改为按物流服务返回 `shippingProfileId`、`shippingProfileName`、`shippingZoneId`、`shippingZoneName` 和 `shippingFee`，按物流服务 ID 排序。新增 `POST /shop/checkout/{contextId}/shipping`，按 `selectedAddressId` 或 `provinceCode` 更新结算目的地并重算运费，返回 `CheckoutContextResponse`。
+- `OrderResponse` 与 `AdminOrderResponse` 新增 `shippingDetails` 运费明细快照，订单条目的规格快照记录解析后的 `shippingProfileId`，订单导出字段新增 `SHIPPING_DETAILS`。`selectedShippingRateId` 保留兼容但已弃用并被忽略；用户中心 `PUT /apis/uc.api.ecommerce.halo.run/v1alpha1/checkout/{contextId}` 在保存后按新地址重算运费，改为返回 `200` 和 `CheckoutContextResponse`，不再返回 `204`。
+- 商城新增实体订单物流追踪。订单详情页新增 `logistics` 和 `shipmentsByLabelId` 变量，用于展示运单物流状态、轨迹时间轴、降级提示和查询链接；`OrderResponse` 与 `AdminOrderResponse` 新增 `deliveredAt`，`FulfillmentLabelResponse` 新增 `id`、`carrierCode`、`trackingStatus`、`trackingEventAt`、`trackingProvider`、`trackingSyncedAt`、`shippedAt`、`deliveredAt`、`canceledAt`。用户中心新增 `GET /apis/uc.api.ecommerce.halo.run/v1alpha1/orders/{orderCode}/logistics`，Console 新增承运商列表、订单物流查询、运单刷新与手工补录接口；所有有效运单签收后会记录 `deliveredAt` 并提前自动确认收货时间。
 
 ## Halo 商城版 2.27
 

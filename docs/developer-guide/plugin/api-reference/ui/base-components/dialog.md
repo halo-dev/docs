@@ -159,6 +159,12 @@ const visible = ref(false);
 </template>
 ```
 
+### 受控显示状态
+
+`visible` 一旦传入（包括显式传入 `false`），`VDialog` 就进入受控模式，推荐使用 `v-model:visible` 绑定。受控模式下点击关闭按钮、取消、确认、遮罩、按 Esc 以及调用组件实例的 `close()`，都只会发出 `update:visible(false)` 请求，不会自行修改显示状态；其中取消和确认仍会先执行 `onCancel`、`onConfirm`。父组件拒绝关闭时，对话框保持打开且不触发 `close`；父组件接受后才会关闭并触发 `close`。重复的同步关闭请求会被合并。
+
+不传 `visible` 时由组件自己维护显示状态，初始是否显示由 `defaultVisible` 决定，`VDialog` 默认为 `false`。函数式调用 `Dialog()` 会自动处理显示状态，不需要传入这两个属性。
+
 ## Dialog 配置
 
 `Dialog(props)` 以及 `Dialog.info`、`Dialog.success`、`Dialog.warning`、`Dialog.error` 接受以下参数：
@@ -183,25 +189,26 @@ const visible = ref(false);
 
 ## VDialog Props
 
-| 属性            | 类型                                                | 默认值      | 说明                                                  |
-| --------------- | --------------------------------------------------- | ----------- | ----------------------------------------------------- |
-| `type`          | `"success" \| "info" \| "warning" \| "error"`       | `"info"`    | 对话框类型                                            |
-| `visible`       | `boolean`                                           | `false`     | 是否显示，支持 `v-model:visible`                      |
-| `title`         | `string`                                            | `undefined` | 标题，未设置时使用组件库内置文案                      |
-| `description`   | `string`                                            | `""`        | 描述内容                                              |
-| `confirmText`   | `string`                                            | `undefined` | 确认按钮文字，未设置时使用组件库内置文案              |
-| `confirmType`   | `"default" \| "primary" \| "secondary" \| "danger"` | `"primary"` | 确认按钮类型                                          |
-| `cancelText`    | `string`                                            | `undefined` | 取消按钮文字，未设置时使用组件库内置文案              |
-| `showCancel`    | `boolean`                                           | `true`      | 是否显示取消按钮                                      |
-| `uniqueId`      | `string`                                            | `undefined` | 唯一标识                                              |
-| `size`          | `"sm" \| "md" \| "lg"`                              | `"md"`      | 尺寸，内容区最大宽度分别为 400、450、600 像素         |
-| `width`         | `number`                                            | `undefined` | 自定义宽度（像素），优先于 `size`                     |
-| `icon`          | `Component`                                         | `undefined` | 自定义图标，`icon` 插槽存在时以插槽为准               |
-| `showClose`     | `boolean`                                           | `true`      | 是否显示右上角关闭按钮                                |
-| `closeOnEsc`    | `boolean`                                           | `true`      | 是否允许按 Esc 关闭                                   |
-| `layerClosable` | `boolean`                                           | `false`     | 是否允许点击遮罩关闭                                  |
-| `onConfirm`     | `() => void \| Promise<void>`                       | `undefined` | 点击确认时调用，返回 Promise 时确认按钮会显示加载状态 |
-| `onCancel`      | `() => void`                                        | `undefined` | 取消、关闭按钮、遮罩或 Esc 关闭时调用                 |
+| 属性             | 类型                                                | 默认值      | 说明                                                                                         |
+| ---------------- | --------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `type`           | `"success" \| "info" \| "warning" \| "error"`       | `"info"`    | 对话框类型                                                                                   |
+| `visible`        | `boolean`                                           | `undefined` | 受控的显示状态，支持 `v-model:visible`；显式传入（包括 `false`）即受控，省略时由组件自己维护 |
+| `defaultVisible` | `boolean`                                           | `false`     | 非受控模式下的初始显示状态；传入 `visible` 时忽略                                            |
+| `title`          | `string`                                            | `undefined` | 标题，未设置时使用组件库内置文案                                                             |
+| `description`    | `string`                                            | `""`        | 描述内容                                                                                     |
+| `confirmText`    | `string`                                            | `undefined` | 确认按钮文字，未设置时使用组件库内置文案                                                     |
+| `confirmType`    | `"default" \| "primary" \| "secondary" \| "danger"` | `"primary"` | 确认按钮类型                                                                                 |
+| `cancelText`     | `string`                                            | `undefined` | 取消按钮文字，未设置时使用组件库内置文案                                                     |
+| `showCancel`     | `boolean`                                           | `true`      | 是否显示取消按钮                                                                             |
+| `uniqueId`       | `string`                                            | `undefined` | 唯一标识                                                                                     |
+| `size`           | `"sm" \| "md" \| "lg"`                              | `"md"`      | 尺寸，内容区最大宽度分别为 400、450、600 像素                                                |
+| `width`          | `number`                                            | `undefined` | 自定义宽度（像素），优先于 `size`                                                            |
+| `icon`           | `Component`                                         | `undefined` | 自定义图标，`icon` 插槽存在时以插槽为准                                                      |
+| `showClose`      | `boolean`                                           | `true`      | 是否显示右上角关闭按钮                                                                       |
+| `closeOnEsc`     | `boolean`                                           | `true`      | 是否允许按 Esc 关闭                                                                          |
+| `layerClosable`  | `boolean`                                           | `false`     | 是否允许点击遮罩关闭                                                                         |
+| `onConfirm`      | `() => void \| Promise<void>`                       | `undefined` | 点击确认时调用，返回 Promise 时确认按钮会显示加载状态                                        |
+| `onCancel`       | `() => void`                                        | `undefined` | 取消、关闭按钮、遮罩或 Esc 关闭时调用                                                        |
 
 ## 插槽
 
@@ -238,7 +245,7 @@ const visible = ref(false);
 
 ## Emits
 
-| 事件             | 参数      | 说明                     |
-| ---------------- | --------- | ------------------------ |
-| `update:visible` | `boolean` | 对话框显示状态变化时触发 |
-| `close`          | -         | 对话框关闭时触发         |
+| 事件             | 参数      | 说明                                                                    |
+| ---------------- | --------- | ----------------------------------------------------------------------- |
+| `update:visible` | `boolean` | 关闭请求或显示状态变化时触发；受控模式下父组件需更新 `visible` 才能关闭 |
+| `close`          | -         | 对话框关闭时触发；受控模式需父组件接受关闭请求后才会触发                |
