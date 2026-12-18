@@ -109,6 +109,8 @@ JavaScript 写请求可以使用内置组件采用的 `X-XSRF-TOKEN` 请求头�
 
 购物车结算使用 `source=CART`，对应字段为 `items[0].cartItemId` 和 `items[0].quantity`；多项依次使用 `[1]`、`[2]` 等索引。`cartItemId` 使用当前购物车接口返回的 `id`，登录用户和游客都遵循这一规则。两个来源不要混用字段。
 
+2.28.0 起，购物车结算会校验请求中的每个 `cartItemId` 都存在且属于当前会话的购物车；只要有一项不存在、已删除或属于其他客户，准备结算会返回 `400` 和错误码 `problemDetail.ecommerce.checkout.invalidCartItem`，不会按剩余商品继续结算。
+
 如果在动作地址上附加 `redirect_uri` 以便登录后返回当前页面，使用 `encodeURIComponent` 编码完整 URL，保留原页面的查询参数。
 
 ## 读取和提交结算
@@ -135,6 +137,8 @@ JavaScript 写请求可以使用内置组件采用的 `X-XSRF-TOKEN` 请求头�
 地址字段和必填约束应按 API 模型 `CheckoutSubmitRequest`、`UserAddressUpsertRequest` 处理。游客不能借用用户地址簿，提交时使用自己的联系信息；订阅商品要求登录。
 
 展示金额时读取结算响应中的 `calculateResult`，优惠券可能部分成功，应同时处理 `appliedCoupons` 与 `rejectedCoupons`。重新计算失败时，保留用户已填写的表单并展示错误，不要把已有内容替换成空白页。
+
+2.28.0 起，结算重算会按商品规格当前的数据库价格重新计算，不使用准备结算时保存的旧价格；订阅调价仍然优先。提交订单时，如果商品价格在准备结算或重算后发生变化，服务端会拒绝提交并返回错误码 `problemDetail.ecommerce.checkout.priceChanged`，主题应提示顾客价格已变化并重新确认。
 
 提交成功返回重定向：待支付订单进入支付页，已经支付的订单进入对应订单页。游客跳转还可能携带访问令牌，**应遵循服务端返回地址**。使用原生表单可以直接完成页面跳转；若改用 `fetch`，需要自行处理浏览器导航，不能把最终 HTML 当作 JSON 解析。
 
