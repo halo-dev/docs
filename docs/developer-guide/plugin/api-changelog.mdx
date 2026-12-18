@@ -3,7 +3,17 @@ title: API 变更日志
 description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单组件和依赖升级等变更，识别兼容性影响并完成插件迁移
 ---
 
+import { Prompt } from "@rspress/core/theme";
+import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
+
 ## 2.28.0
+
+<Prompt
+  eyebrow="AI Agent"
+  title="使用 AI Agent 升级到 Halo 2.28"
+  description="复制这段提示词发送给你的 AI Agent，按 Halo 2.28 的构建目标、CSS 分层、design tokens 和内置组件规范完成插件升级。"
+  prompt={upgradePrompt}
+/>
 
 ### 样式与设计变量 > 新增 `@halo-dev/design-tokens` 包
 

@@ -34,7 +34,7 @@ https://docs.halo.run/developer-guide/plugin/basics/manifest.md
 Halo 插件 API 会随版本演进。使用 AI 生成或修改代码前，应依次确认：
 
 1. 插件 `spec.requires`、Halo BOM 或现有依赖所对应的目标版本。
-2. [插件 API 变更](./api-changelog.md)以及与任务直接相关的文档页面。
+2. [插件 API 变更](./api-changelog.mdx)以及与任务直接相关的文档页面。
 3. 文档没有覆盖的签名和行为，以目标版本的 Halo 源码及插件实际依赖类型为准。
 
 向 AI 描述重要契约时，应同时给出引入版本或最低 `spec.requires`、权限、输入与返回值、阻塞或响应式要求、失败语义、生命周期行为及固定提交的源码链接。不要只复制类型名称或方法签名。
