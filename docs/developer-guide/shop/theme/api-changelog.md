@@ -19,6 +19,11 @@ description: Halo 商城主题开发相关的 Finder 返回结构、商品永久
 - `OrderResponse` 与 `AdminOrderResponse` 新增 `shippingDetails` 运费明细快照，订单条目的规格快照记录解析后的 `shippingProfileId`，订单导出字段新增 `SHIPPING_DETAILS`。`selectedShippingRateId` 保留兼容但已弃用并被忽略；用户中心 `PUT /apis/uc.api.ecommerce.halo.run/v1alpha1/checkout/{contextId}` 在保存后按新地址重算运费，改为返回 `200` 和 `CheckoutContextResponse`，不再返回 `204`。
 - 商城新增实体订单物流追踪。订单详情页新增 `logistics` 和 `shipmentsByLabelId` 变量，用于展示运单物流状态、轨迹时间轴、降级提示和查询链接；`OrderResponse` 与 `AdminOrderResponse` 新增 `deliveredAt`，`FulfillmentLabelResponse` 新增 `id`、`carrierCode`、`trackingStatus`、`trackingEventAt`、`trackingProvider`、`trackingSyncedAt`、`shippedAt`、`deliveredAt`、`canceledAt`。用户中心新增 `GET /apis/uc.api.ecommerce.halo.run/v1alpha1/orders/{orderCode}/logistics`，Console 新增承运商列表、订单物流查询、运单刷新与手工补录接口；所有有效运单签收后会记录 `deliveredAt` 并提前自动确认收货时间。
 
+- 新增订单设置 `OrderSetting`：控制台接口 `GET`/`PUT /ecommerceconfigs/order` 读写 `unpaidCancelMinutes`（1–10080，默认 1440）、`preShipmentRefundEnabled`（默认开启）和 `preShipmentRefundWindowDays`（1–365，默认 7）。新创建的订单（含控制台手动创建）按未支付自动取消时长设置 `expireAt`，到期后无法发起或确认支付，支付会话过期时间不超过订单过期时间，系统也会自动取消已过期的未支付订单。
+- 新增发货前整单退款接口和模型。用户中心接口 `GET`/`POST /orders/{orderCode}/refunds`，控制台接口 `GET /orders/{id}/refunds`、`POST /orders/{id}/refunds/{refundId}/complete` 和 `POST /orders/{id}/refunds/{refundId}/reject`；用户中心与小程序角色模板新增权限资源 `orders/refunds`。确认退款会把订单更新为支付状态 `REFUNDED`、退款状态 `FULL` 并恢复库存；拒绝会把退款状态恢复为 `NONE`。订单时间线新增 `REFUND_REQUESTED`、`REFUND_COMPLETED`、`REFUND_REJECTED` 动作和 `REFUND` 分类。当前不调用支付网关退款，也不产生退款 Webhook 事件。
+- `OrderResponse` 与 `AdminOrderResponse` 新增 `refundDeadlineAt` 和 `canRequestRefund`，`Order.RefundStatus` 新增 `REQUESTED`。退款申请仅支持已支付的打开订单、发货状态为待发货且全部为需配送的实体非订阅商品，并受退款开关、申请期限、退款状态和已有发货记录限制；存在待处理或已完成退款时会阻止发货，并按 `quantity - fulfilledQuantity - refundedQuantity` 限制可发货数量。
+- 订单详情模板新增 `refunds` 退款记录变量，`canPay` 在订单超过支付截止时间后为 `false`，`canCancel` 仍按订单是否处于待支付或授权中且打开返回。
+
 ## Halo 商城版 2.27
 
 - 新增基于 handle 的商品详情入口 `/shop/products/{handle}`，商品响应提供 `permalink`。旧数字 ID 入口 `/shop/product/{id}` 在商品有 handle 时重定向到永久链接。
