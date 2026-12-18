@@ -130,14 +130,16 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 
 订单地址支持 HTML 与 JSON 两种响应；脚本读取 JSON 时显式发送 `Accept: application/json`。
 
-| 变量                  | 含义                                 |
-| --------------------- | ------------------------------------ |
-| `orderCode`           | 订单号                               |
-| `locked`              | 是否需要重新获取访问凭据             |
-| `order`               | 订单内容，仅在 `locked=false` 时提供 |
-| `fulfillments`        | 履约列表，仅在 `locked=false` 时提供 |
-| `authenticated`       | 当前登录用户是否为订单所有者         |
-| `canPay`、`canCancel` | 是否可以显示付款、取消操作           |
+| 变量                  | 含义                                                         |
+| --------------------- | ------------------------------------------------------------ |
+| `orderCode`           | 订单号                                                       |
+| `locked`              | 是否需要重新获取访问凭据                                     |
+| `order`               | 订单内容，仅在 `locked=false` 时提供                         |
+| `fulfillments`        | 履约列表，仅在 `locked=false` 时提供                         |
+| `logistics`           | 订单物流状态与运单轨迹，仅在 `locked=false` 时提供           |
+| `shipmentsByLabelId`  | 以运单 ID 为键的运单追踪详情映射，仅在 `locked=false` 时提供 |
+| `authenticated`       | 当前登录用户是否为订单所有者                                 |
+| `canPay`、`canCancel` | 是否可以显示付款、取消操作                                   |
 
 自定义页面必须先处理 `locked`，再读取订单内容：
 
@@ -163,7 +165,13 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 
 订单金额中，`discountAmount` 和 `couponDiscountAmount` 分别表示普通优惠与优惠券抵扣，展示汇总时需要分别处理；应付金额使用 `payableAmount`，不要在主题中重新计算。
 
+Halo 商城版 2.28.0 起，订单响应提供 `shippingDetails`，保存下单时的运费明细快照，每条包含 `shippingProfileId`、`shippingProfileName`、`shippingZoneId`、`shippingZoneName` 和 `shippingFee`。内置 `shop/order.html` 会在运费下方展示这些明细；历史订单的该字段为空。展示汇总金额时仍以服务端的 `shippingAmount` 和 `payableAmount` 为准，不要根据明细重新计算应付金额。
+
 履约列表可能包含快递、自提、同城配送或虚拟交付。附件下载链接使用 `/shop/order/{orderCode}/digital-resources/{publicId}/download`；卡密与数字资源只应在订单授权成功后展示。
+
+Halo 商城版 2.28.0 起，订单页还提供 `logistics` 和 `shipmentsByLabelId` 变量。`logistics` 包含订单编号、聚合物流状态 `status`、最近更新时间 `updatedAt`、降级标记 `degraded` 和运单列表 `shipments`；每个运单包含 `labelId`、`fulfillmentId`、`carrier`、`carrierCode`、`trackingNumber`、`trackingUrl`、`status`、`labelStatus`、`eventAt`、`deliveredAt`、`syncedAt`、`degraded` 以及按时间倒序排列的 `events`（含 `status`、`description`、`location`、`occurredAt`）。`shipmentsByLabelId` 以运单 ID 为键返回同样的单运单追踪详情，方便在遍历 `fulfillments[].labels` 时关联。
+
+内置 `shop/order.html` 会在运单下显示物流状态和「查看物流」时间轴；暂无轨迹时保留运单号与查询链接并提示暂无物流动态，`degraded=true` 时展示降级提示。物流状态枚举为 `PENDING`、`PICKED_UP`、`IN_TRANSIT`、`DELIVERED`、`EXCEPTION`。
 
 ## 支付跳转中间页
 

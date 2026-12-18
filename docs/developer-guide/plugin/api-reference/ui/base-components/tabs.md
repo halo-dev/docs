@@ -5,6 +5,8 @@ description: 使用 VTabs、VTabItem 和 VTabbar 在 Halo 插件中切换不同�
 
 选项卡用于在同一区域切换不同的内容。`VTabs` 组合 `VTabItem` 使用，`VTabbar` 则适合只需要标签栏的场景。
 
+`VTabs` 通过 `idKey` 和 `labelKey` 从 `VTabItem` 读取 ID 与标签文字，默认分别为 `id` 和 `label`，面板与标签使用同一组键进行匹配。`VTabItem` 可以被包裹在自定义组件中，也可以通过 `v-for` 动态增删或重排，标签始终按渲染后的 DOM 顺序排列。
+
 从 2.28.0 开始，这三个组件新增了图标、徽标、禁用状态、持久化面板、贴边全宽形态、`size` 尺寸以及居中、等宽布局，并补齐了键盘交互与溢出滚动，已有用法不需要修改。同一个版本里，标签栏样式属性统一为 `variant`，原来的 `type` 标记为弃用但仍保持兼容，计划在 2.31 移除；同时传入两者时以 `variant` 为准，继续使用 `type` 会让控制台输出弃用提示。
 
 同一个版本里，`VTabs` 与 `VTabbar` 新增 `itemAlign` 属性，用于对齐每个标签内部的图标、文字和徽标。垂直排列（`direction="column"`）的标签默认改为左对齐，水平排列仍然居中；需要保留垂直居中的外观时显式传入 `item-align="center"`。
@@ -375,15 +377,15 @@ const items = [
 
 ## VTabItem Props
 
-| 属性         | 类型               | 默认值      | 说明                                  |
-| ------------ | ------------------ | ----------- | ------------------------------------- |
-| `id`         | `string \| number` | `undefined` | 标签 ID                               |
-| `label`      | `string`           | `undefined` | 标签文字                              |
-| `icon`       | `Component`        | `undefined` | 标签图标，显示在文字左侧              |
-| `badge`      | `string \| number` | `undefined` | 标签文字后的徽标                      |
-| `disabled`   | `boolean`          | `false`     | 是否禁用该标签                        |
-| `ariaLabel`  | `string`           | `undefined` | 标签的无障碍名称，没有 `label` 时使用 |
-| `persistent` | `boolean`          | `false`     | 未激活时只隐藏面板，不卸载            |
+| 属性         | 类型               | 默认值      | 说明                                                       |
+| ------------ | ------------------ | ----------- | ---------------------------------------------------------- |
+| `id`         | `string \| number` | `undefined` | 标签 ID；`VTabs` 设置自定义 `idKey` 时改为读取对应属性     |
+| `label`      | `string`           | `undefined` | 标签文字；`VTabs` 设置自定义 `labelKey` 时改为读取对应属性 |
+| `icon`       | `Component`        | `undefined` | 标签图标，显示在文字左侧                                   |
+| `badge`      | `string \| number` | `undefined` | 标签文字后的徽标                                           |
+| `disabled`   | `boolean`          | `false`     | 是否禁用该标签                                             |
+| `ariaLabel`  | `string`           | `undefined` | 标签的无障碍名称，没有 `label` 时使用                      |
+| `persistent` | `boolean`          | `false`     | 未激活时只隐藏面板，不卸载                                 |
 
 ## VTabbar Props
 

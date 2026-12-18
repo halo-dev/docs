@@ -302,7 +302,7 @@ import { VSpace, VTag } from "@halo-dev/components";
 ## 交互与无障碍
 
 - 只有设置了 `clickable` 或 `checkable` 的标签才会显示手型光标、加入 Tab 顺序并响应 `Enter` 和空格。从 2.28.0 开始默认不再显示手型光标，点击标签后需要跳转或筛选的场景请显式设置 `clickable`。
-- 可交互标签使用 `role="button"`，可选中标签通过 `aria-pressed` 暴露选中状态；关闭按钮有独立的无障碍名称，图标插槽对读屏软件隐藏。
+- 可交互标签使用 `role="button"`，可选中标签通过 `aria-pressed` 暴露选中状态；关闭按钮有独立的无障碍名称，图标插槽对读屏软件隐藏。从 2.28.0 开始，当可关闭标签同时设置了 `clickable` 或 `checkable` 时，触发器与关闭按钮会拆分为两个同级按钮：文字、图标和状态点所在的触发器承担 `Enter`/空格激活、`aria-pressed`、`aria-disabled`、提示和键盘焦点，关闭按钮独立响应关闭，不再出现按钮嵌套在 `role="button"` 内的结构；其他组合保持原有结构。
 - 被截断的标签在悬浮时才显示完整内容，未截断时不显示提示；传入 `title` 可以指定固定的提示内容。
 - `disabled` 的标签使用 `aria-disabled` 标记为不可用，点击、关闭和键盘操作都会被忽略。
 
