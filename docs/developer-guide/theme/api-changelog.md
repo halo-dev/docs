@@ -7,27 +7,27 @@ description: 按 Halo 版本记录主题开发 API 的新增与变更，涵盖 U
 
 ### 内容样式 > 新增 `@halo-dev/content-css` 包
 
-从 Halo 2.28.0 开始，可以在编辑器之外使用 `@halo-dev/content-css` 渲染富文本，统一使用 `.halo-content` 类名和 `--halo-content-*` 设计变量，并提供紧凑排版变体、默认暗色变量和 Console / 用户中心的 `--ui-*` 映射预设。详细文档可查阅：[内容样式](./content-styles.md)。
+从 Halo 2.28.0 开始，可以在编辑器之外使用 `@halo-dev/content-css` 渲染富文本，统一使用 `.halo-content` 类名和 `--halo-content-*` 设计变量。详细文档可查阅：[内容样式](./content-styles.md)。
 
 ### 模板变量新增 `_resourceReference`
 
-自 Halo 2.28.0 起，文章、单页面、分类、标签和作者页面向模板暴露 `_resourceReference` 变量，值为当前页面所代表资源的稳定 `Ref` 标识，可用于识别页面资源并配合本地化插件生成语言切换链接；首页、列表页与错误页不提供该变量。详细说明可查阅[文章模板变量](./template-variables/post.mdx)、[单页面模板变量](./template-variables/page.mdx)、[分类归档](./template-variables/category.mdx)、[标签归档](./template-variables/tag.mdx)和[作者归档](./template-variables/author.mdx)。
+自 Halo 2.28.0 起，文章、单页面、分类、标签和作者页面向模板暴露 `_resourceReference` 变量，值为当前页面所代表资源的稳定 `Ref` 标识；首页、列表页与错误页不提供该变量。详细说明可查阅[文章模板变量](./template-variables/post.mdx)、[单页面模板变量](./template-variables/page.mdx)、[分类归档](./template-variables/category.mdx)、[标签归档](./template-variables/tag.mdx)和[作者归档](./template-variables/author.mdx)。
 
 ### 主题展示支持本地化上下文
 
-自 Halo 2.28.0 起，启用内容本地化插件后，主题请求可以携带 `LocalizationContext` 解析出的目标语言：当前语言优先采用该上下文，其次才读取 `language` 查询参数、`language` Cookie、用户语言偏好和 `Accept-Language`；`site` 中的站点设置、SEO 设置与主题设置会返回当前语言的展示值，`site.language` 也会反映当前目标语言标签。模板的 Head/Footer 处理器、文章模板处理与错误页会将上下文传播到响应式调用链。未启用本地化插件或没有上下文时行为与之前一致。
+自 Halo 2.28.0 起，启用内容本地化插件后，主题请求会携带 `LocalizationContext` 解析出的目标语言：当前语言优先采用该上下文，其次按 `language` 查询参数、Cookie、用户偏好和 `Accept-Language` 解析；`site` 中的站点、SEO 与主题设置返回当前语言的展示值，`site.language` 反映目标语言标签。未启用本地化插件时行为与之前一致。
 
 ### 文章 Finder API > 默认排序仅对置顶文章应用置顶优先级
 
-从 Halo 2.28.0 开始，文章 Finder API 的默认排序仅对置顶文章应用 `spec.priority`。取消置顶的文章即使保留了历史优先级，也会按发表时间倒序、`metadata.name` 升序参与默认排序；置顶文章仍按置顶优先级从高到低排列。详细文档可查阅：[文章 Finder API#list](./finder-apis/post.mdx#list)。
-
-### 表单定义 > `array` 组件支持折叠面板模式
-
-从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，默认值 `modal` 保持原有行为，设为 `accordion` 时条目改为在当前表单中以内联折叠面板展开编辑，适合在主题设置等表单中就地修改对象数组。详细文档可查阅：[表单定义#array](../../developer-guide/form-schema.md#array)。
+从 Halo 2.28.0 开始，文章 Finder API 的默认排序仅对置顶文章应用 `spec.priority`；取消置顶的文章即使保留了历史优先级，也会按发表时间倒序、`metadata.name` 升序参与排序。详细文档可查阅：[文章 Finder API#list](./finder-apis/post.mdx#list)。
 
 ### 文章 Finder API > 新增 `cursor(postName, params)` 方法
 
 在 2.28.0 中，文章 Finder API 新增了 `cursor(postName, params)` 方法，用于按与 `list({...})` 相同的分类、标签、作者、置顶状态和排序条件获取相邻文章。分页参数 `page` 和 `size` 会被忽略，当前文章不在查询结果中时返回空的导航结果。详细文档可查阅：[文章 Finder API#cursor(postName, params)](./finder-apis/post.mdx#cursorpostname-params)。
+
+### 表单定义 > `array` 组件支持折叠面板模式
+
+从 Halo 2.28.0 开始，表单定义中的 `array` 组件新增 `itemFormMode` 参数，默认值 `modal` 保持原有行为，设为 `accordion` 时条目改为在当前表单中以内联折叠面板展开编辑，适合在主题设置等表单中就地修改对象数组。详细文档可查阅：[表单定义#array](../../developer-guide/form-schema.md#array)。
 
 ## 2.27.0
 
