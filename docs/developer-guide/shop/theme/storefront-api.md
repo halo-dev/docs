@@ -109,6 +109,8 @@ JavaScript 写请求可以使用内置组件采用的 `X-XSRF-TOKEN` 请求头�
 
 购物车结算使用 `source=CART`，对应字段为 `items[0].cartItemId` 和 `items[0].quantity`；多项依次使用 `[1]`、`[2]` 等索引。`cartItemId` 使用当前购物车接口返回的 `id`，登录用户和游客都遵循这一规则。两个来源不要混用字段。
 
+2.28.0 起，购物车结算会校验请求中的每个 `cartItemId` 都存在且属于当前会话的购物车；只要有一项不存在、已删除或属于其他客户，准备结算会返回 `400` 和错误码 `problemDetail.ecommerce.checkout.invalidCartItem`，不会按剩余商品继续结算。
+
 如果在动作地址上附加 `redirect_uri` 以便登录后返回当前页面，使用 `encodeURIComponent` 编码完整 URL，保留原页面的查询参数。
 
 ## 读取和提交结算
