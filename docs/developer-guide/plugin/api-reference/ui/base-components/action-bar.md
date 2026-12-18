@@ -68,7 +68,7 @@ const selected = ref<string[]>([]);
 
 ### 在弹窗中使用
 
-操作栏默认挂载到 `body`，并会在有弹窗、抽屉或菜单打开时隐藏，避免遮挡。列表位于弹窗内时，把 `teleportTo` 指向弹窗内容（例如 `".modal-content"`），操作栏就会渲染在弹窗内部，并保持在该弹窗的焦点范围内；此时 `contained` 默认为 `true`，操作栏相对于弹窗定位而不是视口。
+操作栏默认挂载到 `body`，并会在有弹窗、抽屉或菜单打开时隐藏，避免遮挡。列表位于弹窗内时，把 `teleportTo` 指向弹窗内容（例如 `".modal-content"`），操作栏就会渲染在弹窗内部，并保持在该弹窗的焦点范围内；此时 `contained` 默认为 `true`，操作栏相对于弹窗定位而不是视口。`VModal` 内容自带 `.modal-content` 和 `data-halo-overlay="modal"` 标记，操作栏在弹窗内部可以正常处理 Escape，不会把所在弹窗误判为阻挡浮层。
 
 ```vue
 <template>
@@ -85,18 +85,34 @@ const selected = ref<string[]>([]);
 </template>
 ```
 
+### Escape 与浮层优先级
+
+`VActionBar` 只在没有其他浮层占用 Escape 时触发 `close`。`VPopover`、`VDropdown`、`VModal`、`VDialog`、`VDrawer` 以及 Console 命令面板会在内容元素上提供 `data-halo-overlay` 标记（取值分别为 `popover`、`dropdown`、`modal`、`dialog`、`drawer`），打开时带有 `data-state="open"`。操作栏会识别这些标记，同时兼容 Reka UI 的 `role="dialog"`/`"alertdialog"`、旧的 `.dialog-content`、`.drawer-panel`、`[data-testid="command-palette"]`、`[role="menu"][data-state="open"]` 以及 `aria-expanded="true"`。
+
+除 `data-halo-overlay="modal"` 外，任意标记为打开的浮层都会阻止操作栏处理 Escape，避免一次按键同时关闭浮层和操作栏。`modal` 标记按容器弹窗处理：普通挂载到 `body` 的操作栏仍受 `hideOnModal` 控制，挂载在弹窗内部的操作栏则可以处理 Escape，但有其他弹窗叠在上面时仍会让出按键。未标记的第三方对话框即使使用 `role="dialog"`，也默认作为阻挡浮层处理。
+
+如果列表位于第三方 Reka UI Dialog 中，并希望其中的操作栏自行处理 Escape，给该对话框的 `DialogContent` 加上 `data-halo-overlay="modal"`（或使用 `.modal-content` 类），操作栏就会把它当作所在弹窗容器；不标记时按 Escape 会保持阻挡，由对话框自己处理。
+
+```vue
+<template>
+  <DialogContent data-halo-overlay="modal">
+    <!-- 列表与 teleport 到这里的 VActionBar -->
+  </DialogContent>
+</template>
+```
+
 ## Props
 
-| 属性          | 类型                    | 默认值      | 说明                                                                                 |
-| ------------- | ----------------------- | ----------- | ------------------------------------------------------------------------------------ |
-| `open`        | `boolean`               | `false`     | 是否显示操作栏，通常由列表的选择状态驱动                                             |
-| `count`       | `number`                | `undefined` | 选中数量，显示在左侧；不传时没有选中计数                                             |
-| `allSelected` | `boolean`               | `undefined` | 当前视图的条目是否已全部选中；传入后显示全选切换按钮                                 |
-| `hideOnModal` | `boolean`               | `true`      | 有弹窗打开时是否隐藏操作栏；列表本身在弹窗内时设为 `false`，或改用 `teleportTo` 定位 |
-| `contained`   | `boolean`               | `undefined` | 相对 Teleport 容器定位而不是视口；`teleportTo` 不是 `"body"` 时默认为 `true`         |
-| `teleportTo`  | `string \| HTMLElement` | `"body"`    | 操作栏的 Teleport 目标；列表在弹窗内时指向弹窗内容，使操作栏留在弹窗的焦点范围内     |
-| `aria-label`  | `string`                | `undefined` | 操作栏的无障碍名称，未设置时使用组件库内置文案                                       |
-| `closeLabel`  | `string`                | `undefined` | 关闭按钮的无障碍名称，未设置时使用组件库内置文案                                     |
+| 属性          | 类型                    | 默认值      | 说明                                                                                                                                                         |
+| ------------- | ----------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `open`        | `boolean`               | `false`     | 是否显示操作栏，通常由列表的选择状态驱动                                                                                                                     |
+| `count`       | `number`                | `undefined` | 选中数量，显示在左侧；不传时没有选中计数                                                                                                                     |
+| `allSelected` | `boolean`               | `undefined` | 当前视图的条目是否已全部选中；传入后显示全选切换按钮                                                                                                         |
+| `hideOnModal` | `boolean`               | `true`      | 有弹窗打开时是否隐藏操作栏；列表本身在弹窗内时设为 `false`，或改用 `teleportTo` 定位                                                                         |
+| `contained`   | `boolean`               | `undefined` | 相对 Teleport 容器定位而不是视口；`teleportTo` 不是 `"body"` 时默认为 `true`                                                                                 |
+| `teleportTo`  | `string \| HTMLElement` | `"body"`    | 操作栏的 Teleport 目标；列表在弹窗内时指向弹窗内容，使操作栏留在弹窗的焦点范围内。第三方 Reka Dialog 需同时给 `DialogContent` 加 `data-halo-overlay="modal"` |
+| `aria-label`  | `string`                | `undefined` | 操作栏的无障碍名称，未设置时使用组件库内置文案                                                                                                               |
+| `closeLabel`  | `string`                | `undefined` | 关闭按钮的无障碍名称，未设置时使用组件库内置文案                                                                                                             |
 
 ## 事件
 

@@ -5,6 +5,22 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 角色模板支持描述注解
+
+从 Halo 2.28.0 开始，角色模板可以通过 `metadata.annotations` 中的 `rbac.authorization.halo.run/description` 声明描述文本，服务端常量见 `Role.DESCRIPTION_ANNO`。控制台会根据当前界面语言查找对应翻译，找不到时显示注解原文；未设置时不显示描述。角色管理和个人访问令牌的权限选择器也同步支持按模块分组折叠、全选/半选、关键词搜索以及依赖联动的自动勾选与取消。详细说明请参考 [API 权限控制](./security/role-template.md)。
+
+### 统一弹层受控状态与 VActionBar 浮层识别
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 的弹层组件统一受控状态规则：`VPopover` 的 `open`、`VDropdown` 的 `shown`、`VModal` 与 `VDialog` 的 `visible`、`VTooltipComponent` 的 `shown` 一旦传入（包括显式 `false`）即视为受控，`VDrawer` 的 `visible` 与日期下拉的 `open` 沿用同样规则。受控模式下，用户关闭（含按 Esc、点击遮罩或外部）、确认与取消、选择菜单项、调用暴露的 `show()`、`hide()`、`close()` 以及 `beforeClose` 通过后都只发出 `update:*` 请求，不再自行修改显示状态；父组件不更新绑定或拒绝关闭时弹层保持原状态，也不触发 `close`。只传 `:visible`、`:open`、`:shown` 而不监听对应 `update:*` 事件的插件需要改用 `v-model:*` 或处理更新事件。非受控模式仍由组件自己维护状态。
+
+`VModal` 和 `VDialog` 新增 `defaultVisible` 属性，`VDrawer` 原有的 `defaultVisible` 保持不变：它用于非受控模式的初始显示状态，传入 `visible` 时忽略；默认值分别为 `VModal` `true`、`VDialog` `false`、`VDrawer` `false`。`VDialog` 的 `visible` 默认值改为 `undefined`，函数式 `Dialog()` 行为不变。`VModal` 保留 200ms 退场动画窗口：受控模式下立即发出 `update:visible(false)`，父组件接受后经过该窗口隐藏或卸载并触发 `close`；非受控模式下 `update:visible(false)` 与 `close` 仍在退场动画结束后发出。`VModal` 与 `VDialog` 会合并重复的同步关闭请求。`VDrawer` 在 `layerClosable` 为 `false` 时点击模态遮罩会给出与 `VModal`、`VDialog` 一致的轻微缩放反馈。为避免破坏已有调用方，各组件保留原有的 `mountToBody`、`unmountOnHide` 和 `layerClosable` 默认值。日期下拉只在真正关闭时重置草稿。
+
+弹层组件在内容元素上暴露 `data-halo-overlay` 标记（`popover`、`dropdown`、`modal`、`dialog`、`drawer`），Console 命令面板同样带有 `dialog` 标记。`VActionBar` 通过该标记、Reka UI 的 `role="dialog"`/`"alertdialog"` 与 `data-state="open"` 判断浮层，同时兼容旧的 class 和 `data-testid`。第三方 Reka UI Dialog 内的 `VActionBar` 如需自行处理 Escape，应给 `DialogContent` 加上 `data-halo-overlay="modal"` 或使用 `.modal-content`；未标记的对话框会阻止操作栏处理 Escape，避免一次按键同时关闭两层。详细说明请参考[VModal 弹窗](./api-reference/ui/base-components/modal.md)、[Dialog 确认对话框](./api-reference/ui/base-components/dialog.md)、[VDrawer 抽屉](./api-reference/ui/base-components/drawer.md)、[VDropdown 下拉菜单](./api-reference/ui/base-components/dropdown.md)、[VPopover 浮层](./api-reference/ui/base-components/popover.md)、[Tooltip 文字提示](./api-reference/ui/base-components/tooltip.md)和[VActionBar 批量操作栏](./api-reference/ui/base-components/action-bar.md)。
+
+### 弹层遮罩点击与 body 浮层
+
+从 Halo 2.28.0 开始，`VModal` 和模态 `VDrawer` 只在点击自身遮罩时按遮罩点击处理：挂载到 `body` 的第三方浮层（例如表情选择器）在弹层打开时仍能接收指针事件，不会被当作外部点击而关闭弹层；多个弹层叠加时，每个弹层也只响应自己遮罩上的点击。非模态 `VDrawer` 仍按 `layerClosable` 处理点击面板外。相关说明见 [VModal 弹窗](./api-reference/ui/base-components/modal.md)和 [VDrawer 抽屉](./api-reference/ui/base-components/drawer.md)。
+
 ### 统一设计变量与语义化样式接口
 
 从 Halo 2.28.0 开始，Console、用户中心、编辑器和插件共用 `@halo-dev/design-tokens` 提供的一套设计变量：语义化的 `--ui-*` CSS 变量、对应的 Tailwind/UnoCSS 工具类，以及统一的圆角、字体、阴影和控件尺寸。插件在构建时只引用变量名，具体取值由宿主在运行时注入，因此覆盖变量即可调整外观，不需要重新构建。
@@ -26,6 +42,20 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VAlert` 新增 `variant`（`soft`、`outline`），默认 `soft`：使用对应语义色的浅色背景，不再显示整圈边框；`outline` 使用常规背景加 1px 语义色描边，适合需要与页面内容区分、但又不希望过重的提示。同时调整了图标尺寸、标题与描述的层级关系以及操作区间距，关闭按钮由 `div[role="button"]` 改为原生 `<button>`，并带有可见的键盘焦点环。
 
 行为变化：默认外观由带边框的提示块变为无边框的柔和底色，依赖旧边框或内部结构的自定义样式需要调整；属性、插槽和 `close` 事件保持兼容，`type` 仍可用，同时传入时 `color` 优先。详细说明请参考[提示](./api-reference/ui/base-components/alert.md)。
+
+### 提示、加载、空状态与标签补充无障碍语义
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 为 `VAlert`、`VLoading`、`VEmpty` 和 `VTag` 补充无障碍语义与键盘交互支持。
+
+`VAlert` 新增 `role` 和 `live` 属性：`danger` 和 `warning`（包括旧的 `type="error"` 别名）默认使用 `role="alert"` 和 `aria-live="assertive"`，其他颜色默认使用 `role="status"` 和 `aria-live="polite"`。可以显式覆盖默认值，设置 `role="none"` 或 `live="off"` 可关闭播报；同时导出 `AlertRole` 和 `AlertLive` 类型。
+
+`VLoading` 新增 `label`、`role` 和 `live` 属性：根元素默认使用 `role="status"` 和 `aria-live="polite"`，无障碍名称默认使用内置本地化文案（随界面语言显示「加载中」等），旋转图标对读屏软件隐藏。`role="none"` 或 `role="presentation"` 视为纯装饰，不输出 `aria-label` 并默认关闭播报。
+
+`VEmpty` 新增 `role` 和 `live` 属性，默认仍为 `role="status"` 和 `aria-live="polite"`；`role="alert"` 时默认立即播报，`role="none"` 时默认关闭播报，显式 `live` 优先。同时导出 `EmptyRole` 和 `EmptyLive` 类型。
+
+`VTag` 在同时设置 `closable` 与 `clickable` 或 `checkable` 时，将可交互触发器和关闭按钮拆分为两个同级按钮，避免把按钮嵌套在 `role="button"` 内；`Enter`/空格激活、`aria-pressed`、`aria-disabled`、提示与键盘焦点环保持一致，其他用法不受影响。
+
+详细说明请参考[提示](./api-reference/ui/base-components/alert.md)、[加载中](./api-reference/ui/base-components/loading.md)、[空状态](./api-reference/ui/base-components/empty.md)和[标签](./api-reference/ui/base-components/tag.md)。
 
 ### Console 与用户中心固定 CSS 层序
 
@@ -71,7 +101,7 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ### 页头组件改为语义化结构并新增加载、吸顶与副标题
 
-从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VPageHeader` 根元素由 `div` 改为 `<header>`，标题由 `h2` 改为 `h1`；新增 `subtitle`、`sticky`、`bordered`、`loading`、`truncate` 属性和 `title`、`subtitle`、`tags` 插槽。`loading` 用骨架替换标题并在操作区域上设置 `inert`；`sticky` 依赖窗口滚动吸附在视口顶部，开始吸附后显示阴影；`bordered` 默认为 `true`，页头默认带一条柔和的底部分隔线，设置 `sticky` 时也始终显示；`truncate` 默认为 `true`，标题和副标题保持单行省略，传 `false` 时换行。
+从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VPageHeader` 根元素由 `div` 改为 `<header>`，标题由 `h2` 改为 `h1`；新增 `subtitle`、`sticky`、`bordered`、`loading`、`truncate` 属性和 `title`、`subtitle`、`tags` 插槽。`loading` 用骨架替换标题并在操作区域上设置 `inert`；`sticky` 吸附在所在滚动区域的顶部（文档窗口、iframe 或最近的滚动祖先容器），开始吸附后显示阴影；`bordered` 默认为 `true`，页头默认带一条柔和的底部分隔线，设置 `sticky` 时也始终显示；`truncate` 默认为 `true`，标题和副标题保持单行省略，传 `false` 时换行。
 
 已有的 `title`、`#icon`、`#actions` 用法保持不变，但页头现在默认显示底部分隔线；页面内容区自己已经提供分隔线时（例如全屏编辑器），传 `:bordered="false"` 关闭，避免出现两条相邻的分隔线。操作区域在 640px 以下会移到标题下方单独一行。由于标题语义从 `h2` 变为 `h1`，依赖原标签层级选择器的自定义样式需要调整。详细说明请参考[页头](./api-reference/ui/base-components/header.md)。
 
@@ -155,6 +185,14 @@ Halo 与插件在重启、启停或升级时可以从索引快照恢复 Extensio
 
 Console 和用户中心的发布时间、个人访问令牌过期时间等输入框已改用这些组件，修复了 Firefox 无法选择时间的问题。表单 Schema 中也可以使用新增的 `datepicker` 和 `datetimepicker` 输入类型，详细说明请参考[日期选择](./api-reference/ui/base-components/date-picker.md)和[表单定义 > datepicker](../form-schema.md#datepicker)。
 
+### 日期选择与筛选栏支持禁用和只读状态
+
+从 Halo 2.28.0 开始，`VDatePickerDropdown`、`VDateRangePickerDropdown` 和 `VFilterDateRangeDropdown` 新增 `readonly` 属性，表单 Schema 的 `datepicker` 和 `datetimepicker` 输入类型也支持 `readonly`。禁用时日期时间选择器不能打开或修改值；只读时可以打开面板浏览和切换月份，但预设、日历、时间、底部清除与确认按钮以及筛选栏的共享清除都不会修改值。`VFilterBar` 新增 `clearDisabled` 暴露属性，`clear` 插槽新增同名参数，`FilterBarEntry` 新增可选的 `isDisabled` 和 `getCanClear` 回调；当有值的筛选都不可清除时，共享清除按钮会禁用。详细说明请参考[日期选择](./api-reference/ui/base-components/date-picker.md)和[筛选栏](./api-reference/ui/base-components/filter-bar.md)。
+
+### 筛选栏支持统计外部筛选数量并完善统一面板
+
+从 Halo 2.28.0 开始，`VFilterBar` 新增 `externalFilterCount` 属性，用于声明筛选栏之外生效的筛选条件数量。传入的值会和筛选栏内的筛选项一起计入 `activeCount`、窄屏统一触发按钮的角标和无障碍名称；未设置时，`hasExternalFilters` 为 `true` 仍计为 1 个已启用筛选，已有用法不需要修改。没有任何可显示在统一面板中的筛选项时，窄屏下不再显示统一筛选图标按钮，避免打开空的「无结果」面板；清除按钮仍按筛选状态显示。禁用的筛选项在统一面板中不可选择或展开，`VFilterDropdown` 和 `VFilterDateRangeDropdown` 的 `disabled` 状态会同步到统一面板；行内触发器的无障碍名称改为按当前界面语言拼接标点和操作提示。详细说明请参考[筛选栏](./api-reference/ui/base-components/filter-bar.md)和[筛选下拉](./api-reference/ui/base-components/filter-dropdown.md)。
+
 ### 新增通用表格组件
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VTable` 和 `createTableColumnHelper`，用于展示多列数据，支持列定义、列级排序、行选择、展开行、多级表头、固定列、列宽调整和虚拟滚动。组件基于 TanStack Table 构建，依赖已打包进组件库，插件不需要额外安装。原先的 `VEntity` 系列组件保持不变，卡片式单列列表仍可使用；需要横向对比多个字段时可以使用新组件。详细文档请参考[表格](./api-reference/ui/base-components/table.md)。
@@ -177,7 +215,7 @@ Console 和用户中心的发布时间、个人访问令牌过期时间等输入
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的 `VTooltipComponent` 和 `v-tooltip` 指令不再基于 floating-vue，改为基于 Reka UI 的 Tooltip 实现。组件和指令的导出、`#popper` 插槽、`show()`/`hide()` 方法、`shown` 受控状态以及 `update:shown`、`show`、`hide` 事件保持不变，已有用法无需修改。
 
-行为变化：`distance` 默认值由 0 改为 5。`triggers` 与 `autoHide`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout`、`popperTriggers` 等 floating-vue 特有属性为兼容旧代码保留，但不再影响组件行为：提示在悬停和聚焦时显示，需要点击展开的浮层请改用 `VPopover`；`v-tooltip` 指令的 `triggers` 仍然生效。提示浮层只在打开时挂载，关闭后不再在 `document.body` 留下 teleport 锚点。详细文档请参考[文字提示](./api-reference/ui/base-components/tooltip.md)。
+行为变化：`distance` 默认值由 0 改为 5。`VTooltipComponent` 在悬停和聚焦时自动显示，`triggers` 支持 `hover`、`focus` 和空数组（只通过 `show()`/`hide()` 等编程方式控制）；传入 `click`、`pointer`、`touch` 时不生效并在开发环境输出警告，需要点击展开的浮层请改用 `VPopover`。`autoHide` 默认 `true`，点击提示外部时关闭，也可传 `false` 或接收原始指针事件的判断函数，按 Esc 始终关闭提示。`showTriggers`、`hideTriggers`、`popperTriggers`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout` 仅为兼容旧代码保留，不再影响行为，传入时在开发环境输出废弃警告。`v-tooltip` 指令的 `triggers` 支持 `hover`、`focus`、`click`、`touch`、`pointer`，同一事件同时用于显示和隐藏时（例如 `triggers: ["click"]` 或 `dropdown` 主题）重复触发会在显示与隐藏之间切换；`content` 为数字 `0` 时也会正常显示，只有 `null`、`undefined`、`false` 和空字符串视为无内容。提示浮层只在打开时挂载，关闭后不再在 `document.body` 留下 teleport 锚点。详细文档请参考[文字提示](./api-reference/ui/base-components/tooltip.md)。
 
 ### 新增抽屉组件
 

@@ -281,32 +281,43 @@ function beforeClose() {
 </template>
 ```
 
+### 受控显示状态
+
+`visible` 一旦传入（包括显式传入 `false`），弹窗就进入受控模式。推荐使用 `v-model:visible` 绑定；如果只传 `:visible` 而不响应 `update:visible`，点击关闭按钮、按 Esc、点击遮罩、调用 `close()` 以及 `beforeClose` 通过后，都只会发出 `update:visible(false)` 请求，不会自行隐藏。父组件拒绝关闭、让 `visible` 保持为 `true` 时，弹窗保持打开，不会播放退场动画，也不会触发 `close`。
+
+不传 `visible` 时由组件自己维护显示状态，初始是否显示由 `defaultVisible` 决定。`VModal` 的 `defaultVisible` 默认为 `true`，因此挂载即显示，与不传 `visible` 的已有写法兼容。
+
+受控模式下关闭请求会立即通过 `update:visible(false)` 发出；父组件接受后，弹窗在 200ms 的退场动画窗口结束后隐藏或卸载，并触发 `close`。非受控模式沿用旧时序，`update:visible(false)` 与 `close` 都在退场动画结束后发出。重复的同步关闭请求会被合并，不会重复触发关闭流程。
+
+为避免破坏已有调用方，`VModal` 保留 `mountToBody: false`、`unmountOnHide: false` 和 `layerClosable: false` 的默认值；`VDrawer` 的默认值与之不同，各有[属性表](./drawer.md#props)为准。
+
 ## Props
 
-| 属性            | 类型                                | 默认值      | 说明                                                            |
-| --------------- | ----------------------------------- | ----------- | --------------------------------------------------------------- |
-| `visible`       | `boolean`                           | `undefined` | 是否显示，支持 `v-model:visible`；不传时组件挂载即显示          |
-| `title`         | `string`                            | `undefined` | 标题                                                            |
-| `ariaLabel`     | `string`                            | `undefined` | 没有可见标题时用于无障碍名称，缺省依次回退到 `title` 和内置名称 |
-| `width`         | `number \| string`                  | `500`       | 最大宽度：数字按像素，字符串为 CSS 长度                         |
-| `height`        | `number \| string`                  | `undefined` | 内容高度：数字按像素，字符串为 CSS 长度                         |
-| `fullscreen`    | `boolean`                           | `false`     | 是否全屏显示                                                    |
-| `bodyClass`     | `string[]`                          | `undefined` | 应用到内容区域的 class 列表                                     |
-| `mountToBody`   | `boolean`                           | `false`     | 是否通过 Teleport 挂载到 `body`                                 |
-| `centered`      | `boolean`                           | `true`      | 是否在视口中垂直居中                                            |
-| `layerClosable` | `boolean`                           | `false`     | 是否允许点击遮罩关闭                                            |
-| `closeOnEsc`    | `boolean`                           | `true`      | 按 Esc 是否关闭弹窗                                             |
-| `showClose`     | `boolean`                           | `true`      | 是否显示内置关闭按钮                                            |
-| `closeLabel`    | `string`                            | `undefined` | 关闭按钮的无障碍名称，未设置时使用组件库内置文案                |
-| `beforeClose`   | `() => boolean \| Promise<boolean>` | `undefined` | 关闭前调用，返回 `false` 时保持打开                             |
-| `unmountOnHide` | `boolean`                           | `false`     | 关闭后是否卸载内容；为 `false` 时保留内容，供下次打开复用       |
+| 属性             | 类型                                | 默认值      | 说明                                                                                         |
+| ---------------- | ----------------------------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `visible`        | `boolean`                           | `undefined` | 受控的显示状态，支持 `v-model:visible`；显式传入（包括 `false`）即受控，省略时由组件自己维护 |
+| `defaultVisible` | `boolean`                           | `true`      | 非受控模式下的初始显示状态；传入 `visible` 时忽略                                            |
+| `title`          | `string`                            | `undefined` | 标题                                                                                         |
+| `ariaLabel`      | `string`                            | `undefined` | 没有可见标题时用于无障碍名称，缺省依次回退到 `title` 和内置名称                              |
+| `width`          | `number \| string`                  | `500`       | 最大宽度：数字按像素，字符串为 CSS 长度                                                      |
+| `height`         | `number \| string`                  | `undefined` | 内容高度：数字按像素，字符串为 CSS 长度                                                      |
+| `fullscreen`     | `boolean`                           | `false`     | 是否全屏显示                                                                                 |
+| `bodyClass`      | `string[]`                          | `undefined` | 应用到内容区域的 class 列表                                                                  |
+| `mountToBody`    | `boolean`                           | `false`     | 是否通过 Teleport 挂载到 `body`                                                              |
+| `centered`       | `boolean`                           | `true`      | 是否在视口中垂直居中                                                                         |
+| `layerClosable`  | `boolean`                           | `false`     | 是否允许点击遮罩关闭                                                                         |
+| `closeOnEsc`     | `boolean`                           | `true`      | 按 Esc 是否关闭弹窗                                                                          |
+| `showClose`      | `boolean`                           | `true`      | 是否显示内置关闭按钮                                                                         |
+| `closeLabel`     | `string`                            | `undefined` | 关闭按钮的无障碍名称，未设置时使用组件库内置文案                                             |
+| `beforeClose`    | `() => boolean \| Promise<boolean>` | `undefined` | 关闭前调用，返回 `false` 时保持打开                                                          |
+| `unmountOnHide`  | `boolean`                           | `false`     | 关闭后是否卸载内容；为 `false` 时保留内容，供下次打开复用                                    |
 
 ## Emits
 
-| 事件             | 参数      | 说明                             |
-| ---------------- | --------- | -------------------------------- |
-| `update:visible` | `boolean` | 显示状态变化时触发               |
-| `close`          | -         | 关闭时触发，在退场动画结束后发出 |
+| 事件             | 参数      | 说明                                                                     |
+| ---------------- | --------- | ------------------------------------------------------------------------ |
+| `update:visible` | `boolean` | 关闭请求或显示状态变化时触发；受控模式下父组件需更新 `visible` 才能关闭  |
+| `close`          | -         | 关闭时触发，在退场动画结束后发出；受控模式需父组件接受关闭请求后才会触发 |
 
 ## Slots
 
@@ -320,13 +331,14 @@ function beforeClose() {
 
 ## 暴露的方法
 
-| 方法      | 说明                            |
-| --------- | ------------------------------- |
-| `close()` | 关闭弹窗，受 `beforeClose` 约束 |
+| 方法      | 说明                                                                                                |
+| --------- | --------------------------------------------------------------------------------------------------- |
+| `close()` | 请求关闭弹窗，受 `beforeClose` 约束；受控模式下只发出 `update:visible(false)`，由父组件决定是否关闭 |
 
 ## 交互与无障碍
 
 - 弹窗使用 Dialog 语义，标题会渲染为 `DialogTitle`；没有可见标题时自动补充视觉隐藏的标题，屏幕阅读器仍能得到名称。`aria-label`、`aria-labelledby` 等 `aria-*` 属性与 `role` 会应用到弹窗内容元素，其余属性仍落在外层包裹元素上。
 - 打开时焦点进入弹窗并落在弹窗容器本身，而不是第一个可聚焦元素，避免头部操作按钮的聚焦样式和悬停提示在打开瞬间被触发；关闭后焦点回到打开前的元素。
+- 只有点击遮罩本身才会按遮罩点击处理。挂载到 `body` 的浮层（例如表情选择器）在弹窗打开时仍可接收指针事件，不会被当作外部点击而关闭弹窗；多个弹窗叠加时，每个弹窗只响应自己遮罩上的点击。
 - 点击关闭按钮、按 Esc、点击遮罩和调用 `close()` 都会经过 `beforeClose`；`beforeClose` 抛错时弹窗保持打开并在控制台记录错误。
 - 正文区域使用 OverlayScrollbars 独立滚动，内容超出 `height` 时不会撑破弹窗，滚动的轨道也不会溢出弹窗圆角。

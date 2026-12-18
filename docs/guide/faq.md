@@ -139,3 +139,9 @@ docker run \
      access_log off;
    }
    ```
+
+### 使用 CDN 或反向代理后，获取到的访客 IP 不正确或频繁触发请求限制怎么办？
+
+从 Halo 2.28.0 开始，Halo 仅在直连代理命中 `halo.proxy.trusted-proxies`（默认包含本地回环与内网私有网段）时才会解析转发头。
+
+如果你在反向代理前面接入了 Cloudflare 等公网 CDN，或反向代理位于公网跨机房节点，可能会出现访客 IP 全部显示为 CDN / 代理 IP，进而导致多个访客共用同一限流桶、频繁触发请求限制。请参考[反向代理与真实 IP 配置](./install/config.md#反向代理与真实-ip-配置)，配置 `halo.proxy.client-ip-header` 或将上游代理 / CDN 回源网段加入 `halo.proxy.trusted-proxies`。
