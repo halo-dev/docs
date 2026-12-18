@@ -114,7 +114,7 @@ public PersonService {
 
 ### 面向公开读取的展示客户端
 
-自 Halo 2.28.0 起，公开页面使用的 Finder、公开 API 等展示读取应注入 `ReactivePresentationExtensionClient`，而不是 `ReactiveExtensionClient`。它实现只读的 `ReactiveExtensionReadClient` 契约，不包含写入和生命周期方法；当请求处于已启用的公开本地化上下文时，返回的 Extension 会是目标语言的展示副本，且不得用于持久化或写入共享源缓存。管理接口、内部流程和写入操作继续使用 `ReactiveExtensionClient`。详见[内容本地化（多语言）](../../interaction/content-localization.md)。
+自 Halo 2.28.0 起，公开页面使用的 Finder、公开 API 等展示读取应注入 `ReactivePresentationExtensionClient`，而不是 `ReactiveExtensionClient`。它实现只读的 `ReactiveExtensionReadClient` 契约，不包含写入和生命周期方法；当请求处于已启用的公开本地化上下文时，返回的 Extension 会是目标语言的展示副本，且不得用于持久化或写入共享源缓存。管理接口、内部流程和写入操作继续使用 `ReactiveExtensionClient`。
 
 ### 监听模型变更 {#watch}
 

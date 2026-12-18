@@ -1,7 +1,1 @@
-[
-  "dependency",
-  "shared-java-api",
-  "shared-events",
-  "making-plugin-extensible",
-  "content-localization"
-]
+["dependency", "shared-java-api", "shared-events", "making-plugin-extensible"]

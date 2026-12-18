@@ -30,7 +30,7 @@ public interface SearchEngine extends ExtensionPoint {
 - `deleteDocument` 方法用于根据文档 ID 删除搜索文档。
 - `deleteAll` 方法用于删除所有搜索文档。
 - `search` 方法用于执行搜索，参数 `option` 为搜索选项，返回 `SearchResult` 搜索结果。
-- `supportsLocalizedDocuments` 方法自 Halo 2.28.0 起可用，默认返回 `false`。仅当引擎完整实现语言文档索引契约时才返回 `true`：存储 `HaloDocument.locale` 与 `sourceId`，按 `SearchOption.locale` 过滤查询，在 `locale` 为空时排除语言变体，并在替换或删除源文档时清理其变体。返回 `true` 后，Halo 会在索引时调用[搜索文档语言变体](./halo-document-variant-provider.md)并向 `search` 传入内容语言；已有引擎无需修改。
+- `supportsLocalizedDocuments` 方法自 Halo 2.28.0 起可用，默认返回 `false`。仅当引擎完整实现语言文档索引契约时才返回 `true`：存储 `HaloDocument.locale` 与 `sourceId`，按 `SearchOption.locale` 过滤查询，在 `locale` 为空时排除语言变体，并在替换或删除源文档时清理其变体。返回 `true` 后，Halo 会在索引时请求搜索文档的语言变体并向 `search` 传入内容语言；已有引擎无需修改。
 
 `SearchOption` 包含以下常用字段：
 

@@ -11,7 +11,7 @@ description: 按 Halo 版本记录主题开发 API 的新增与变更，涵盖 U
 
 ### 主题展示支持本地化上下文
 
-自 Halo 2.28.0 起，启用内容本地化插件后，主题请求可以携带 `LocalizationContext` 解析出的目标语言：当前语言优先采用该上下文，其次才读取 `language` 查询参数、`language` Cookie、用户语言偏好和 `Accept-Language`；`site` 中的站点设置、SEO 设置与主题设置会返回当前语言的展示值，`site.language` 也会反映当前目标语言标签。模板的 Head/Footer 处理器、文章模板处理与错误页会将上下文传播到响应式调用链。未启用本地化插件或没有上下文时行为与之前一致。详细说明可查阅[内容本地化（多语言）](../plugin/interaction/content-localization.md)。
+自 Halo 2.28.0 起，启用内容本地化插件后，主题请求可以携带 `LocalizationContext` 解析出的目标语言：当前语言优先采用该上下文，其次才读取 `language` 查询参数、`language` Cookie、用户语言偏好和 `Accept-Language`；`site` 中的站点设置、SEO 设置与主题设置会返回当前语言的展示值，`site.language` 也会反映当前目标语言标签。模板的 Head/Footer 处理器、文章模板处理与错误页会将上下文传播到响应式调用链。未启用本地化插件或没有上下文时行为与之前一致。
 
 ### 文章 Finder API > 默认排序仅对置顶文章应用置顶优先级
 

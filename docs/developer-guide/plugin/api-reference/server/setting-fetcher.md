@@ -37,7 +37,7 @@ public interface ReactiveSettingFetcher {
 
 `ReactiveSettingFetcher` 和 `SettingFetcher` 底层都对配置数据进行了缓存，以提高性能，并且在配置变更时会自动刷新缓存，所以直接调用这些方法即可获取最新的配置数据。
 
-自 Halo 2.28.0 起，在已启用的公开本地化上下文中读取插件设置时，Halo 会返回当前语言的展示配置；缓存中的源配置不会被修改，配置调谐和管理接口读取到的仍是原文。详见[内容本地化（多语言）](../../interaction/content-localization.md)。
+自 Halo 2.28.0 起，在已启用的公开本地化上下文中读取插件设置时，Halo 会返回当前语言的展示配置；缓存中的源配置不会被修改，配置调谐和管理接口读取到的仍是原文。
 
 ## 监听配置变更
 

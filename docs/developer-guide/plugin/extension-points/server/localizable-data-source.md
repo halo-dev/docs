@@ -59,4 +59,4 @@ spec:
 
 即声明 `ExtensionDefinition` 自定义模型对象时对应的 `extensionPointName` 为 `localizable-data-source`。
 
-展示自定义模型之外的数据时，数据所有者通过 `ResourcePresentationService.presentObjects(sources, refExtractor)` 获取当前语言下的展示副本。完整协作流程请参考[内容本地化（多语言）](../../interaction/content-localization.md)。
+展示自定义模型之外的数据时，数据所有者通过 `ResourcePresentationService.presentObjects(sources, refExtractor)` 获取当前语言下的展示副本。

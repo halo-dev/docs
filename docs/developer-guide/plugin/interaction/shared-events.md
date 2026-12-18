@@ -64,7 +64,7 @@ public class HaloEventListener {
 - HaloDocumentRefreshRequestEvent：自 Halo 2.28.0 起可用，按 `Ref` 增量刷新指定资源的搜索文档；可通过 `localizedOnly` 限定仅在支持语言文档的搜索引擎执行
 - LocalizableResourceChangedEvent：自 Halo 2.28.0 起可用，由非 Extension 数据的所有者在提交公开数据变更后发布，携带稳定 `Ref` 与 `PUBLISHED`、`UPDATED` 或 `DELETED` 变更类型，供本地化插件重新读取记录
 
-关于内容本地化的完整协作方式，可参考[内容本地化（多语言）](./content-localization.md)。
+数据所有者接入内容本地化可参考[非 Extension 本地化数据源](../extension-points/server/localizable-data-source.md)。
 
 ## 发布自定义共享事件
 

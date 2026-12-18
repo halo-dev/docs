@@ -23,7 +23,7 @@ public interface HaloDocumentsProvider extends ExtensionPoint {
 - `getType` 方法返回文档类型标识，例如 `post.content.halo.run`、`singlepage.content.halo.run`。
 - `fetchByRef` 方法自 Halo 2.28.0 起可用，用于按稳定的 `Ref` 获取单个源文档以进行增量索引刷新；不拥有该资源或找不到可索引文档时返回空，默认实现始终返回空。
 
-自 Halo 2.28.0 起，提供者应在返回的 `HaloDocument` 中设置 `resourceRef`，以便[搜索文档语言变体](./halo-document-variant-provider.md)和增量刷新处理器识别源资源，而无需从 `type` 推断资源类型。`HaloDocumentsProvider#fetchByRef` 返回空不会导致已有索引条目被删除；需要从索引移除资源时，应发布 `HaloDocumentDeleteRequestEvent`。
+自 Halo 2.28.0 起，提供者应在返回的 `HaloDocument` 中设置 `resourceRef`，以便搜索文档语言变体和增量刷新处理器识别源资源，而无需从 `type` 推断资源类型。`HaloDocumentsProvider#fetchByRef` 返回空不会导致已有索引条目被删除；需要从索引移除资源时，应发布 `HaloDocumentDeleteRequestEvent`。
 
 `HaloDocumentsProvider` 对应的 `ExtensionPointDefinition` 如下：
 
