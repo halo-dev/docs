@@ -5,6 +5,10 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 ## 2.28.0
 
+### 角色模板支持描述注解
+
+从 Halo 2.28.0 开始，角色模板可以通过 `metadata.annotations` 中的 `rbac.authorization.halo.run/description` 声明描述文本，服务端常量见 `Role.DESCRIPTION_ANNO`。控制台会根据当前界面语言查找对应翻译，找不到时显示注解原文；未设置时不显示描述。角色管理和个人访问令牌的权限选择器也同步支持按模块分组折叠、全选/半选、关键词搜索以及依赖联动的自动勾选与取消。详细说明请参考 [API 权限控制](./security/role-template.md)。
+
 ### 统一弹层受控状态与 VActionBar 浮层识别
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 的弹层组件统一受控状态规则：`VPopover` 的 `open`、`VDropdown` 的 `shown`、`VModal` 与 `VDialog` 的 `visible`、`VTooltipComponent` 的 `shown` 一旦传入（包括显式 `false`）即视为受控，`VDrawer` 的 `visible` 与日期下拉的 `open` 沿用同样规则。受控模式下，用户关闭（含按 Esc、点击遮罩或外部）、确认与取消、选择菜单项、调用暴露的 `show()`、`hide()`、`close()` 以及 `beforeClose` 通过后都只发出 `update:*` 请求，不再自行修改显示状态；父组件不更新绑定或拒绝关闭时弹层保持原状态，也不触发 `close`。只传 `:visible`、`:open`、`:shown` 而不监听对应 `update:*` 事件的插件需要改用 `v-model:*` 或处理更新事件。非受控模式仍由组件自己维护状态。

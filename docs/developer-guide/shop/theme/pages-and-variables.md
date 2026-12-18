@@ -130,15 +130,17 @@ description: Halo 商城页面路由、模板文件、商品分页筛选、详�
 
 订单地址支持 HTML 与 JSON 两种响应；脚本读取 JSON 时显式发送 `Accept: application/json`。
 
-| 变量                  | 含义                                         |
-| --------------------- | -------------------------------------------- |
-| `orderCode`           | 订单号                                       |
-| `locked`              | 是否需要重新获取访问凭据                     |
-| `order`               | 订单内容，仅在 `locked=false` 时提供         |
-| `fulfillments`        | 履约列表，仅在 `locked=false` 时提供         |
-| `authenticated`       | 当前登录用户是否为订单所有者                 |
-| `canPay`、`canCancel` | 是否可以显示付款、取消操作                   |
-| `refunds`             | 订单退款记录列表，仅在 `locked=false` 时提供 |
+| 变量                  | 含义                                                         |
+| --------------------- | ------------------------------------------------------------ |
+| `orderCode`           | 订单号                                                       |
+| `locked`              | 是否需要重新获取访问凭据                                     |
+| `order`               | 订单内容，仅在 `locked=false` 时提供                         |
+| `fulfillments`        | 履约列表，仅在 `locked=false` 时提供                         |
+| `logistics`           | 订单物流状态与运单轨迹，仅在 `locked=false` 时提供           |
+| `shipmentsByLabelId`  | 以运单 ID 为键的运单追踪详情映射，仅在 `locked=false` 时提供 |
+| `authenticated`       | 当前登录用户是否为订单所有者                                 |
+| `canPay`、`canCancel` | 是否可以显示付款、取消操作                                   |
+| `refunds`             | 订单退款记录列表，仅在 `locked=false` 时提供                 |
 
 自定义页面必须先处理 `locked`，再读取订单内容：
 
@@ -169,6 +171,10 @@ Halo 商城版 2.28.0 起，订单响应提供 `shippingDetails`，保存下单�
 Halo 商城版 2.28.0 起，订单详情模板还会收到 `refunds` 变量（`locked=true` 时为空列表），每项包含 `refundCode`、`orderCode`、`totalAmount`、`status`、`reason`、`adminNotes`、`requestedAt` 和 `completedAt`。内置 `shop/order.html` 会在 `order.refundStatus` 为 `REQUESTED` 时显示“退款申请中”标记，并为访客和已登录顾客只读展示退款记录。订单响应新增 `refundDeadlineAt` 和 `canRequestRefund`；`refundDeadlineAt` 是支付成功后允许申请发货前退款的截止时间，历史订单按支付时间后 7 天计算，`canRequestRefund` 表示当前顾客是否可以直接申请整单退款。`canPay` 在订单超过支付截止时间后为 `false`，而 `canCancel` 仍按订单处于待支付或授权中且打开返回 `true`。这些模板变量和响应字段自 Halo 商城版 2.28.0 起提供。
 
 履约列表可能包含快递、自提、同城配送或虚拟交付。附件下载链接使用 `/shop/order/{orderCode}/digital-resources/{publicId}/download`；卡密与数字资源只应在订单授权成功后展示。
+
+Halo 商城版 2.28.0 起，订单页还提供 `logistics` 和 `shipmentsByLabelId` 变量。`logistics` 包含订单编号、聚合物流状态 `status`、最近更新时间 `updatedAt`、降级标记 `degraded` 和运单列表 `shipments`；每个运单包含 `labelId`、`fulfillmentId`、`carrier`、`carrierCode`、`trackingNumber`、`trackingUrl`、`status`、`labelStatus`、`eventAt`、`deliveredAt`、`syncedAt`、`degraded` 以及按时间倒序排列的 `events`（含 `status`、`description`、`location`、`occurredAt`）。`shipmentsByLabelId` 以运单 ID 为键返回同样的单运单追踪详情，方便在遍历 `fulfillments[].labels` 时关联。
+
+内置 `shop/order.html` 会在运单下显示物流状态和「查看物流」时间轴；暂无轨迹时保留运单号与查询链接并提示暂无物流动态，`degraded=true` 时展示降级提示。物流状态枚举为 `PENDING`、`PICKED_UP`、`IN_TRANSIT`、`DELIVERED`、`EXCEPTION`。
 
 ## 支付跳转中间页
 
