@@ -175,7 +175,7 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 
 ### 新增插件驱动的内容本地化扩展点与展示读取边界
 
-从 Halo 2.28.0 开始，Core 提供内容本地化的只读展示边界：新增内容本地化扩展点与共享事件 `LocalizableResourceChangedEvent`，并提供 `resourcePresentationService` 与只读的 `ReactivePresentationExtensionClient` 用于公开读取；写入、Console 与内部流程继续使用 `ReactiveExtensionClient`。详细说明请参考[非 Extension 本地化数据源](./extension-points/server/localizable-data-source.md)、[扩展客户端](./api-reference/server/extension-client.md)和[设置获取器](./api-reference/server/setting-fetcher.md)。
+从 Halo 2.28.0 开始，Core 提供内容本地化的只读展示边界：公开读取应使用 `resourcePresentationService` 或只读的 `ReactivePresentationExtensionClient`；写入、Console 与内部流程继续使用 `ReactiveExtensionClient`。非 Extension 数据源可通过 `LocalizableDataSource` 和共享事件 `LocalizableResourceChangedEvent` 接入。另外，在启用本地化插件时，通过 `ReactiveSettingFetcher` 读取插件设置以及公开 API 的 `language` 参数也会返回当前语言的展示结果。插件的字段对接、自定义路由和 SEO 适配请参考[适配内容本地化](./interaction/content-localization.md)，接口细节请参考[非 Extension 本地化数据源](./extension-points/server/localizable-data-source.md)、[扩展客户端](./api-reference/server/extension-client.md)和[设置获取器](./api-reference/server/setting-fetcher.md)。
 
 ### 公开 API 支持可选的 language 查询参数
 

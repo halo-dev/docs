@@ -45,3 +45,5 @@ spec:
 
 - [文章搜索文档提供者](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/search/post/PostHaloDocumentsProvider.java)
 - [Meilisearch 搜索插件](https://github.com/halo-sigs/plugin-meilisearch)
+
+自定义资源适配本地化搜索的接入要点见[适配内容本地化](../../interaction/content-localization.md#search-index)。

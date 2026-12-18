@@ -17,6 +17,8 @@ description: 使用 CustomEndpoint 或 ApiVersion 为 Halo 插件提供响应式
 
 自定义 API 仍需配置最小权限。使用公开 group 不会自动允许匿名访问，权限规则见[角色模板](../../security/role-template.md)。
 
+供主题或其他公开调用方使用的 API 应使用 `api.*` group。Core 会为 `/apis/api.*/**` 下的公开 `GET`、`HEAD` 请求解析可选的 `language` 查询参数；返回内容时应通过公开展示读取边界获取当前语言的展示副本，详见[适配内容本地化](../../interaction/content-localization.md#localization-context)。
+
 ## 使用 CustomEndpoint
 
 `CustomEndpoint` 从 Halo 2.0.0 开始提供，为 `RouterFunction` 自动添加 group 和 version 前缀：

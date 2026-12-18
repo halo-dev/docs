@@ -1,0 +1,134 @@
+---
+title: 适配内容本地化
+description: 说明业务插件如何适配 Halo 内容本地化，包括字段声明、公开读取、自定义路由、SEO 与搜索
+---
+
+自 Halo 2.28.0 起，Core 提供语言上下文、公开读取边界、展示投影入口与稳定资源标识。本地化插件实现 `ResourceLocalizationProvider`，负责字段映射、译文读取、设置投影和地址映射；业务插件负责提供可公开读取的数据与稳定资源身份，并通过展示边界返回当前语言内容。字段声明格式、译文存储、管理界面和前台语言路由均由所使用的本地化插件定义，通常只有本身提供本地化能力的插件才需要实现 `ResourceLocalizationProvider`。
+
+## 职责边界
+
+| 能力       | 职责                                                                                               |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| 字段与数据 | Core 定义 `LocalizableDataSource`；本地化插件定义 Extension 字段协议；业务插件登记字段或实现数据源 |
+| 展示投影   | Core 提供读取边界；本地化插件实现投影；业务插件通过边界读取公开数据                                |
+| 路由与 SEO | Core 提供上下文、链接映射与资源标识；语言入口和标签由相关插件或主题处理                            |
+| 搜索       | Core 定义文档与变体契约；业务插件提供稳定 `resourceRef` 与按需增量刷新                             |
+
+## 字段与数据
+
+Core 不内置 Extension 的字段映射模型：可翻译字段的语义、格式、替换或保留策略，以及 HTML 与结构化数据的表示方式，均由本地化插件定义。业务插件应按所选协议登记字段，不要根据字段名推断业务语义，也不要把展示副本写回源数据。Extension 的公开可见性与索引资格遵循本地化插件协议；非 Extension 数据由 `LocalizableDataSource` 负责公开资格与 `indexable()`。
+
+### Extension 类型
+
+Core 只在公开读取时把已加载的源对象交给 `ResourceLocalizationProvider`，不会自动识别字段。投影结果必须保持输入顺序与数量，不修改源对象，也不在公开读取阶段执行翻译任务。字段声明采用扩展点、配置还是管理流程由本地化插件决定；升级时应检查字段键与资源身份是否兼容。
+
+### 非 Extension 类型
+
+自定义数据表或独立模型中的公开数据应实现 `LocalizableDataSource<T>`，并声明 `extensionPointName: localizable-data-source` 的 `ExtensionDefinition`。
+
+```java
+@Component
+public class NoticeDataSource implements LocalizableDataSource<NoticeDto> {
+    public static final GroupVersionKind GVK =
+            new GroupVersionKind("example.com", "v1alpha1", "Notice");
+
+    @Override
+    public GroupVersionKind resourceKind() {
+        return GVK;
+    }
+
+    @Override
+    public String recordId(NoticeDto record) {
+        return record.id();
+    }
+
+    @Override
+    public Mono<NoticeDto> fetch(String id) {
+        return noticeService.findPublic(id);
+    }
+
+    @Override
+    public Mono<ListResult<NoticeDto>> list(PageRequest page) {
+        return noticeService.listPublic(page);
+    }
+}
+```
+
+- `fetch`、`list` 自行完成授权和公开资格校验，只返回非阻塞、脱离持久层的 DTO。
+- `recordId` 必须稳定；`resourceKind`、`recordId` 与展示、事件中的 `Ref` 必须一致。
+- `permalink` 返回原文公开地址；`indexable` 控制是否进入搜索索引、Sitemap 和语言关联；`updatedAt`、`revision` 按需提供。
+
+公开读取时，先加载并授权 DTO，再通过展示服务映射为当前语言：
+
+```java
+return presentation.presentObjects(
+        notices,
+        notice -> Ref.of(notice.id(), NoticeDataSource.GVK));
+```
+
+数据提交变更后发布 `LocalizableResourceChangedEvent`（`PUBLISHED`、`UPDATED` 或 `DELETED`）。事件只携带 `Ref` 与变更类型，不携带内容，也不代替业务持久化。完整接口见[非 Extension 本地化数据源](../extension-points/server/localizable-data-source.md)。
+
+## 公开读取与自定义路由
+
+### 使用公开读取边界
+
+查询、过滤和排序作用于源数据，展示投影只影响最终结果，且不授予访问权限。公开 Finder 与公开 API 仍须完成原有权限和公开资格校验。
+
+| 场景                    | 使用方式                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| 读取 Extension          | 注入只读的 `ReactivePresentationExtensionClient`                             |
+| 已加载的 Extension 列表 | 调用 `ResourcePresentationService.present` 或 `presentAll`                   |
+| 非 Extension DTO        | 调用 `presentObject` 或 `presentObjects`，并提供稳定的 `Ref` 映射            |
+| 插件设置                | 调用 `presentSettings`；通过 `ReactiveSettingFetcher` 读取时由 Core 自动处理 |
+| 当前语言的公开链接      | 调用 `presentUrl`，不要自行拼接语言前缀                                      |
+
+`ReactivePresentationExtensionClient` 只读；写入、Console 和内部流程继续使用 `ReactiveExtensionClient`。公开页面应使用 `ReactiveSettingFetcher`；阻塞式 `SettingFetcher` 不会继承当前 `LocalizationContext`，也不适用于 WebFlux 链路。
+
+### 处理语言上下文 {#localization-context}
+
+- 公开 API：Core 为 `/apis/api.*/**` 下未被排除规则命中的 `GET`、`HEAD` 及公开搜索接口解析 `language`（BCP 47）；未传、未启用或解析失败时返回源内容，且不从 `Accept-Language` 推断。
+- 前台页面：语言入口由本地化插件定义。业务插件按源路径注册路由，不要重复解析或写死语言前缀。
+- 自定义入口：自行构造 `LocalizationContext`，同时写入请求属性和 Reactor 订阅上下文。
+- `PUBLIC_PAGE` 用于页面，`PUBLIC_API` 用于公开 API；`SEARCH_INDEX` 仅供搜索文档构建使用，不能用于公开读取边界；`CONSOLE` 与 `INTERNAL` 不会启用投影。
+
+`LocalizationContext` 不是线程本地变量，不要在脱离请求链的异步任务或新订阅中读取。响应式链路使用 `LocalizationContext.current()`，跨 `ServerWebExchange` 或 Thymeleaf 边界时使用 `LocalizationContext.EXCHANGE_ATTRIBUTE`：
+
+```java
+exchange.getAttributes().put(LocalizationContext.EXCHANGE_ATTRIBUTE, context);
+return chain.filter(exchange)
+        .contextWrite(view -> view.put(LocalizationContext.class, context));
+```
+
+### 提供当前资源标识 {#resource-reference}
+
+Core 会为文章、单页面、分类、标签和作者页提供 `_resourceReference`。自定义页面若代表单个可本地化资源，也应设置 `ModelConst.RESOURCE_REFERENCE`，值为 `run.halo.app.extension.Ref`：
+
+```java
+var model = new HashMap<String, Object>();
+model.put(ModelConst.TEMPLATE_ID, "plugin:notice-plugin:notice");
+model.put(ModelConst.RESOURCE_REFERENCE, Ref.of(notice));
+model.put("notice", localizedNotice);
+```
+
+- Extension 使用 `Ref.of(extension)`；非 Extension 数据使用 `Ref.of(recordId, GVK)`。名称必须稳定，不能取自标题、slug 或译文。
+- `_resourceReference` 不会自动翻译模型变量，只供本地化或 SEO 插件识别当前资源。
+- 首页、普通列表页和错误页不设置；分类、标签或作者归档页代表对应资源，应设置该资源的 `Ref`。
+
+模板名称与 `_templateId` 约定见[在插件中提供主题模板](../api-reference/server/template-for-theme.md)。
+
+## SEO 与公开地址
+
+Core 不会自动为自定义页面生成多语言 `canonical`、`hreflang`、`og:url`、`og:locale` 或 Sitemap；它只提供语言上下文、展示投影入口、`_resourceReference` 和 `presentUrl`。语言关联标签与地址策略由项目启用的本地化或 SEO 插件决定，资源地址、可见性和索引资格按前文的数据契约提供。
+
+业务插件需注意：
+
+- 页面标题、描述、分享文案和 JSON-LD 使用展示边界返回的本地化数据，不假设插件会翻译任意拼接文本。
+- 模板包含标准 `<head>`，优先复用[主题模板布局](../api-reference/server/template-for-theme.md)；已有插件输出语言关联标签时不要重复生成，否则由主题或业务插件统一处理。
+
+## 搜索索引 {#search-index}
+
+- 资源插件实现 `HaloDocumentsProvider`，在 `HaloDocument` 中设置稳定的 `resourceRef`；需要增量刷新时实现 `fetchByRef(Ref)`，资源变化时按需发布添加、刷新或删除事件。
+- 本地化插件通过 `HaloDocumentVariantProvider` 提供已发布译文变体；Core 仅在搜索引擎支持语言文档时请求变体。
+- 搜索引擎如需按语言隔离检索，须完整实现 `SearchEngine.supportsLocalizedDocuments()`：保存 `locale` 与 `sourceId`，按 `SearchOption.locale` 过滤并在其为空时排除变体，替换或删除源文档时清理旧变体。
+
+相关契约见[搜索文档提供者](../extension-points/server/halo-documents-provider.md)和[搜索引擎](../extension-points/server/search-engine.md)。
