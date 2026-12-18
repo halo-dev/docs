@@ -1,6 +1,6 @@
 ---
 title: 开发环境运行
-description: 在本地完整运行 Halo 开发环境，涵盖克隆仓库、安装并启动 Console 与 UC 前端、配置 IntelliJ IDEA Profile，以及使用 Gradle 启动后端。
+description: 在本地完整运行 Halo 开发环境，涵盖克隆仓库、构建 Console 与 UC 前端、配置 IntelliJ IDEA Profile，以及使用 Gradle 启动后端。
 ---
 
 import { Tab, Tabs } from "@rspress/core/theme";
@@ -19,10 +19,10 @@ import { Steps } from "@rspress/core/theme";
 2. UI，包括 Console 控制台和 UC 个人中心（托管在 Halo 主项目）
 3. 主题（Halo 主项目内已包含默认主题）
 
-:::info UI 需要单独运行
+:::info UI 与后端同源运行
 从 Halo 2.11 开始，Halo 项目的 `ui` 目录同时包含了 Console（管理控制台）和 UC（个人中心），以下统称为 UI。
 
-当前 Halo 主项目并不会将 UI 的构建资源托管到 Git 版本控制，所以在开发环境是需要同时运行 UI 项目的。当然，在我们的最终发布版本的时候会在 CI 中自动构建 UI 到 Halo 主项目。
+当前 Halo 主项目并不会将 UI 的构建资源托管到 Git 版本控制，所以在开发环境中需要先构建 UI，再启动 Halo 后端。从 Halo 2.28 开始，UI 不再启动独立的 Vite 开发服务器，也没有 `halo.ui.proxy.*` 代理配置，Console 和 UC 始终由后端在同一端口提供。
 :::
 
 ## 克隆项目
@@ -42,38 +42,26 @@ git clone https://github.com/halo-dev/halo
 # gh repo fork halo-dev/halo
 ```
 
-## 运行 UI 服务
+## 构建 UI {#build-ui}
+
+UI 不再以独立的开发服务器运行，而是由 Halo 后端从同一端口提供。首次运行或修改 UI 源码后，在仓库根目录执行：
 
 ```bash
-cd path/to/halo/ui
-pnpm install
-pnpm build:packages
-pnpm dev
+pnpm -C ui install
+pnpm -C ui build:dev
 ```
 
-最终控制台打印了如下信息即代表运行正常：
+`build:dev` 是诊断构建：使用 Vue 等框架的 development runtime，生成 source map 且不压缩，便于在浏览器中排查运行时警告，产物位于 `ui/build/dist-dev/ui`。
 
-```text
-VITE v8.0.0  ready in 805 ms
-
-➜  Local:   http://localhost:3000/
-➜  Network: http://192.168.1.7:3000/
-```
-
-:::info 通过 Halo 代理访问 UI
-请不要直接使用 UI 的运行端口 3000 访问，会因为跨域问题导致无法正常登录，建议按照后续的步骤以 dev 的配置文件运行 Halo，在 dev 的配置文件中，我们默认代理了 UI 页面的访问地址，所以后续访问 UI 页面使用 `http://localhost:8090/console` 和 `http://localhost:8090/uc` 访问即可，代理的相关配置：
-
-```yaml
-halo:
-  ui:
-    proxy:
-      endpoint: http://localhost:3000/
-      enabled: true
-```
-
+:::info 没有热更新
+诊断构建不提供 HMR，修改 UI 源码后需要重新执行 `pnpm -C ui build:dev` 并重启 Halo。需要生产产物时改用 `pnpm -C ui build`，输出到 `ui/build/dist/ui`。
 :::
 
 ## 运行 Halo
+
+:::info 先构建 UI
+Halo 启动时会把已有的 UI 构建产物复制到应用资源目录并提供访问，所以需要先完成 [构建 UI](#build-ui)。使用 Gradle 的 `-PuiDev` 运行时，后端会先执行诊断构建再复制产物，可以省略这一步手动构建。
+:::
 
 <PageTabs>
 <PageTab label="使用 IntelliJ IDEA 运行">
@@ -81,6 +69,17 @@ halo:
 ### 使用 IntelliJ IDEA 打开项目
 
 在 IntelliJ IDEA 中打开 Halo 项目，等待 Gradle 初始化和依赖下载完成。
+
+### 构建 UI
+
+IntelliJ IDEA 的运行配置不会传入 `-PuiDev`，所以先构建生产版 UI 产物：
+
+```bash
+pnpm -C ui install
+pnpm -C ui build
+```
+
+需要诊断构建（development runtime 与 source map）时，改用下方的 Gradle 方式并加上 `-PuiDev`。
 
 ### 下载预设插件（可选）
 
@@ -129,18 +128,20 @@ halo:
 
 <PageTab label="使用 Gradle 运行">
 
+`-PuiDev` 会先执行诊断构建（`pnpm -C ui build:dev`），并把 `ui/build/dist-dev/ui` 复制到后端资源目录；不需要 source map 时可以去掉该参数，改用 `pnpm -C ui build` 的生产产物。
+
 <Tabs>
   <Tab label="macOS / Linux">
 
 ```bash
-./gradlew bootRun --args="--spring.profiles.active=dev"
+./gradlew :application:bootRun -PuiDev --args="--spring.profiles.active=dev"
 ```
 
   </Tab>
   <Tab label="Windows">
 
 ```bash
-gradlew.bat bootRun --args="--spring.profiles.active=dev,win"
+gradlew.bat :application:bootRun -PuiDev --args="--spring.profiles.active=dev,win"
 ```
 
   </Tab>

@@ -147,7 +147,7 @@ Halo 目前支持以下数据库：
 ## 浏览器支持
 
 1. 用户前台：视主题所支持的情况而定。
-2. 管理后台（Console 和个人中心）：支持目前常见的现代浏览器，具体视 [Vue](https://vuejs.org/about/faq#what-browsers-does-vue-support) 框架的支持情况而定。
+2. 管理后台（Console 和个人中心）：需要 Safari 16.4+、Chrome 111+ 或 Firefox 128+。
 
 ## 名词解释
 

@@ -1,0 +1,109 @@
+---
+title: 数据列表批量操作
+description: 使用列表批量操作扩展点 xxx:list:batch-operation:create 为 Halo Console 数据列表的批量操作区域追加插件操作，读取当前选中项并配置排序、显隐、权限和处理动作
+---
+
+此扩展点用于在 Console 数据列表勾选多条数据后，向批量操作区域追加自定义操作。
+
+**引入版本**：2.28.0
+
+批量操作与单条数据操作使用同一套命名：单条数据使用 `OperationItem` 和 `xxx:list-item:operation:create`，批量数据使用 `BatchOperationItem` 和 `xxx:list:batch-operation:create`。
+
+## 支持的扩展点
+
+| 扩展点                                    | 数据类型           | 列表   |
+| ----------------------------------------- | ------------------ | ------ |
+| `post:list:batch-operation:create`        | `ListedPost`       | 文章   |
+| `single-page:list:batch-operation:create` | `ListedSinglePage` | 单页面 |
+| `comment:list:batch-operation:create`     | `ListedComment`    | 评论   |
+| `attachment:list:batch-operation:create`  | `Attachment`       | 附件   |
+| `user:list:batch-operation:create`        | `ListedUser`       | 用户   |
+| `plugin:list:batch-operation:create`      | `Plugin`           | 插件   |
+| `theme:list:batch-operation:create`       | `Theme`            | 主题   |
+| `tag:list:batch-operation:create`         | `Tag`              | 标签   |
+
+回收站列表暂不支持批量操作扩展点。
+
+## 定义方式
+
+```ts
+export default definePlugin({
+  extensionPoints: {
+    "post:list:batch-operation:create": ({
+      items,
+      refresh,
+      clearSelection,
+    }): BatchOperationItem<ListedPost>[] => {
+      return [
+        {
+          priority: 10,
+          component: markRaw(VButton),
+          props: {},
+          label: "foo",
+          hidden: false,
+          permissions: [],
+          action: async (context) => {
+            // do something
+          },
+        },
+      ];
+    },
+  },
+});
+```
+
+import BatchOperationItem from "./interface/_BatchOperationItem.md";
+
+<BatchOperationItem />
+
+## 示例
+
+此示例将实现一个批量操作按钮，点击后会把所选文章的标题导出为文本文件，并清空当前选择。
+
+```ts
+import type { ListedPost } from "@halo-dev/api-client";
+import { VButton } from "@halo-dev/components";
+import { definePlugin } from "@halo-dev/ui-shared";
+import { markRaw } from "vue";
+
+export default definePlugin({
+  extensionPoints: {
+    "post:list:batch-operation:create": () => [
+      {
+        priority: 10,
+        component: markRaw(VButton),
+        label: "导出标题",
+        props: {
+          variant: "ghost",
+        },
+        permissions: ["system:posts:manage"],
+        action: ({ items, clearSelection }) => {
+          const content = items.map((post) => post.post.spec.title).join("\n");
+          const blob = new Blob([content], {
+            type: "text/plain;charset=utf-8",
+          });
+          const url = window.URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "post-titles.txt";
+          link.click();
+          window.URL.revokeObjectURL(url);
+          clearSelection();
+        },
+      },
+    ],
+  },
+});
+```
+
+## 说明
+
+扩展点的 provider 可以为同步函数，也可以返回 Promise。插件返回的批量操作会追加在内置批量操作之后，并按 `priority` 升序排列；`hidden` 为 `true` 或当前用户缺少 `permissions` 中的任一权限时，该操作不会显示。
+
+- `context.items` 只包含当前页中被勾选的实体，不包含未加载的其他分页数据。
+- `context.refresh()` 用于操作完成后刷新当前列表，`context.clearSelection()` 用于清空选择。
+- 选中项的名称集合发生变化时，provider 会重新执行，因此返回值应基于当前 `items` 计算；实体内容刷新但选中项未变化时不会重复执行，`action` 应使用触发时传入的 `context`。
+- 某个插件在 provider 或 `action` 中出错时只会在控制台打印错误，不影响其他插件提供的批量操作。
+- `component` 必须使用 `markRaw` 包装，避免 Vue 将组件对象转换为响应式对象。推荐使用 `@halo-dev/components` 中的 `VButton`。
+- provider 应保持轻量，不要在 provider 中发起不必要的网络请求，耗时任务应放到 `action` 中执行。
+- `permissions` 仅用于控制按钮是否显示，插件对应的后端接口仍需自行鉴权。

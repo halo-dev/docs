@@ -262,14 +262,14 @@ function display() {
 
 ## 筛选日期范围 VFilterDateRangeDropdown
 
-筛选栏中的日期范围筛选，配合 [VFilterDropdownGroup](./filter-dropdown.md) 使用：
+筛选栏中的日期范围筛选，配合 [VFilterBar](./filter-bar.md) 使用：
 
-```vue preview
+```vue
 <script lang="ts" setup>
 import {
+  VFilterBar,
   VFilterDateRangeDropdown,
   VFilterDropdown,
-  VFilterDropdownGroup,
 } from "@halo-dev/components";
 import { ref } from "vue";
 
@@ -278,7 +278,7 @@ const category = ref<string>();
 </script>
 
 <template>
-  <VFilterDropdownGroup>
+  <VFilterBar>
     <VFilterDateRangeDropdown v-model="range" label="创建时间" locale="zh-CN" />
     <VFilterDropdown
       v-model="category"
@@ -288,11 +288,11 @@ const category = ref<string>();
         { label: '资讯', value: 'news' },
       ]"
     />
-  </VFilterDropdownGroup>
+  </VFilterBar>
 </template>
 ```
 
-筛选变体会把自身注册到所在的 `VFilterDropdownGroup`，因此组的「清除筛选」按钮可以同时清空日期范围。触发器在未选择时显示 `label`，选择后显示 `创建时间：2026-11-01 ~ 2026-11-20`，缺失的一端用省略号表示；分隔符可以通过 `labelSeparator` 和 `rangeSeparator` 修改。
+筛选变体会把自身注册到所在的 `VFilterBar`，因此筛选栏的清除按钮可以同时清空日期范围。触发器使用筛选栏的紧凑样式：未选择时只显示 `label`，选择后在标签后以胶囊样式显示 `2026-11-01 ~ 2026-11-20`，缺失的一端用省略号表示；开始与结束之间的分隔符可以通过 `rangeSeparator` 修改。设置 `variant` 只在筛选栏外生效，放进筛选栏后会被忽略。
 
 筛选变体只保留筛选栏需要的参数，不支持最小、最大日期和最多天数等限制。需要这些限制时，直接使用 `VDateRangePickerDropdown` 并自行渲染筛选样式的触发器。
 
@@ -312,8 +312,8 @@ const category = ref<string>();
 | `isDateDisabled`     | `(date: string) => boolean`       | -           | 为每个渲染的日期调用，参数为 `YYYY-MM-DD`，返回 `true` 表示不可选 |
 | `defaultPickerValue` | `string`                          | -           | 没有值时面板显示的月份                                            |
 | `calendarLabel`      | `string`                          | `undefined` | 日历网格的无障碍标签，未设置时使用组件库内置文案                  |
-| `disabled`           | `boolean`                         | `false`     | 是否禁用                                                          |
-| `readonly`           | `boolean`                         | `false`     | 是否只读                                                          |
+| `disabled`           | `boolean`                         | `false`     | 是否禁用，禁用时不可交互                                          |
+| `readonly`           | `boolean`                         | `false`     | 是否只读，只读时可浏览但不能修改值                                |
 
 ## 面板专属属性
 
@@ -356,6 +356,8 @@ const category = ref<string>();
 
 `VDateRangePickerDropdown` 另外接受 `presets`、`maximumDays`、`allowNonContiguousRanges`、`defaultStartTime`、`defaultEndTime`、`hourCycle`、`startTimeLabel`、`endTimeLabel`，含义与日期时间范围面板相同。
 
+`disabled` 为 `true` 时无法通过触发器、键盘或 `show()` 打开面板。`readonly` 为 `true` 时仍可打开面板、浏览日历和切换月份，但快捷范围、日历、时间以及底部的清除和确认按钮都不会修改值。
+
 ## 下拉插槽
 
 | 插槽      | 参数                   | 说明                                                              |
@@ -377,9 +379,8 @@ const category = ref<string>();
 | `label`          | `string`                             | 无，必填         | 触发器上的文字                                      |
 | `modelValue`     | `DateRangeValue \| undefined`        | `undefined`      | 当前范围，支持 `v-model`                            |
 | `mode`           | `"date-range" \| "datetime-range"`   | `"date-range"`   | 渲染哪种范围面板                                    |
-| `variant`        | `"default" \| "outline"`             | `"default"`      | 触发器的样式                                        |
+| `variant`        | `"default" \| "outline" \| "plain"`  | `"default"`      | 触发器的样式，在筛选栏内被忽略                      |
 | `presets`        | `DatePickerPreset<DateRangeValue>[]` | -                | 面板左侧的快捷范围列表                              |
-| `labelSeparator` | `string`                             | `": "`           | 标签与范围之间的分隔符                              |
 | `rangeSeparator` | `string`                             | `" ~ "`          | 开始与结束之间的分隔符                              |
 | `confirmLabel`   | `string`                             | `undefined`      | 确认按钮的文字，未设置时使用组件库内置文案          |
 | `clearLabel`     | `string`                             | `undefined`      | 清除按钮的文字，未设置时使用组件库内置文案          |
@@ -388,6 +389,7 @@ const category = ref<string>();
 | `endTimeLabel`   | `string`                             | `undefined`      | 结束时间左侧的文字，未设置时使用组件库内置文案      |
 | `locale`         | `string`                             | `undefined`      | 日历使用的语言，省略时跟随 Console 和用户中心的语言 |
 | `disabled`       | `boolean`                            | `false`          | 是否禁用                                            |
+| `readonly`       | `boolean`                            | `false`          | 是否只读                                            |
 | `placement`      | `VDropdownPlacement`                 | `"bottom-start"` | 面板出现的位置                                      |
 | `panelWidth`     | `string`                             | -                | 面板宽度                                            |
 
@@ -397,7 +399,9 @@ const category = ref<string>();
 | ------------------- | ------------------------------------ | -------------- |
 | `update:modelValue` | `value: DateRangeValue \| undefined` | 范围变化时触发 |
 
-通过模板引用调用 `clear()` 可以清空当前范围，`VFilterDropdownGroup` 的清除操作也会调用它。
+通过模板引用调用 `clear()` 可以清空当前范围，`VFilterBar` 的清除操作也会调用它。
+
+`disabled` 为 `true` 时触发器不可用，在筛选栏的统一面板中也会显示为禁用、无法展开；`readonly` 为 `true` 时可以打开面板浏览和切换月份，但不能通过日历、时间、快捷范围、清除或确认按钮修改值。只读或禁用的筛选不会被筛选栏的共享清除操作清空。
 
 ## 类型
 

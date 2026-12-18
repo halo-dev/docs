@@ -87,6 +87,8 @@ const open = ref(false);
 
 也可以通过组件实例的 `show()` 和 `hide()` 打开或关闭面板。
 
+`open` 一旦传入（包括显式传入 `false`），面板就进入受控模式。此时按 Esc、点击面板外部、调用内容插槽的 `close()` 以及组件实例的 `show()`、`hide()` 都只会发出 `update:open(true/false)` 请求，不会自行改变显示状态；父组件不更新 `open` 时面板保持原状态。不传 `open` 时由组件自己维护打开状态。
+
 ### 与触发器等宽
 
 设置 `match-trigger-width` 后，面板宽度会跟随触发元素，适合下拉式选择面板。
@@ -131,18 +133,18 @@ import { VButton, VPopover } from "@halo-dev/components";
 
 ## Props
 
-| 属性                     | 类型                                            | 默认值           | 说明                                                                               |
-| ------------------------ | ----------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------- |
-| `open`                   | `boolean`                                       | `undefined`      | 受控的打开状态，支持 `v-model:open`；省略时由组件自己维护                          |
-| `disabled`               | `boolean`                                       | `false`          | 是否禁用触发器，禁用时不会打开面板                                                 |
-| `placement`              | `VPopoverPlacement`                             | `"bottom-start"` | 弹出位置，可选 12 个方向；空间不足时由碰撞检测自动调整                             |
-| `offset`                 | `number`                                        | `4`              | 触发器与箭头尖端的距离（像素），关闭箭头时即与面板的距离                           |
-| `modal`                  | `boolean`                                       | `false`          | 是否以模态方式打开，打开时阻止与页面其余部分交互                                   |
-| `arrow`                  | `boolean`                                       | `true`           | 是否显示指向触发器的箭头                                                           |
-| `matchTriggerWidth`      | `boolean`                                       | `false`          | 面板宽度是否与触发元素一致                                                         |
-| `closeOnFocusOutside`    | `boolean`                                       | `true`           | 焦点移出面板时是否关闭；面板中的操作会把焦点交还给编辑器等已聚焦元素时设为 `false` |
-| `closeOnTriggerDetached` | `boolean`                                       | `true`           | 触发器从文档中移除后是否关闭面板；关闭后浮层不会回落到页面角落                     |
-| `contentClass`           | `string \| string[] \| Record<string, boolean>` | `undefined`      | 追加到面板的类名，用于覆盖默认样式，例如 `!p-0` 去掉默认内边距                     |
+| 属性                     | 类型                                            | 默认值           | 说明                                                                                      |
+| ------------------------ | ----------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------- |
+| `open`                   | `boolean`                                       | `undefined`      | 受控的打开状态，支持 `v-model:open`；显式传入（包括 `false`）即受控，省略时由组件自己维护 |
+| `disabled`               | `boolean`                                       | `false`          | 是否禁用触发器，禁用时不会打开面板                                                        |
+| `placement`              | `VPopoverPlacement`                             | `"bottom-start"` | 弹出位置，可选 12 个方向；空间不足时由碰撞检测自动调整                                    |
+| `offset`                 | `number`                                        | `4`              | 触发器与箭头尖端的距离（像素），关闭箭头时即与面板的距离                                  |
+| `modal`                  | `boolean`                                       | `false`          | 是否以模态方式打开，打开时阻止与页面其余部分交互                                          |
+| `arrow`                  | `boolean`                                       | `true`           | 是否显示指向触发器的箭头                                                                  |
+| `matchTriggerWidth`      | `boolean`                                       | `false`          | 面板宽度是否与触发元素一致                                                                |
+| `closeOnFocusOutside`    | `boolean`                                       | `true`           | 焦点移出面板时是否关闭；面板中的操作会把焦点交还给编辑器等已聚焦元素时设为 `false`        |
+| `closeOnTriggerDetached` | `boolean`                                       | `true`           | 触发器从文档中移除后是否关闭面板；关闭后浮层不会回落到页面角落                            |
+| `contentClass`           | `string \| string[] \| Record<string, boolean>` | `undefined`      | 追加到面板的类名，用于覆盖默认样式，例如 `!p-0` 去掉默认内边距                            |
 
 `placement` 的可选值为 `top`、`top-start`、`top-end`、`right`、`right-start`、`right-end`、`bottom`、`bottom-start`、`bottom-end`、`left`、`left-start`、`left-end`。
 
@@ -159,16 +161,16 @@ import { VButton, VPopover } from "@halo-dev/components";
 
 | 事件               | 参数      | 说明                                                                               |
 | ------------------ | --------- | ---------------------------------------------------------------------------------- |
-| `update:open`      | `boolean` | 打开状态变化时触发，配合 `v-model:open` 使用                                       |
+| `update:open`      | `boolean` | 打开或关闭请求以及非受控状态变化时触发；受控模式下需父组件更新 `open`              |
 | `open-auto-focus`  | `Event`   | 焦点即将进入刚打开的面板时触发，调用 `event.preventDefault()` 可保留原焦点位置     |
 | `close-auto-focus` | `Event`   | 面板关闭、焦点即将回到触发器时触发，可以阻止默认行为并自行移动焦点，例如回到编辑器 |
 
 ## 暴露的方法
 
-| 方法     | 说明     |
-| -------- | -------- |
-| `show()` | 打开面板 |
-| `hide()` | 关闭面板 |
+| 方法     | 说明                                                                      |
+| -------- | ------------------------------------------------------------------------- |
+| `show()` | 请求打开面板；受控模式下只发出 `update:open(true)`，由父组件决定是否打开  |
+| `hide()` | 请求关闭面板；受控模式下只发出 `update:open(false)`，由父组件决定是否关闭 |
 
 ## 交互与无障碍
 
