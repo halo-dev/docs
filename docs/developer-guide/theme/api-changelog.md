@@ -5,6 +5,10 @@ description: 按 Halo 版本记录主题开发 API 的新增与变更，涵盖 U
 
 ## 2.28.0
 
+### 内容样式 > 新增 `@halo-dev/content-css` 包
+
+从 Halo 2.28.0 开始，可以在编辑器之外使用 `@halo-dev/content-css` 渲染富文本，统一使用 `.halo-content` 类名和 `--halo-content-*` 设计变量，并提供紧凑排版变体、默认暗色变量和 Console / 用户中心的 `--ui-*` 映射预设。详细文档可查阅：[内容样式](./content-styles.md)。
+
 ### 模板变量新增 `_resourceReference`
 
 自 Halo 2.28.0 起，文章、单页面、分类、标签和作者页面向模板暴露 `_resourceReference` 变量，值为当前页面所代表资源的稳定 `Ref` 标识，可用于识别页面资源并配合本地化插件生成语言切换链接；首页、列表页与错误页不提供该变量。详细说明可查阅[文章模板变量](./template-variables/post.mdx)、[单页面模板变量](./template-variables/page.mdx)、[分类归档](./template-variables/category.mdx)、[标签归档](./template-variables/tag.mdx)和[作者归档](./template-variables/author.mdx)。
