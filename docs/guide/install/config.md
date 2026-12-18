@@ -16,7 +16,7 @@ Halo 支持通过多种方式进行配置，目前 [Docker Compose 部署文档]
 ```yaml {5-10}
 services:
   halo:
-    image: registry.fit2cloud.com/halo/halo-pro:2.27
+    image: registry.fit2cloud.com/halo/halo-pro:2.28
     ...
     command:
       - --spring.r2dbc.url=r2dbc:pool:postgresql://halodb/halo
@@ -246,7 +246,7 @@ version: "3"
 
 services:
   halo:
-    image: registry.fit2cloud.com/halo/halo-pro:2.27
+    image: registry.fit2cloud.com/halo/halo-pro:2.28
     restart: on-failure:3
     stop_grace_period: 120s
     depends_on:
@@ -286,7 +286,7 @@ version: "3"
 
 services:
   halo:
-    image: registry.fit2cloud.com/halo/halo-pro:2.27
+    image: registry.fit2cloud.com/halo/halo-pro:2.28
     restart: on-failure:3
     stop_grace_period: 120s
     depends_on:

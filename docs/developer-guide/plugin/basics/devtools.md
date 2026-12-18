@@ -87,7 +87,7 @@ API 文档：http://localhost:8090/swagger-ui.html
 
 ```groovy
 halo {
-  version = '2.27'
+  version = '2.28'
   superAdminUsername = 'admin'
   superAdminPassword = 'admin'
   port = 8090
@@ -175,7 +175,7 @@ logging:
 
 ```groovy
 halo {
-  version = '2.27'
+  version = '2.28'
 }
 ```
 
