@@ -3,28 +3,79 @@ title: 适配内容本地化
 description: 说明业务插件如何适配 Halo 内容本地化，包括字段声明、公开读取、自定义路由、SEO 与搜索
 ---
 
-自 Halo 2.28.0 起，Core 提供语言上下文、公开读取边界、展示投影入口与稳定资源标识。本地化插件实现 `ResourceLocalizationProvider`，负责字段映射、译文读取、设置投影和地址映射；业务插件负责提供可公开读取的数据与稳定资源身份，并通过展示边界返回当前语言内容。字段声明格式、译文存储、管理界面和前台语言路由均由所使用的本地化插件定义，通常只有本身提供本地化能力的插件才需要实现 `ResourceLocalizationProvider`。
+自 Halo 2.28.0 起，Core 提供语言上下文、公开读取边界、展示投影入口与稳定资源标识。业务插件通过 YAML 清单声明可翻译字段，提供可公开读取的数据与稳定资源身份，并通过展示边界返回当前语言内容。本地化插件实现 `ResourceLocalizationProvider`，负责读取字段声明、存储译文、实现投影以及处理管理界面和前台语言路由。
 
 ## 职责边界
 
-| 能力       | 职责                                                                                               |
-| ---------- | -------------------------------------------------------------------------------------------------- |
-| 字段与数据 | Core 定义 `LocalizableDataSource`；本地化插件定义 Extension 字段协议；业务插件登记字段或实现数据源 |
-| 展示投影   | Core 提供读取边界；本地化插件实现投影；业务插件通过边界读取公开数据                                |
-| 路由与 SEO | Core 提供上下文、链接映射与资源标识；语言入口和标签由相关插件或主题处理                            |
-| 搜索       | Core 定义文档与变体契约；业务插件提供稳定 `resourceRef` 与按需增量刷新                             |
+| 能力       | 职责                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------- |
+| 字段与数据 | Core 提供 `LocalizableDataSource`；业务插件提供 YAML 字段清单或实现数据源；本地化插件读取声明并存储译文 |
+| 展示投影   | Core 提供读取边界；本地化插件实现投影；业务插件通过边界读取公开数据                                     |
+| 路由与 SEO | Core 提供上下文、链接映射与资源标识；语言入口和标签由相关插件或主题处理                                 |
+| 搜索       | Core 定义文档与变体契约；业务插件提供稳定 `resourceRef` 与按需增量刷新                                  |
 
 ## 字段与数据
 
-Core 不内置 Extension 的字段映射模型：可翻译字段的语义、格式、替换或保留策略，以及 HTML 与结构化数据的表示方式，均由本地化插件定义。业务插件应按所选协议登记字段，不要根据字段名推断业务语义，也不要把展示副本写回源数据。Extension 的公开可见性与索引资格遵循本地化插件协议；非 Extension 数据由 `LocalizableDataSource` 负责公开资格与 `indexable()`。
+可翻译字段必须显式声明，不能根据字段名、URL 或值内容推断。业务插件通过 YAML 清单描述资源 GVK、字段位置、类型、格式和策略；清单由本地化插件读取，Core 不解析字段映射。译文或本地化展示副本不得写回源数据。Extension 的公开可见性与索引资格由清单中的 `visibility` 约束；非 Extension 数据还由 `LocalizableDataSource` 负责公开资格与 `indexable()`。
 
 ### Extension 类型
 
-Core 只在公开读取时把已加载的源对象交给 `ResourceLocalizationProvider`，不会自动识别字段。投影结果必须保持输入顺序与数量，不修改源对象，也不在公开读取阶段执行翻译任务。字段声明采用扩展点、配置还是管理流程由本地化插件决定；升级时应检查字段键与资源身份是否兼容。
+先按[自定义模型](../api-reference/server/extension.md)定义并注册 Extension，再在 `src/main/resources/extensions` 中提供资源 YAML。例如：
+
+```yaml title="src/main/resources/extensions/notices.yaml"
+apiVersion: example.com/v1alpha1
+kind: Notice
+metadata:
+  name: welcome
+spec:
+  title: Welcome
+  contentHtml: <p>Welcome</p>
+status:
+  permalink: /notices/welcome
+```
+
+上述 YAML 仅定义资源对象，不能表示哪些字段可翻译。字段清单需放在带指定标签的 `ConfigMap` 中，其 `data` 值里的 `apiVersion` 与 `kind` 必须对应目标 Extension：
+
+```yaml title="src/main/resources/extensions/notice-localization.yaml"
+apiVersion: v1alpha1
+kind: ConfigMap
+metadata:
+  name: example-notice-localization
+  labels:
+    multilingual.halo.run/resource-manifest: "true"
+    plugin.halo.run/plugin-name: notice-plugin
+data:
+  notice.yaml: |
+    apiVersion: example.com/v1alpha1
+    kind: Notice
+    titleField: title
+    permalinkPointer: /status/permalink
+    fields:
+      - key: title
+        pointer: /spec/title
+        type: TEXT
+        label: 标题
+        required: true
+      - key: body
+        pointer: /spec/contentHtml
+        type: TEXT
+        format: HTML
+        label: 正文
+    documents:
+      - htmlField: body
+```
+
+- `multilingual.halo.run/resource-manifest: "true"` 标记字段清单；`plugin.halo.run/plugin-name` 填写所属插件的 `metadata.name`，同一 GVK 只声明一份生效清单。
+- `fields` 中，`key` 是稳定且唯一的语义键，`pointer` 是指向源对象字段的 JSON Pointer，不能彼此重叠。`type` 可选 `TEXT`、`IMAGE`、`LINK`、`NUMBER`、`BOOLEAN`、`OBJECT`、`ARRAY`；文本字段通过 `format` 区分普通文本、`HTML` 和 `RAW_CONTENT`，`policy` 支持 `TRANSLATE`、`REPLACE`、`PRESERVE`。文本默认 `TRANSLATE`，图片和链接默认 `REPLACE`，数字和布尔默认 `PRESERVE`；`RAW_CONTENT` 应显式设置 `policy: REPLACE`。
+- `documents` 通过 `htmlField` 关联已声明的 HTML 字段，可通过 `rawField` 关联可编辑源码；`rawType` 默认 `HTML`，带 `rawField` 时可设为其他受支持格式。
+- `titleField`、`summaryField` 引用 `fields.key`；`permalinkPointer`、`linkPointers`、`revisionPointer`、`updatedAtPointer` 声明 Extension 的公开地址与新鲜度来源，非 Extension 数据改由 `LocalizableDataSource` 对应方法提供。`visibility` 控制公开与索引资格；Extension 默认不公开，需声明 `publiclyVisible`、`publishedLabel` 或 `publicRule`。
+- 对象、数组和动态键值集合分别通过 `properties`、`items`、`fieldCollections` 声明；升级时应检查字段键与资源身份是否兼容。
+
+Core 只在公开读取时把已加载的源对象交给 `ResourceLocalizationProvider`，不会自动识别字段。投影结果必须保持输入顺序与数量，不修改源对象，也不在公开读取阶段执行翻译任务。
 
 ### 非 Extension 类型
 
-自定义数据表或独立模型中的公开数据应实现 `LocalizableDataSource<T>`，并声明 `extensionPointName: localizable-data-source` 的 `ExtensionDefinition`。
+自定义数据表或独立模型中的公开数据应实现 `LocalizableDataSource<T>`，声明 `extensionPointName: localizable-data-source` 的 `ExtensionDefinition`，并提供与 `resourceKind()` 对应 GVK 一致的字段清单，格式同上文。
 
 ```java
 @Component

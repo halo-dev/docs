@@ -59,4 +59,4 @@ spec:
 
 即声明 `ExtensionDefinition` 自定义模型对象时对应的 `extensionPointName` 为 `localizable-data-source`。
 
-展示自定义模型之外的数据时，数据所有者通过 `ResourcePresentationService.presentObjects(sources, refExtractor)` 获取当前语言下的展示副本。字段对接、公开路由和 SEO 接入边界见[适配内容本地化](../../interaction/content-localization.md)。
+展示自定义模型之外的数据时，数据所有者通过 `ResourcePresentationService.presentObjects(sources, refExtractor)` 获取当前语言下的展示副本，并提供与 `resourceKind()` 对应 GVK 一致的 YAML 字段清单。字段清单格式、公开路由和 SEO 接入边界见[适配内容本地化](../../interaction/content-localization.md)。
