@@ -39,9 +39,9 @@ description: 按 Halo 版本查阅插件服务端 API、UI 构建工具、表单
 
 从 Halo 2.28.0 开始，`VTooltipComponent` 和 `v-tooltip` 指令改为基于 Reka UI 的 Tooltip 实现，组件和指令的导出、插槽、方法与事件保持不变。行为变化：`distance` 默认值由 0 改为 5，`autoHide` 默认 `true`；`click`、`pointer`、`touch` 触发方式不再支持，需要点击展开的浮层请改用 `VPopover`，部分旧属性仅保留兼容但不再影响行为。详细文档请参考[文字提示](./api-reference/ui/base-components/tooltip.md)。
 
-### 统一设计变量与语义化样式接口
+### 样式与设计变量 > 新增 `@halo-dev/design-tokens` 包
 
-从 Halo 2.28.0 开始，Console、用户中心、编辑器和插件统一使用 `@halo-dev/design-tokens` 提供的 `--ui-*` 设计变量、语义化工具类和控件尺寸。插件构建时只引用变量名，取值由宿主在运行时注入；样式入口需引入 `@halo-dev/design-tokens/tailwind.css`（使用 UnoCSS 时添加对应 preset），不要引入宿主的 `tokens.css` 和 `base.css`。
+从 Halo 2.28.0 开始，新增 `@halo-dev/design-tokens` 包，为 Console、用户中心、编辑器和插件提供统一的 `--ui-*` 设计变量、语义化工具类和控件尺寸。插件构建时只引用变量名，取值由宿主在运行时注入；样式入口需引入 `@halo-dev/design-tokens/tailwind.css`（使用 UnoCSS 时添加对应 preset），不要引入宿主的 `tokens.css` 和 `base.css`。
 
 行为变化：控件尺寸统一为 `xs`、`sm`、`md`、`lg`、`xl` 五档，`md` 的默认高度由 `36px` 调整为 `32px`，界面密度和部分组件外观会随之变化。`@halo-dev/components` 同时导出 `getContrastRatio(background, foreground)`，用于计算两段十六进制或不透明 OKLCH 颜色之间的 WCAG 对比度。详细说明请参考[样式与设计变量](./basics/ui/styles.md)。
 
