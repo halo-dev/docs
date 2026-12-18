@@ -17,9 +17,9 @@ import { VBadge } from "@halo-dev/components";
 
 ### 计数
 
-`count` 接受数字或字符串。数字超过 `max`（默认 `99`）时显示为 `99+`，完整数值仍保留给读屏软件；计数为 `0` 时默认不显示，设置 `showZero` 后显示。
+`count` 接受数字或字符串。数字超过 `max`（默认 `99`）时显示为 `{max}+`（默认 `99+`），完整数值仍保留给读屏软件；数字 `0` 默认不显示，设置 `showZero` 后显示。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VBadge, VSpace } from "@halo-dev/components";
 </script>
@@ -38,7 +38,7 @@ import { VBadge, VSpace } from "@halo-dev/components";
 
 传入字符串时不按数字截断，原样显示，适合 `New`、`Beta` 这类简短的标记。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VBadge } from "@halo-dev/components";
 </script>
@@ -50,9 +50,9 @@ import { VBadge } from "@halo-dev/components";
 
 ### 叠加在元素上
 
-传入默认插槽时，徽标绝对定位在被包裹元素的右上角，适合放在头像、按钮或图标上。叠加场景通常同时设置 `ring`，用一圈与页面背景同色的描边把徽标和下面的元素分开。
+传入默认插槽时，徽标绝对定位在被包裹元素的右上角，适合放在头像、按钮或图标上。叠加场景通常同时设置 `ring`，用一圈与表面背景同色（`--ui-color-surface`）的描边把徽标和下面的元素分开。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VAvatar, VBadge } from "@halo-dev/components";
 </script>
@@ -68,7 +68,7 @@ import { VAvatar, VBadge } from "@halo-dev/components";
 
 设置 `dot` 后只渲染一个圆点，不再显示数字；与 `#content` 同时使用时忽略 `dot`。圆点颜色由 `color` 决定。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VAvatar, VBadge, VSpace } from "@halo-dev/components";
 </script>
@@ -89,7 +89,7 @@ import { VAvatar, VBadge, VSpace } from "@halo-dev/components";
 
 通过 `#content` 插槽放置图标或其他内容，图标尺寸随 `size` 缩放。此时 `count` 和 `dot` 都不再生效。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { IconTimerLine, VAvatar, VBadge } from "@halo-dev/components";
 </script>
@@ -108,7 +108,7 @@ import { IconTimerLine, VAvatar, VBadge } from "@halo-dev/components";
 
 `color` 使用语义色。`variant` 决定填充方式：`solid` 为实心背景，`soft` 为浅色背景（默认），`outline` 只显示描边和同色文字。`size` 支持 `xs`、`sm`（默认）和 `md`，圆点的直径与图标尺寸随之变化。
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VBadge, VSpace } from "@halo-dev/components";
 </script>
@@ -139,18 +139,18 @@ import { VBadge, VSpace } from "@halo-dev/components";
 
 ## Props
 
-| 属性       | 类型                                                                     | 默认值      | 说明                                   |
-| ---------- | ------------------------------------------------------------------------ | ----------- | -------------------------------------- |
-| `color`    | `"primary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"` | `"neutral"` | 语义色                                 |
-| `variant`  | `"solid" \| "soft" \| "outline"`                                         | `"soft"`    | 实心背景、浅色背景或描边               |
-| `size`     | `"xs" \| "sm" \| "md"`                                                   | `"sm"`      | 尺寸                                   |
-| `count`    | `number \| string`                                                       | `undefined` | 计数或短文本                           |
-| `max`      | `number`                                                                 | `99`        | 数字上限，超出时显示为 `99+`           |
-| `showZero` | `boolean`                                                                | `false`     | 计数为 0 时是否显示                    |
-| `dot`      | `boolean`                                                                | `false`     | 是否只显示圆点，忽略 `count`           |
-| `rounded`  | `boolean`                                                                | `false`     | 是否显示为胶囊形                       |
-| `ring`     | `boolean`                                                                | `false`     | 是否在徽标外增加一圈与背景同色的描边   |
-| `label`    | `string`                                                                 | `undefined` | 无障碍名称，圆点和图标徽标建议始终提供 |
+| 属性       | 类型                                                                     | 默认值      | 说明                                     |
+| ---------- | ------------------------------------------------------------------------ | ----------- | ---------------------------------------- |
+| `color`    | `"primary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"` | `"neutral"` | 语义色                                   |
+| `variant`  | `"solid" \| "soft" \| "outline"`                                         | `"soft"`    | 实心背景、浅色背景或描边                 |
+| `size`     | `"xs" \| "sm" \| "md"`                                                   | `"sm"`      | 尺寸                                     |
+| `count`    | `number \| string`                                                       | `undefined` | 计数或短文本                             |
+| `max`      | `number`                                                                 | `99`        | 数字上限，超出时显示为 `{max}+`          |
+| `showZero` | `boolean`                                                                | `false`     | 计数为 0 时是否显示                      |
+| `dot`      | `boolean`                                                                | `false`     | 是否只显示圆点，忽略 `count`             |
+| `rounded`  | `boolean`                                                                | `false`     | 是否显示为胶囊形                         |
+| `ring`     | `boolean`                                                                | `false`     | 是否在徽标外增加一圈与表面背景同色的描边 |
+| `label`    | `string`                                                                 | `undefined` | 无障碍名称，圆点和图标徽标建议始终提供   |
 
 ## Slots
 

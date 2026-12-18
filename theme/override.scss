@@ -436,3 +436,20 @@
     display: none;
   }
 }
+
+.rspress-doc .rp-preview--iframe-follow {
+  flex-direction: column;
+
+  .rp-preview--iframe-follow__resizer {
+    display: none;
+  }
+
+  .rp-preview--iframe-follow__device {
+    min-height: 420px;
+    border-top: 1px solid var(--rp-container-details-border);
+  }
+
+  .rp-preview--iframe-follow__device iframe {
+    min-height: 420px;
+  }
+}

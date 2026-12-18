@@ -40,7 +40,7 @@ function save(close: () => void) {
     <template #content="{ close }">
       <div class="w-64 space-y-3 p-3">
         <label
-          class="block text-sm font-medium text-gray-900"
+          class="block text-sm font-medium text-foreground"
           for="popover-name"
         >
           显示名称
@@ -48,12 +48,12 @@ function save(close: () => void) {
         <input
           id="popover-name"
           v-model="name"
-          class="block h-9 w-full rounded-md border border-gray-300 px-3 text-sm text-gray-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          class="block h-9 w-full rounded-md border border-input border-solid px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           type="text"
         />
         <div class="flex justify-end gap-2">
-          <VButton type="secondary" @click="close">取消</VButton>
-          <VButton type="primary" @click="save(close)">保存</VButton>
+          <VButton color="neutral" @click="close">取消</VButton>
+          <VButton color="primary" @click="save(close)">保存</VButton>
         </div>
       </div>
     </template>
@@ -77,7 +77,7 @@ const open = ref(false);
   <VPopover v-model:open="open">
     <VButton>{{ open ? "收起设置" : "打开设置" }}</VButton>
     <template #content>
-      <div class="w-56 p-3 text-sm text-gray-600">
+      <div class="w-56 p-3 text-sm text-foreground-secondary">
         面板内容由外部的 <code>open</code> 控制。
       </div>
     </template>
@@ -103,7 +103,9 @@ import { VButton, VPopover } from "@halo-dev/components";
     <VPopover match-trigger-width>
       <VButton block>选择选项</VButton>
       <template #content>
-        <div class="p-2 text-sm text-gray-600">面板宽度与触发器一致。</div>
+        <div class="p-2 text-sm text-foreground-secondary">
+          面板宽度与触发器一致。
+        </div>
       </template>
     </VPopover>
   </div>
@@ -112,7 +114,7 @@ import { VButton, VPopover } from "@halo-dev/components";
 
 ### 调整面板内边距
 
-面板默认带有 `1.5` 的内边距。需要让内容贴边时，可以通过 `contentClass` 覆盖默认样式。
+面板默认带有 `p-1.5`（`0.375rem`，即 6px）的内边距。需要让内容贴边时，可以通过 `contentClass` 覆盖默认样式。
 
 ```vue preview
 <script lang="ts" setup>
@@ -123,7 +125,7 @@ import { VButton, VPopover } from "@halo-dev/components";
   <VPopover content-class="!p-0">
     <VButton>查看详情</VButton>
     <template #content>
-      <div class="w-56 p-3 text-sm text-gray-600">
+      <div class="w-56 p-3 text-sm text-foreground-secondary">
         这段内容使用自己的内边距，面板本身不再留白。
       </div>
     </template>

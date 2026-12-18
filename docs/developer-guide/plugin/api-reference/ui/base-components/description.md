@@ -23,7 +23,7 @@ import { VDescription, VDescriptionItem } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-base border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded-base border border-border bg-surface">
     <VDescription>
       <VDescriptionItem label="名称" content="Halo" />
       <VDescriptionItem label="版本" content="2.27.0" />
@@ -43,10 +43,10 @@ import { VDescription, VDescriptionItem, VTag } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-base border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded-base border border-border bg-surface">
     <VDescription>
       <VDescriptionItem label="插件状态">
-        <VTag theme="primary">已启用</VTag>
+        <VTag color="primary">已启用</VTag>
       </VDescriptionItem>
       <VDescriptionItem label="开发者">
         <a class="text-primary" href="https://www.halo.run" target="_blank">
@@ -109,7 +109,7 @@ import { VDescription, VDescriptionItem } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-base border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded-base border border-border bg-surface">
     <VDescription layout="vertical">
       <VDescriptionItem label="插件名称" content="plugin-comment-widget" />
       <VDescriptionItem label="说明">
@@ -128,7 +128,7 @@ import { VDescription, VDescriptionItem } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-base border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded-base border border-border bg-surface">
     <VDescription layout="inline">
       <VDescriptionItem label="版本" content="2.28.0" />
       <VDescriptionItem label="作者" content="Halo" />
@@ -189,7 +189,7 @@ import { VButton, VDescription, VDescriptionItem } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-base border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded-base border border-border bg-surface">
     <VDescription title="站点信息">
       <template #extra>
         <VButton size="sm">编辑</VButton>
@@ -211,7 +211,7 @@ import { VDescription, VDescriptionItem } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-base border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded-base border border-border bg-surface">
     <VDescription :label-width="140" bordered>
       <VDescriptionItem label="插件名称" content="plugin-comment-widget" />
       <VDescriptionItem label="开发者" content="Halo 团队" />
@@ -233,7 +233,7 @@ import { VDescription, VDescriptionItem } from "@halo-dev/components";
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-base border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded-base border border-border bg-surface">
     <VDescription empty-text="未设置">
       <VDescriptionItem label="别名" content="" />
       <VDescriptionItem label="描述" :content="undefined" />
@@ -245,7 +245,7 @@ import { VDescription, VDescriptionItem } from "@halo-dev/components";
 
 ### 关闭分隔线与悬停背景
 
-单列布局默认在描述项之间显示分隔线，`divider` 设为 `false` 可以关闭。`hover` 控制鼠标悬停时的浅色背景，`bordered` 为 `true` 时不再显示悬停背景。
+默认在描述项之间显示分隔线（单列使用容器分隔线，多列使用网格项分隔线），`bordered` 为 `true` 或 `divider` 设为 `false` 时不再显示。`hover` 控制鼠标悬停时的浅色背景，`bordered` 为 `true` 时不生效。
 
 ```vue preview
 <script lang="ts" setup>

@@ -25,7 +25,7 @@ import { VSpace, VStatusDot } from "@halo-dev/components";
 </script>
 
 <template>
-  <VSpace>
+  <VSpace wrap>
     <VStatusDot color="neutral" text="未知" />
     <VStatusDot color="primary" text="已发布" />
     <VStatusDot color="success" text="运行中" />
@@ -94,7 +94,7 @@ import { VSpace, VStatusDot } from "@halo-dev/components";
 
 ### 没有可见文字时的说明
 
-当圆点旁不显示文字（例如放在列表项的标题后面）时，用 `label` 提供说明。`label` 同时是无障碍名称和悬停提示，屏幕阅读器和键盘用户都能获知它表示的状态：
+当圆点旁不显示文字（例如放在列表项的标题后面）时，用 `label` 提供说明。`label` 会作为无障碍名称供屏幕阅读器朗读，并作为鼠标悬停提示显示；由于圆点本身不可聚焦，键盘用户需要通过页面中的可见文字或其他可聚焦控件获知状态：
 
 ```vue preview
 <script lang="ts" setup>
@@ -121,7 +121,7 @@ import { VStatusDot } from "@halo-dev/components";
 <template>
   <VStatusDot color="warning">
     <template #text>
-      <span class="text-xs text-orange-500">磁盘空间不足</span>
+      <span class="text-xs text-warning-strong">磁盘空间不足</span>
     </template>
   </VStatusDot>
 </template>
@@ -129,16 +129,16 @@ import { VStatusDot } from "@halo-dev/components";
 
 ## Props
 
-| 属性          | 类型                                                                     | 默认值      | 说明                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `color`       | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info"` | `"success"` | 语义颜色，决定圆点颜色，从 2.28.0 开始支持；同时传入时优先于 `state`。旧的 `default` 和 `error` 仍兼容，但会输出废弃警告 |
-| `customColor` | `string`                                                                 | `undefined` | 自定义 CSS 颜色，覆盖 `color` 和 `state` 对应的颜色，从 2.28.0 开始支持                                                  |
-| `animate`     | `boolean`                                                                | `false`     | 是否显示呼吸动画                                                                                                         |
-| `text`        | `string`                                                                 | `undefined` | 圆点旁的状态文字                                                                                                         |
-| `size`        | `"sm" \| "md"`                                                           | `"md"`      | 圆点尺寸，从 2.28.0 开始支持                                                                                             |
-| `label`       | `string`                                                                 | `undefined` | 无障碍名称，同时作为悬停提示；没有可见文字时才输出到 DOM，从 2.28.0 开始支持                                             |
-| `title`       | `string`                                                                 | `undefined` | 浏览器原生 `title` 属性，用于需要原生提示的场景，从 2.28.0 开始支持                                                      |
-| `state`       | `"default" \| "success" \| "warning" \| "error"`                         | `undefined` | 已废弃，请使用 `color`；计划在 2.31 移除，开发模式下使用会输出警告。`default` 映射为 `neutral`，`error` 映射为 `danger`  |
+| 属性          | 类型                                                                                             | 默认值      | 说明                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`       | `"primary" \| "neutral" \| "danger" \| "success" \| "warning" \| "info" \| "default" \| "error"` | `"success"` | 语义颜色，决定圆点颜色，从 2.28.0 开始支持；同时传入时优先于 `state`。兼容值 `default` 和 `error` 分别映射为 `neutral` 和 `danger`，并输出废弃警告 |
+| `customColor` | `string`                                                                                         | `undefined` | 自定义 CSS 颜色，覆盖 `color` 和 `state` 对应的颜色，从 2.28.0 开始支持                                                                            |
+| `animate`     | `boolean`                                                                                        | `false`     | 是否显示呼吸动画                                                                                                                                   |
+| `text`        | `string`                                                                                         | `undefined` | 圆点旁的状态文字                                                                                                                                   |
+| `size`        | `"sm" \| "md"`                                                                                   | `"md"`      | 圆点尺寸，从 2.28.0 开始支持                                                                                                                       |
+| `label`       | `string`                                                                                         | `undefined` | 无障碍名称，同时作为悬停提示；没有可见文字时才输出到 DOM，从 2.28.0 开始支持                                                                       |
+| `title`       | `string`                                                                                         | `undefined` | 浏览器原生 `title` 属性，用于需要原生提示的场景，从 2.28.0 开始支持                                                                                |
+| `state`       | `"default" \| "success" \| "warning" \| "error"`                                                 | `undefined` | 已废弃，请使用 `color`；计划在 2.31 移除，开发模式下使用会输出警告。`default` 映射为 `neutral`，`error` 映射为 `danger`                            |
 
 ## Slots
 

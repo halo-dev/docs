@@ -32,7 +32,7 @@ function openDialog() {
 </script>
 
 <template>
-  <VButton type="primary" @click="openDialog">打开对话框</VButton>
+  <VButton color="primary" @click="openDialog">打开对话框</VButton>
 </template>
 ```
 
@@ -61,7 +61,7 @@ function openDialog() {
 </script>
 
 <template>
-  <VButton type="danger" @click="openDialog">删除</VButton>
+  <VButton color="danger" @click="openDialog">删除</VButton>
 </template>
 ```
 
@@ -87,7 +87,7 @@ function openDialog() {
 </script>
 
 <template>
-  <VButton type="primary" @click="openDialog">发布</VButton>
+  <VButton color="primary" @click="openDialog">发布</VButton>
 </template>
 ```
 
@@ -147,7 +147,7 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开对话框</VButton>
+  <VButton color="primary" @click="visible = true">打开对话框</VButton>
   <VDialog
     v-model:visible="visible"
     type="warning"
@@ -169,23 +169,24 @@ const visible = ref(false);
 
 `Dialog(props)` 以及 `Dialog.info`、`Dialog.success`、`Dialog.warning`、`Dialog.error` 接受以下参数：
 
-| 属性            | 类型                                                | 默认值      | 说明                                                               |
-| --------------- | --------------------------------------------------- | ----------- | ------------------------------------------------------------------ |
-| `title`         | `string`                                            | `undefined` | 标题，未设置时使用组件库内置文案                                   |
-| `description`   | `string`                                            | `""`        | 描述内容                                                           |
-| `confirmText`   | `string`                                            | `undefined` | 确认按钮文字，未设置时使用组件库内置文案                           |
-| `confirmType`   | `"default" \| "primary" \| "secondary" \| "danger"` | `"primary"` | 确认按钮类型                                                       |
-| `cancelText`    | `string`                                            | `undefined` | 取消按钮文字，未设置时使用组件库内置文案                           |
-| `showCancel`    | `boolean`                                           | `true`      | 是否显示取消按钮                                                   |
-| `uniqueId`      | `string`                                            | `undefined` | 唯一标识，用于避免重复弹出                                         |
-| `size`          | `"sm" \| "md" \| "lg"`                              | `"md"`      | 尺寸，内容区最大宽度分别为 400、450、600 像素                      |
-| `width`         | `number`                                            | `undefined` | 自定义宽度（像素），优先于 `size`                                  |
-| `icon`          | `Component`                                         | `undefined` | 自定义图标，`icon` 插槽存在时以插槽为准                            |
-| `showClose`     | `boolean`                                           | `true`      | 是否显示右上角关闭按钮                                             |
-| `closeOnEsc`    | `boolean`                                           | `true`      | 是否允许按 Esc 关闭                                                |
-| `layerClosable` | `boolean`                                           | `false`     | 是否允许点击遮罩关闭                                               |
-| `onConfirm`     | `() => void \| Promise<void>`                       | `undefined` | 点击确认时调用，返回 Promise 时确认按钮会显示加载状态              |
-| `onCancel`      | `() => void`                                        | `undefined` | 取消、关闭按钮、遮罩或 Esc 关闭时调用，程序调用 `close()` 时不触发 |
+| 属性            | 类型                                                | 默认值      | 说明                                                                          |
+| --------------- | --------------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
+| `type`          | `"success" \| "info" \| "warning" \| "error"`       | `"info"`    | 对话框类型，仅直接调用 `Dialog(props)` 时生效，`Dialog.info` 等方法会自动设置 |
+| `title`         | `string`                                            | `undefined` | 标题，未设置时使用组件库内置文案                                              |
+| `description`   | `string`                                            | `""`        | 描述内容                                                                      |
+| `confirmText`   | `string`                                            | `undefined` | 确认按钮文字，未设置时使用组件库内置文案                                      |
+| `confirmType`   | `"default" \| "primary" \| "secondary" \| "danger"` | `"primary"` | 确认按钮类型                                                                  |
+| `cancelText`    | `string`                                            | `undefined` | 取消按钮文字，未设置时使用组件库内置文案                                      |
+| `showCancel`    | `boolean`                                           | `true`      | 是否显示取消按钮                                                              |
+| `uniqueId`      | `string`                                            | `undefined` | 唯一标识，用于避免重复弹出                                                    |
+| `size`          | `"sm" \| "md" \| "lg"`                              | `"md"`      | 尺寸，内容区最大宽度分别为 400、450、600 像素                                 |
+| `width`         | `number`                                            | `undefined` | 自定义宽度（像素），优先于 `size`                                             |
+| `icon`          | `Component`                                         | `undefined` | 自定义图标，`icon` 插槽存在时以插槽为准                                       |
+| `showClose`     | `boolean`                                           | `true`      | 是否显示右上角关闭按钮                                                        |
+| `closeOnEsc`    | `boolean`                                           | `true`      | 是否允许按 Esc 关闭                                                           |
+| `layerClosable` | `boolean`                                           | `false`     | 是否允许点击遮罩关闭                                                          |
+| `onConfirm`     | `() => void \| Promise<void>`                       | `undefined` | 点击确认时调用，返回 Promise 时确认按钮会显示加载状态                         |
+| `onCancel`      | `() => void`                                        | `undefined` | 取消、关闭按钮、遮罩或 Esc 关闭时调用，程序调用 `close()` 时不触发            |
 
 ## VDialog Props
 
@@ -200,7 +201,6 @@ const visible = ref(false);
 | `confirmType`    | `"default" \| "primary" \| "secondary" \| "danger"` | `"primary"` | 确认按钮类型                                                                                 |
 | `cancelText`     | `string`                                            | `undefined` | 取消按钮文字，未设置时使用组件库内置文案                                                     |
 | `showCancel`     | `boolean`                                           | `true`      | 是否显示取消按钮                                                                             |
-| `uniqueId`       | `string`                                            | `undefined` | 唯一标识                                                                                     |
 | `size`           | `"sm" \| "md" \| "lg"`                              | `"md"`      | 尺寸，内容区最大宽度分别为 400、450、600 像素                                                |
 | `width`          | `number`                                            | `undefined` | 自定义宽度（像素），优先于 `size`                                                            |
 | `icon`           | `Component`                                         | `undefined` | 自定义图标，`icon` 插槽存在时以插槽为准                                                      |
@@ -209,6 +209,8 @@ const visible = ref(false);
 | `layerClosable`  | `boolean`                                           | `false`     | 是否允许点击遮罩关闭                                                                         |
 | `onConfirm`      | `() => void \| Promise<void>`                       | `undefined` | 点击确认时调用，返回 Promise 时确认按钮会显示加载状态                                        |
 | `onCancel`       | `() => void`                                        | `undefined` | 取消、关闭按钮、遮罩或 Esc 关闭时调用                                                        |
+
+`uniqueId` 只用于函数式 `Dialog()` API 的去重，`VDialog` 组件本身不读取该属性。
 
 ## 插槽
 
@@ -230,13 +232,13 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开对话框</VButton>
+  <VButton color="primary" @click="visible = true">打开对话框</VButton>
   <VDialog v-model:visible="visible" title="删除文章" size="lg">
     <template #description>
       删除后文章将进入回收站，你可以在回收站中恢复。
     </template>
     <template #footer>
-      <VButton type="danger" @click="visible = false">删除</VButton>
+      <VButton color="danger" @click="visible = false">删除</VButton>
       <VButton @click="visible = false">取消</VButton>
     </template>
   </VDialog>

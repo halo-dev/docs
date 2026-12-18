@@ -59,7 +59,7 @@ function handleChange(value: { page: number; size: number }) {
       :size-options="[10, 20, 50]"
       @change="handleChange"
     />
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-foreground-muted">
       当前第 {{ current.page }} 页，每页 {{ current.size }} 条
     </p>
   </div>
@@ -102,6 +102,8 @@ const size = ref(10);
 | `pageLabel`   | `string`   | `undefined` | 页码选择框后的文字，未设置时使用组件库内置文案     |
 | `sizeLabel`   | `string`   | `undefined` | 每页条数选择框后的文字，未设置时使用组件库内置文案 |
 | `totalLabel`  | `string`   | `undefined` | 自定义总条数文字，未设置时使用组件库内置文案       |
+| `prevLabel`   | `string`   | `undefined` | 上一页按钮的无障碍名称，未设置时使用组件库内置文案 |
+| `nextLabel`   | `string`   | `undefined` | 下一页按钮的无障碍名称，未设置时使用组件库内置文案 |
 
 ## Emits
 

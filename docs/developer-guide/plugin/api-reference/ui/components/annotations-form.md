@@ -11,6 +11,7 @@ description: 使用 AnnotationsForm 根据自定义模型的 group 和 kind 自�
 
 ```vue
 <script lang="ts" setup>
+import { VButton } from "@halo-dev/components";
 import { ref } from "vue";
 
 const annotationsFormRef = ref();
@@ -49,8 +50,9 @@ async function handleSubmit() {
 
 ## Props
 
-| 属性名  | 类型                                         | 默认值                                       | 描述                 |
-| ------- | -------------------------------------------- | -------------------------------------------- | -------------------- |
-| `group` | string                                       | 无，必填                                     | 定义组件所属的分组。 |
-| `kind`  | string                                       | 无，必填                                     | 定义组件的种类。     |
-| `value` | \{ [key: string]: string; \} \| null \| null | 可选，包含键值对的对象或空值，用于存储数据。 |
+| 属性名     | 类型                                | 默认值      | 描述                                                                       |
+| ---------- | ----------------------------------- | ----------- | -------------------------------------------------------------------------- |
+| `group`    | string                              | 无，必填    | 定义组件所属的分组。                                                       |
+| `kind`     | string                              | 无，必填    | 定义组件的种类。                                                           |
+| `value`    | `{ [key: string]: string } \| null` | `null`      | 可选，已有注解的键值对；不传时使用空对象。                                 |
+| `formData` | `unknown`                           | `undefined` | 可选，传给注解表单 schema 的上下文数据（作为 `FormKitSchema` 的 `data`）。 |

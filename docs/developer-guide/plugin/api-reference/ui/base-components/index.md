@@ -9,20 +9,24 @@ overview: true
 ## 安装
 
 ```bash
-pnpm install @halo-dev/components
+pnpm add @halo-dev/components
 ```
+
+`@halo-dev/components` 依赖 `vue` 和 `vue-router`。使用 `@halo-dev/ui-plugin-bundler-kit` 构建插件时，它由 Halo 宿主提供，不需要把第二份打包进插件。
 
 在 Vue 组件中按需引入：
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import { VButton } from "@halo-dev/components";
 </script>
 
 <template>
-  <VButton type="primary">Hello</VButton>
+  <VButton color="primary">Hello</VButton>
 </template>
 ```
+
+在 Halo 和插件中，组件样式与设计变量由宿主提供。脱离宿主的独立应用或预览页面需要引入 `@halo-dev/components/dist/style.css`，安装 `@halo-dev/design-tokens` 并导入 `tokens.css`、`tailwind.css` 和 `base.css`，同时在根元素设置 `data-theme="light"` 或 `data-theme="dark"`，详见[插件界面样式](../../../basics/ui/styles.md)。
 
 :::warning 适用范围
 此组件库只适用于 Halo 和 Halo 插件，不建议作为通用组件库使用。

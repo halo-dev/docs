@@ -25,7 +25,7 @@ import { IconDeleteBin, VButton, vTooltip } from "@halo-dev/components";
 <template>
   <VButton
     v-tooltip="'删除这条记录'"
-    type="danger"
+    color="danger"
     shape="circle"
     aria-label="删除"
   >
@@ -82,19 +82,25 @@ import { VButton, VSpace, VTooltipComponent } from "@halo-dev/components";
 
 `VTooltipComponent` 的常用属性如下：
 
-| 属性        | 类型                                     | 默认值                   | 说明                                                                                     |
-| ----------- | ---------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------- |
-| `placement` | `string`                                 | `"top"`                  | 提示位置，支持 `top`、`bottom`、`left`、`right` 及其 `-start`、`-end`                    |
-| `distance`  | `number`                                 | `5`                      | 提示与元素的间距                                                                         |
-| `skidding`  | `number`                                 | `0`                      | 沿对齐轴方向的偏移                                                                       |
-| `delay`     | `number \| { show, hide }`               | `{ show: 200, hide: 0 }` | 显示延迟，单位为毫秒；`hide` 仅为兼容保留，移出触发元素时立即关闭                        |
-| `disabled`  | `boolean`                                | `false`                  | 是否禁用提示                                                                             |
-| `shown`     | `boolean`                                | `false`                  | 是否显示提示，支持 `v-model:shown`                                                       |
-| `triggers`  | `string[]`                               | `["hover", "focus"]`     | 触发方式，仅支持 `hover`、`focus` 和空数组；传入其他值时的行为见下方说明                 |
-| `autoHide`  | `boolean \| ((event: Event) => boolean)` | `true`                   | 点击提示外部时是否关闭；函数参数为原始指针事件，返回 `false` 时保持打开；按 Esc 始终关闭 |
-| `arrow`     | `boolean`                                | `true`                   | 是否显示箭头                                                                             |
+| 属性          | 类型                                            | 默认值                   | 说明                                                                                                       |
+| ------------- | ----------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `theme`       | `string`                                        | `undefined`              | 提示主题；设为 `dropdown` 时允许悬停在提示内容上，默认显示延迟为 `0`                                       |
+| `placement`   | `string`                                        | `"top"`                  | 提示位置，支持 `top`、`bottom`、`left`、`right` 及其 `-start`、`-end`                                      |
+| `distance`    | `number`                                        | `5`                      | 提示与元素的间距                                                                                           |
+| `skidding`    | `number`                                        | `0`                      | 沿对齐轴方向的偏移                                                                                         |
+| `delay`       | `number \| { show, hide }`                      | `{ show: 200, hide: 0 }` | 显示延迟，单位为毫秒；`theme="dropdown"` 时 `show` 默认为 `0`，`hide` 仅为兼容保留，移出触发元素时立即关闭 |
+| `disabled`    | `boolean`                                       | `false`                  | 是否禁用提示                                                                                               |
+| `shown`       | `boolean`                                       | `undefined`              | 是否显示提示；传入（包括显式传入 `false`）时为受控模式，支持 `v-model:shown`                               |
+| `triggers`    | `string[]`                                      | `undefined`              | 触发方式，未传或包含 `hover`/`focus` 时响应悬停和聚焦；空数组或其他取值的行为见下方说明                    |
+| `autoHide`    | `boolean \| ((event: Event) => boolean)`        | `true`                   | 点击提示外部时是否关闭；函数参数为原始指针事件，返回 `false` 时保持打开；按 Esc 始终关闭                   |
+| `popperClass` | `string \| string[] \| Record<string, boolean>` | `undefined`              | 追加到弹出层的 class                                                                                       |
+| `container`   | `string \| HTMLElement`                         | `undefined`              | 弹出层的 Teleport 目标，省略时挂载到 `body`                                                                |
+| `boundary`    | `Element \| Element[]`                          | `undefined`              | 碰撞检测边界                                                                                               |
+| `ariaId`      | `string`                                        | `undefined`              | 提示内容元素的 id                                                                                          |
+| `strategy`    | `"absolute" \| "fixed"`                         | `undefined`              | 弹出层的定位策略                                                                                           |
+| `arrow`       | `boolean`                                       | `true`                   | 是否显示箭头                                                                                               |
 
-`VTooltipComponent` 只在悬停和键盘聚焦时自动打开。`triggers` 传 `hover`、`focus` 或二者组合时按该方式触发，传空数组时只通过 `show()`、`hide()` 等编程方式控制；传 `click`、`pointer`、`touch` 时，这些取值不生效且组件不再自动响应悬停或聚焦，并在开发环境输出警告，此时仍可调用 `show()`/`hide()`。需要点击打开或自定义触发事件的浮层请改用 [VPopover](./popover.md)，纯文字提示可使用 `v-tooltip`。
+`VTooltipComponent` 由 Reka UI 驱动，响应悬停和键盘聚焦。未传 `triggers` 或传入包含 `hover`、`focus` 的数组时，悬停和聚焦都会打开提示（即使只写了其中一个）；传入空数组时关闭原生触发，只能通过 `show()`、`hide()`、`shown` 等编程方式控制；传入 `click`、`pointer`、`touch` 等不含 `hover`/`focus` 的值时，组件同样不再响应悬停和聚焦，并在开发环境输出警告，此时仍可调用 `show()`/`hide()`。需要点击打开或自定义触发事件的浮层请改用 [VPopover](./popover.md)，纯文字提示可使用 `v-tooltip`。
 
 `showTriggers`、`hideTriggers`、`popperTriggers`、`handleResize`、`instantMove`、`eagerMount`、`disposeTimeout` 仅为兼容旧代码保留，不再影响行为，传入时在开发环境输出废弃警告。可悬停的提示内容可以使用 `theme="dropdown"`，交互式浮层请使用 [VPopover](./popover.md)。
 
@@ -106,13 +112,16 @@ import { VButton, VSpace, VTooltipComponent } from "@halo-dev/components";
 
 `triggers` 支持 `hover`、`focus`、`click`、`touch`、`pointer`，未指定时默认为 `hover`、`focus`、`touch`；`theme` 为 `dropdown` 时默认只使用 `click`。当同一个事件同时用于显示和隐藏提示时（例如 `triggers: ["click"]` 或 `dropdown` 主题），重复触发会在显示和隐藏之间切换，再次点击即可关闭。
 
-```vue
+```vue preview
 <script lang="ts" setup>
-import { IconDeleteBin } from "@halo-dev/components";
+import { IconDeleteBin, vTooltip } from "@halo-dev/components";
 </script>
 
 <template>
-  <IconDeleteBin v-tooltip="{ content: '删除此文档', placement: 'bottom' }" />
+  <IconDeleteBin
+    v-tooltip="{ content: '删除此文档', placement: 'bottom' }"
+    class="text-xl text-foreground-secondary"
+  />
 </template>
 ```
 

@@ -1,14 +1,14 @@
 [
   "uppy-upload",
+  "attachment-selector-modal",
+  "attachment-file-type-icon",
   "filter-dropdown",
   "filter-clean-button",
   "annotations-form",
-  "attachment-file-type-icon",
-  "attachment-selector-modal",
-  "has-permission",
   "search-input",
-  "plugin-detail-modal",
   "v-codemirror",
+  "has-permission",
+  "v-permission",
   "v-tooltip",
-  "v-permission"
+  "plugin-detail-modal"
 ]

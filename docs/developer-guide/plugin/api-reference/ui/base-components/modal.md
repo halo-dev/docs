@@ -29,12 +29,12 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开弹窗</VButton>
+  <VButton color="primary" @click="visible = true">打开弹窗</VButton>
 
   <VModal v-if="visible" ref="modal" title="编辑文章" @close="visible = false">
     这里是弹窗内容。
     <template #footer>
-      <VButton type="primary" @click="modal?.close()">关闭</VButton>
+      <VButton color="primary" @click="modal?.close()">关闭</VButton>
     </template>
   </VModal>
 </template>
@@ -52,13 +52,13 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开弹窗</VButton>
+  <VButton color="primary" @click="visible = true">打开弹窗</VButton>
 
   <VModal v-if="visible" ref="modal" title="发布文章" @close="visible = false">
     文章发布后将对所有访客可见。
     <template #footer>
       <VSpace>
-        <VButton type="primary" @click="modal?.close()">确认发布</VButton>
+        <VButton color="primary" @click="modal?.close()">确认发布</VButton>
         <VButton @click="modal?.close()">取消</VButton>
       </VSpace>
     </template>
@@ -84,7 +84,7 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开弹窗</VButton>
+  <VButton color="primary" @click="visible = true">打开弹窗</VButton>
 
   <VModal v-if="visible" title="浏览图片" @close="visible = false">
     这里可以放置上一张、下一张等头部操作。
@@ -149,7 +149,7 @@ const visible = ref(false);
 
 ### 自定义尺寸
 
-`width` 设置最大宽度，`height` 设置内容高度。两者都接受数字或 CSS 长度：数字按像素处理，字符串按原样应用，因此可以写 `calc(100vh - 12rem)`、`min(720px, 100%)` 这类表达式。`fullscreen` 为 `true` 时这两个属性会被忽略。
+`width` 设置最大宽度，`height` 设置弹窗高度。两者都接受数字或 CSS 长度：数字按像素处理，字符串按原样应用，因此可以写 `calc(100vh - 12rem)`、`min(720px, 100%)` 这类表达式。`fullscreen` 为 `true` 时这两个属性会被忽略。
 
 ```vue preview
 <script lang="ts" setup>
@@ -160,7 +160,7 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开宽弹窗</VButton>
+  <VButton color="primary" @click="visible = true">打开宽弹窗</VButton>
 
   <VModal
     v-if="visible"
@@ -187,7 +187,7 @@ const visible = ref(false);
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开弹窗</VButton>
+  <VButton color="primary" @click="visible = true">打开弹窗</VButton>
 
   <VModal
     v-if="visible"
@@ -199,7 +199,7 @@ const visible = ref(false);
     关闭按钮和 Esc 都已关闭，只能使用底部操作离开。
     <template #footer>
       <VSpace>
-        <VButton type="primary" @click="visible = false">我知道了</VButton>
+        <VButton color="primary" @click="visible = false">我知道了</VButton>
       </VSpace>
     </template>
   </VModal>
@@ -208,7 +208,7 @@ const visible = ref(false);
 
 ### 无标题弹窗
 
-没有 `title` 且没有 `header` 插槽时，弹窗需要 `ariaLabel` 提供无障碍名称，否则屏幕阅读器只会读到组件库的默认名称，例如图片浏览这类头部完全自定义的弹窗。
+没有 `title` 且没有 `header` 插槽时，弹窗需要通过 `ariaLabel` 属性或 `aria-label` 属性提供无障碍名称，否则屏幕阅读器只会读到组件库的默认名称，例如图片浏览这类头部完全自定义的弹窗。
 
 ```vue preview
 <script lang="ts" setup>
@@ -263,7 +263,7 @@ function beforeClose() {
 </script>
 
 <template>
-  <VButton type="primary" @click="visible = true">打开弹窗</VButton>
+  <VButton color="primary" @click="visible = true">打开弹窗</VButton>
 
   <VModal
     v-if="visible"
@@ -273,7 +273,7 @@ function beforeClose() {
   >
     <input
       v-model="content"
-      class="block h-9 w-full rounded-md border border-gray-300 px-3 text-sm text-gray-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+      class="block h-9 w-full rounded-md border border-input border-solid px-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       placeholder="填写一些内容后再关闭"
       type="text"
     />
@@ -300,7 +300,7 @@ function beforeClose() {
 | `title`          | `string`                            | `undefined` | 标题                                                                                         |
 | `ariaLabel`      | `string`                            | `undefined` | 没有可见标题时用于无障碍名称，缺省依次回退到 `title` 和内置名称                              |
 | `width`          | `number \| string`                  | `500`       | 最大宽度：数字按像素，字符串为 CSS 长度                                                      |
-| `height`         | `number \| string`                  | `undefined` | 内容高度：数字按像素，字符串为 CSS 长度                                                      |
+| `height`         | `number \| string`                  | `undefined` | 弹窗高度：数字按像素，字符串为 CSS 长度                                                      |
 | `fullscreen`     | `boolean`                           | `false`     | 是否全屏显示                                                                                 |
 | `bodyClass`      | `string[]`                          | `undefined` | 应用到内容区域的 class 列表                                                                  |
 | `mountToBody`    | `boolean`                           | `false`     | 是否通过 Teleport 挂载到 `body`                                                              |
@@ -341,4 +341,4 @@ function beforeClose() {
 - 打开时焦点进入弹窗并落在弹窗容器本身，而不是第一个可聚焦元素，避免头部操作按钮的聚焦样式和悬停提示在打开瞬间被触发；关闭后焦点回到打开前的元素。
 - 只有点击遮罩本身才会按遮罩点击处理。挂载到 `body` 的浮层（例如表情选择器）在弹窗打开时仍可接收指针事件，不会被当作外部点击而关闭弹窗；多个弹窗叠加时，每个弹窗只响应自己遮罩上的点击。
 - 点击关闭按钮、按 Esc、点击遮罩和调用 `close()` 都会经过 `beforeClose`；`beforeClose` 抛错时弹窗保持打开并在控制台记录错误。
-- 正文区域使用 OverlayScrollbars 独立滚动，内容超出 `height` 时不会撑破弹窗，滚动的轨道也不会溢出弹窗圆角。
+- 正文区域使用 `VScrollArea`（基于 Reka UI ScrollArea）独立滚动，内容超出 `height` 时不会撑破弹窗，滚动的轨道也不会溢出弹窗圆角。

@@ -57,13 +57,13 @@ const columns = column.columns([
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded border border-border bg-surface">
     <VTable :columns="columns" :data="posts" row-key="id" />
   </div>
 </template>
 ```
 
-`rowKey` 指定行 id 使用的字段，选择状态和展开状态都以它为键；不设置时会退化为行下标，数据排序或替换后不稳定，因此建议始终提供。
+`rowKey` 指定行 id 使用的字段，选择状态和展开状态都以它为键；不设置或解析为空值时会退化为行下标，数据排序或替换后不稳定，因此建议始终提供。开发环境下，未设置 `rowKey`、某行解析为空值或出现重复键时会在控制台输出警告。
 
 单元格默认渲染 accessor 对应的值，`null`、`undefined` 和空字符串会显示为 `-`。
 
@@ -120,7 +120,7 @@ const sorting = ref<SortingState>([]);
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded border border-border bg-surface">
     <VTable
       v-model:sorting="sorting"
       :columns="columns"
@@ -183,15 +183,15 @@ const columns = column.columns([
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded border border-border bg-surface">
     <VTable :columns="columns" :data="posts" row-key="id">
       <template #cell-status="{ value }">
-        <VTag :theme="value === 'published' ? 'primary' : 'secondary'">
+        <VTag :color="value === 'published' ? 'primary' : 'neutral'">
           {{ value === "published" ? "已发布" : "草稿" }}
         </VTag>
       </template>
       <template #cell-actions>
-        <VDropdown :dispose-timeout="null">
+        <VDropdown>
           <VButton label="更多操作" variant="ghost" size="sm">
             <template #icon>
               <IconMore />
@@ -253,8 +253,8 @@ const selectedCount = computed(() => Object.keys(rowSelection.value).length);
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
-    <div class="border-b border-gray-100 px-4 py-3 text-sm text-gray-500">
+  <div class="overflow-hidden rounded border border-border bg-surface">
+    <div class="border-b border-border px-4 py-3 text-sm text-foreground-muted">
       已选择 {{ selectedCount }} 项
     </div>
     <VTable
@@ -266,14 +266,16 @@ const selectedCount = computed(() => Object.keys(rowSelection.value).length);
       selectable
     >
       <template #expanded="{ row }">
-        <p class="text-sm text-gray-600">{{ row.original.summary }}</p>
+        <p class="text-sm text-foreground-secondary">
+          {{ row.original.summary }}
+        </p>
       </template>
     </VTable>
   </div>
 </template>
 ```
 
-表头全选作用于当前页的所有行。`expandable` 不能与 `virtualize` 同时使用。
+表头全选作用于当前页的所有行。`expandable` 与 `virtualize` 同时开启时会自动禁用虚拟滚动，并在开发环境输出警告。
 
 ### 多级表头与粘性表头
 
@@ -322,7 +324,7 @@ const columns = [
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded border border-border bg-surface">
     <VTable
       :columns="columns"
       :data="posts"
@@ -383,7 +385,7 @@ function handleSortingChange(value: SortingState) {
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded border border-border bg-surface">
     <VTable
       :columns="columns"
       :data="posts"
@@ -401,6 +403,8 @@ function handleSortingChange(value: SortingState) {
 ### 列宽、固定列与表头菜单
 
 `resizable` 允许拖动表头边缘调整列宽，`pinnable` 允许把列固定在左侧或右侧，`header-menu` 在表头右侧显示列操作菜单，包含升序、降序、清除排序、隐藏列和固定列。
+
+聚焦列宽调整手柄后，也可以用键盘调整列宽：`←`、`→` 每次调整 10px，按住 `Shift` 时为 50px；`Home` 调到最小宽度，`End` 调到最大宽度（仅在列定义了 `maxSize` 时生效）。
 
 ```vue preview
 <script lang="ts" setup>
@@ -448,7 +452,7 @@ const columnPinning = ref<ColumnPinningState>({
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded border border-border bg-surface">
     <VTable
       v-model:column-pinning="columnPinning"
       :columns="columns"
@@ -464,7 +468,7 @@ const columnPinning = ref<ColumnPinningState>({
 
 表头菜单会在表头右侧预留 40px，按钮所在列的宽度需要留出这部分空间，简短的标题大约需要 80px。菜单和列宽拖拽手柄的无障碍文字可以通过 `headerMenuLabels` 覆盖。
 
-列宽通过 `meta.width` 和 `meta.minWidth` 设置，数字按像素处理。开启列宽调整或固定列后，百分比宽度会被忽略，此时请使用数字。
+列宽由列定义顶层的 `size`、`minSize` 和 `maxSize` 控制，数字按像素处理。为兼容已有写法，`meta.width` 和 `meta.minWidth` 仍可用，组件会将其转换为 `size` 和 `minSize`；未开启列宽调整或固定列时，它们还会直接作为单元格宽度和最小宽度输出。开启列宽调整或固定列后，百分比宽度会被忽略，此时请使用数字。
 
 ### 虚拟滚动
 
@@ -498,7 +502,7 @@ const columns = column.columns([
 </script>
 
 <template>
-  <div class="overflow-hidden rounded border border-gray-100 bg-white">
+  <div class="overflow-hidden rounded border border-border bg-surface">
     <VTable
       :columns="columns"
       :data="posts"
@@ -515,14 +519,63 @@ const columns = column.columns([
 
 ### 加载状态与空状态
 
-```vue
-<VTable
-  :columns="columns"
-  :data="posts"
-  :loading="loading"
-  empty-text="还没有文章"
-  row-key="id"
-/>
+```vue preview
+<script lang="ts" setup>
+import {
+  VButton,
+  VSpace,
+  VTable,
+  createTableColumnHelper,
+} from "@halo-dev/components";
+import { ref } from "vue";
+
+interface Post {
+  id: string;
+  title: string;
+}
+
+const column = createTableColumnHelper<Post>();
+const columns = column.columns([
+  column.accessor("title", { header: "标题", meta: { minWidth: 160 } }),
+]);
+
+const posts = ref<Post[]>([]);
+const loading = ref(true);
+
+function reload() {
+  loading.value = true;
+  window.setTimeout(() => {
+    loading.value = false;
+    posts.value = [
+      { id: "1", title: "Halo 主题开发入门" },
+      { id: "2", title: "插件迁移注意事项" },
+    ];
+  }, 800);
+}
+
+function clear() {
+  loading.value = false;
+  posts.value = [];
+}
+</script>
+
+<template>
+  <div class="space-y-3">
+    <VSpace>
+      <VButton size="sm" color="primary" @click="reload">模拟加载</VButton>
+      <VButton size="sm" @click="clear">清空数据</VButton>
+    </VSpace>
+    <div class="overflow-hidden rounded border border-border bg-surface">
+      <VTable
+        :columns="columns"
+        :data="posts"
+        :loading="loading"
+        empty-text="还没有文章"
+        row-key="id"
+      />
+    </div>
+  </div>
+</template>
 ```
 
 没有数据且 `loading` 为 `true` 时显示加载状态，否则显示 `emptyText`。两者都可以用 `loading` 和 `empty` 插槽替换默认内容。
@@ -538,7 +591,7 @@ const columns = column.columns([
 | `emptyText`        | `string`                                       | `undefined` | 无数据时的提示文字，未设置时使用组件库内置文案                                           |
 | `sticky`           | `boolean`                                      | `false`     | 滚动时表头保持可见，需要给容器设置高度                                                   |
 | `selectable`       | `boolean`                                      | `false`     | 显示复选框列，表头支持全选和半选                                                         |
-| `expandable`       | `boolean`                                      | `false`     | 显示展开按钮和详情行，不能与 `virtualize` 同时使用                                       |
+| `expandable`       | `boolean`                                      | `false`     | 显示展开按钮和详情行；与 `virtualize` 同时开启时自动禁用虚拟滚动，并在开发环境输出警告   |
 | `manualSorting`    | `boolean`                                      | `false`     | 由调用方处理排序，组件只更新并抛出排序状态                                               |
 | `sorting`          | `SortingState`                                 | `undefined` | 排序状态，支持 `v-model:sorting`                                                         |
 | `rowSelection`     | `RowSelectionState`                            | `undefined` | 行选择状态，支持 `v-model:row-selection`                                                 |
@@ -583,20 +636,23 @@ const columns = column.columns([
 
 `TableColumn<TData>` 与 TanStack Table 的 `ColumnDef` 一致，另外通过 `meta` 控制展示：
 
-| 字段            | 类型                                                | 说明                                                       |
-| --------------- | --------------------------------------------------- | ---------------------------------------------------------- |
-| `id`            | `string`                                            | 列 id，决定 `cell-<columnId>` 插槽名，默认为 accessor 字段 |
-| `header`        | `string \| 函数`                                    | 表头内容                                                   |
-| `cell`          | `函数`                                              | 默认单元格渲染函数，返回 VNode 或文本                      |
-| `enableSorting` | `boolean`                                           | 是否可排序，默认为 `false`                                 |
-| `sortFn`        | `"alphanumeric" \| "text" \| "datetime" \| "basic"` | 客户端排序函数                                             |
-| `enableHiding`  | `boolean`                                           | 是否允许通过表头菜单隐藏，默认为 `true`                    |
-| `columns`       | `TableColumn<TData>[]`                              | 子列，用于多级表头                                         |
-| `meta.align`    | `"left" \| "center" \| "right"`                     | 表头和单元格的水平对齐                                     |
-| `meta.width`    | `string \| number`                                  | 列宽，数字按像素处理                                       |
-| `meta.minWidth` | `string \| number`                                  | 最小列宽，数字按像素处理                                   |
-| `meta.thClass`  | `string`                                            | 追加到表头单元格的 class                                   |
-| `meta.tdClass`  | `string`                                            | 追加到数据单元格的 class                                   |
+| 字段            | 类型                                                | 说明                                                                       |
+| --------------- | --------------------------------------------------- | -------------------------------------------------------------------------- |
+| `id`            | `string`                                            | 列 id，决定 `cell-<columnId>` 插槽名，默认为 accessor 字段                 |
+| `header`        | `string \| 函数`                                    | 表头内容                                                                   |
+| `cell`          | `函数`                                              | 默认单元格渲染函数，返回 VNode 或文本                                      |
+| `enableSorting` | `boolean`                                           | 是否可排序，默认为 `false`                                                 |
+| `sortFn`        | `"alphanumeric" \| "text" \| "datetime" \| "basic"` | 客户端排序函数                                                             |
+| `enableHiding`  | `boolean`                                           | 是否允许通过表头菜单隐藏，默认为 `true`                                    |
+| `columns`       | `TableColumn<TData>[]`                              | 子列，用于多级表头                                                         |
+| `size`          | `number`                                            | 列的初始宽度，数字按像素处理                                               |
+| `minSize`       | `number`                                            | 列的最小宽度，数字按像素处理；列宽调整时不能小于该值                       |
+| `maxSize`       | `number`                                            | 列的最大宽度，数字按像素处理；设置后列宽调整和 `End` 键会以其为上限        |
+| `meta.align`    | `"left" \| "center" \| "right"`                     | 表头和单元格的水平对齐                                                     |
+| `meta.width`    | `string \| number`                                  | 兼容字段，数字会转换为 `size`，未开启列宽调整或固定列时作为列宽输出        |
+| `meta.minWidth` | `string \| number`                                  | 兼容字段，数字会转换为 `minSize`，未开启列宽调整或固定列时作为最小列宽输出 |
+| `meta.thClass`  | `string`                                            | 追加到表头单元格的 class                                                   |
+| `meta.tdClass`  | `string`                                            | 追加到数据单元格的 class                                                   |
 
 用 `column.group({ id, header, columns })` 可以创建多级表头。
 
@@ -609,14 +665,70 @@ const columns = column.columns([
 | `tableApi` | TanStack Table 的表格实例，可读取行模型、列状态或调用其方法 |
 | `tableRef` | 表格的 `<table>` 元素                                       |
 
-```vue
+```vue preview
 <script lang="ts" setup>
-import { VTable } from "@halo-dev/components";
-import { ref } from "vue";
+import {
+  VButton,
+  VTable,
+  createTableColumnHelper,
+  type RowSelectionState,
+} from "@halo-dev/components";
+import { computed, ref, useTemplateRef } from "vue";
 
-const tableRef = ref<InstanceType<typeof VTable>>();
+interface Post {
+  id: string;
+  title: string;
+}
 
-// tableRef.value?.tableApi.getSelectedRowModel().rows
-// tableRef.value?.tableRef?.querySelector("tbody")
+const posts: Post[] = [
+  { id: "1", title: "Halo 主题开发入门" },
+  { id: "2", title: "插件迁移注意事项" },
+];
+
+const column = createTableColumnHelper<Post>();
+const columns = column.columns([
+  column.accessor("title", { header: "标题", meta: { minWidth: 160 } }),
+]);
+
+const tableRef = useTemplateRef<InstanceType<typeof VTable>>("tableRef");
+const rowSelection = ref<RowSelectionState>({});
+const totalRows = ref(0);
+const tbodyRows = ref(0);
+const selectedRows = computed(() => Object.keys(rowSelection.value).length);
+
+function inspectTableApi() {
+  totalRows.value = tableRef.value?.tableApi.getRowModel().rows.length ?? 0;
+}
+
+function inspectTableRef() {
+  tbodyRows.value =
+    tableRef.value?.tableRef?.querySelectorAll("tbody tr").length ?? 0;
+}
 </script>
+
+<template>
+  <div class="space-y-3">
+    <div
+      class="flex flex-wrap items-center gap-3 text-sm text-foreground-muted"
+    >
+      <VButton size="sm" @click="inspectTableApi">
+        tableApi 行数：{{ totalRows }}
+      </VButton>
+      <VButton size="sm" @click="inspectTableRef">
+        tableRef 行数：{{ tbodyRows }}
+      </VButton>
+      <span>已选择：{{ selectedRows }}</span>
+    </div>
+    <div class="overflow-hidden rounded border border-border bg-surface">
+      <VTable
+        ref="tableRef"
+        v-model:row-selection="rowSelection"
+        :columns="columns"
+        :data="posts"
+        row-key="id"
+        selectable
+      />
+    </div>
+  </div>
+</template>
 ```

@@ -15,7 +15,7 @@ import { VListToolbar, type ListToolbarAction } from "@halo-dev/components";
 
 ## 示例
 
-```vue
+```vue preview
 <script lang="ts" setup>
 import {
   VListToolbar,
@@ -57,7 +57,7 @@ function handleSelectAll(checked: boolean) {
         <input
           v-model="keyword"
           placeholder="搜索"
-          class="rounded-base border border-input px-2 py-1 text-sm"
+          class="rounded-base border border-input border-solid px-2 py-1 text-sm"
         />
       </template>
       <template #filters>
@@ -71,36 +71,91 @@ function handleSelectAll(checked: boolean) {
         />
       </template>
     </VListToolbar>
-    <p class="text-sm text-gray-500">最近的操作：{{ lastAction || "无" }}</p>
+    <p class="text-sm text-foreground-muted">
+      最近的操作：{{ lastAction || "无" }}
+    </p>
   </div>
 </template>
 ```
 
-选中条目后，中间区域由搜索替换为批量操作：宽屏时依次显示为按钮，窄屏时收进右侧的更多操作菜单。`batchActions` 中 `color` 为 `danger` 的操作在菜单中显示为危险样式。
+选中条目后，中间区域由搜索替换为批量操作：在 `xl`（1280px）及以上宽度依次显示为按钮，更窄时收进该区域内的「更多操作」菜单，菜单向触发按钮右侧对齐。`batchActions` 中 `color` 为 `danger` 的操作在菜单中显示为危险样式。
 
 ### 悬浮批量操作栏
 
 把 `batchActionsPlacement` 设为 `action-bar` 后，选中条目时工具栏不再用批量操作替换搜索区域，而是保留搜索和筛选，并在页面底部显示一个[批量操作栏](./action-bar.md)。操作栏显示选中数量和全选切换，点击关闭按钮或按 `Escape` 时触发 `clear-selection`，调用方应同时清空选择：
 
-```vue
+```vue preview
+<script lang="ts" setup>
+import { VListToolbar, type ListToolbarAction } from "@halo-dev/components";
+import { computed, ref } from "vue";
+
+const items = [
+  { id: "1", title: "第一篇文档" },
+  { id: "2", title: "第二篇文档" },
+  { id: "3", title: "第三篇文档" },
+];
+const selectedIds = ref<string[]>([]);
+const selectedCount = computed(() => selectedIds.value.length);
+const keyword = ref("");
+const lastAction = ref("");
+
+const batchActions: ListToolbarAction[] = [
+  {
+    label: "删除",
+    color: "danger",
+    onClick: () => (lastAction.value = "删除"),
+  },
+  { label: "设为已发布", onClick: () => (lastAction.value = "发布") },
+];
+
+function toggleItem(id: string) {
+  selectedIds.value = selectedIds.value.includes(id)
+    ? selectedIds.value.filter((item) => item !== id)
+    : [...selectedIds.value, id];
+}
+
+function handleSelectAll(checked: boolean) {
+  selectedIds.value = checked ? items.map((item) => item.id) : [];
+}
+</script>
+
 <template>
-  <VListToolbar
-    selectable
-    :selected-count="selectedCount"
-    :item-count="3"
-    batch-actions-placement="action-bar"
-    :batch-actions="batchActions"
-    @select-all-change="handleSelectAll"
-    @clear-selection="selectedCount = 0"
-  >
-    <template #search>
-      <input
-        v-model="keyword"
-        placeholder="搜索"
-        class="rounded-base border border-input px-2 py-1 text-sm"
-      />
-    </template>
-  </VListToolbar>
+  <div class="space-y-3">
+    <VListToolbar
+      selectable
+      :selected-count="selectedCount"
+      :item-count="items.length"
+      batch-actions-placement="action-bar"
+      :batch-actions="batchActions"
+      @select-all-change="handleSelectAll"
+      @clear-selection="selectedIds = []"
+    >
+      <template #search>
+        <input
+          v-model="keyword"
+          placeholder="搜索"
+          class="rounded-base border border-input border-solid px-2 py-1 text-sm"
+        />
+      </template>
+    </VListToolbar>
+    <div class="space-y-2">
+      <label
+        v-for="item in items"
+        :key="item.id"
+        class="flex cursor-pointer items-center gap-2 text-sm"
+      >
+        <input
+          type="checkbox"
+          :checked="selectedIds.includes(item.id)"
+          @change="toggleItem(item.id)"
+        />
+        {{ item.title }}
+      </label>
+    </div>
+    <p class="text-sm text-foreground-muted">
+      最近的操作：{{ lastAction || "无" }}
+    </p>
+  </div>
 </template>
 ```
 

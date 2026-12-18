@@ -29,9 +29,18 @@ import { VPageHeader } from "@halo-dev/components";
 
 页头默认在底部画一条分隔线，颜色由边框色和页面背景色各取一半混合而来，在浅色和深色主题下都比纯边框色更柔和。页面内容区本身已经提供了分隔线时（例如全屏编辑器），传 `:bordered="false"` 关闭，避免出现两条相邻的分隔线。
 
-```vue
+```vue preview
+<script lang="ts" setup>
+import { VPageHeader } from "@halo-dev/components";
+</script>
+
 <template>
-  <VPageHeader title="Markdown 编辑器" :bordered="false" />
+  <div class="overflow-hidden rounded border border-border">
+    <VPageHeader title="Markdown 编辑器" :bordered="false" />
+    <div class="p-4 text-sm text-foreground-secondary">
+      内容区域自带分隔线时关闭页头底部分隔线。
+    </div>
+  </div>
 </template>
 ```
 
@@ -56,7 +65,7 @@ import {
     <template #actions>
       <VSpace>
         <VButton size="sm">导入</VButton>
-        <VButton size="sm" type="primary">
+        <VButton size="sm" color="primary">
           <template #icon>
             <IconAddCircle />
           </template>
@@ -84,7 +93,7 @@ import { VButton, VPageHeader, VTag } from "@halo-dev/components";
     bordered
   >
     <template #tags>
-      <VTag theme="primary">已启用</VTag>
+      <VTag color="primary">已启用</VTag>
     </template>
     <template #actions>
       <VButton size="sm">停用</VButton>
@@ -95,7 +104,11 @@ import { VButton, VPageHeader, VTag } from "@halo-dev/components";
 
 标题也可以完全由 `title` 插槽渲染，此时组件不再输出 `title` 文字的悬停提示：
 
-```vue
+```vue preview
+<script lang="ts" setup>
+import { VPageHeader } from "@halo-dev/components";
+</script>
+
 <template>
   <VPageHeader subtitle="共 128 项">
     <template #title>
@@ -126,10 +139,10 @@ const items = [
 <template>
   <VPageHeader title="编辑仪表盘">
     <template #center>
-      <VTabbar v-model:active-id="activeId" :items="items" type="outline" />
+      <VTabbar v-model:active-id="activeId" :items="items" variant="outline" />
     </template>
     <template #actions>
-      <VButton size="sm" type="primary">保存</VButton>
+      <VButton size="sm" color="primary">保存</VButton>
     </template>
   </VPageHeader>
 </template>
@@ -157,13 +170,28 @@ import { VButton, VPageHeader } from "@halo-dev/components";
 
 `sticky` 让页头固定在所在滚动区域的顶部，滚动时保持可见，并自动获得底部分隔线；页头开始吸附后还会显示一层阴影，滚回顶部后阴影消失。
 
-```vue
+```vue preview
+<script lang="ts" setup>
+import { VButton, VPageHeader } from "@halo-dev/components";
+</script>
+
 <template>
-  <VPageHeader title="插件设置" sticky>
-    <template #actions>
-      <VButton type="primary">保存</VButton>
-    </template>
-  </VPageHeader>
+  <div class="h-56 overflow-y-auto rounded border border-border">
+    <VPageHeader title="插件设置" sticky>
+      <template #actions>
+        <VButton color="primary">保存</VButton>
+      </template>
+    </VPageHeader>
+    <div class="space-y-2 p-4">
+      <div
+        v-for="index in 12"
+        :key="index"
+        class="rounded bg-surface-subtle px-3 py-2 text-sm"
+      >
+        设置项 {{ index }}
+      </div>
+    </div>
+  </div>
 </template>
 ```
 
@@ -171,7 +199,7 @@ import { VButton, VPageHeader } from "@halo-dev/components";
 
 ### 长标题
 
-标题和副标题默认只显示一行，超出部分用省略号截断，悬停时通过浏览器原生提示显示完整文字。需要完整展示时传 `truncate` 为 `false`，文字会换行显示。
+通过属性传入的标题和副标题默认只显示一行，超出部分用省略号截断，悬停时通过浏览器原生提示显示完整文字。需要完整展示时传 `truncate` 为 `false`，文字会换行显示；使用 `title` 或 `subtitle` 插槽时不会输出原生提示。
 
 ```vue preview
 <script lang="ts" setup>
@@ -221,11 +249,11 @@ import { VPageHeader } from "@halo-dev/components";
 
 页头在根元素上暴露以下变量，可以按页面单独覆盖，例如 `<VPageHeader style="--page-header-border: #d0d5dd">`，改动只影响这一个页头。
 
-| 变量                   | 默认值                    | 说明           |
-| ---------------------- | ------------------------- | -------------- |
-| `--page-header-bg`     | `#fff`                    | 页头背景色     |
-| `--page-header-text`   | `#1f2937`                 | 标题文字颜色   |
-| `--page-header-subtle` | `#6b7280`                 | 副标题文字颜色 |
-| `--page-header-border` | 边框色与背景色各 50% 混合 | 底部分隔线颜色 |
+| 变量                   | 默认值                                                                     | 说明           |
+| ---------------------- | -------------------------------------------------------------------------- | -------------- |
+| `--page-header-bg`     | `var(--ui-color-surface)`                                                  | 页头背景色     |
+| `--page-header-text`   | `var(--ui-color-foreground)`                                               | 标题文字颜色   |
+| `--page-header-subtle` | `var(--ui-color-foreground-muted)`                                         | 副标题文字颜色 |
+| `--page-header-border` | `color-mix(in oklab, var(--ui-color-border) 50%, var(--ui-color-surface))` | 底部分隔线颜色 |
 
 从 2.28.0 开始，加载骨架改用[骨架屏](./skeleton.md)组件渲染，`--page-header-skeleton` 和 `--page-header-skeleton-highlight` 两个变量已移除，需要调整骨架颜色时改为覆盖 `--v-skeleton-bg` 和 `--v-skeleton-highlight`。
