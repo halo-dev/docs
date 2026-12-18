@@ -60,6 +60,8 @@ Webhook 会把订单、支付、发货和订阅事件以 HTTP `POST` 请求发�
 
 零元订单在创建时即视为已支付，会同时触发 `ORDER_CREATED` 和 `ORDER_PAID`。当前没有退款事件。订阅事件的含义、载荷与处理方式见[订阅 Webhook](../../developer-guide/shop/integration/subscription-webhook.md)。
 
+当订单中还有未履约的订阅行或采用 Webhook 外部发卡模式的虚拟商品行时，支付后会发送 `FULFILLMENT_REQUESTED` 请求接入方交付；接入方完成交付后需要调用[履约回调](../../developer-guide/shop/integration/fulfillment-callback.md)上报。虚拟商品行的规格快照会附带 `virtualDeliveryType`、`virtualDeliveryMessage` 和 `virtualNotifyCustomer` 字段。
+
 ## 验证签名
 
 使用 Webhook 密钥，对未经解析的原始请求正文计算 HMAC-SHA256，并使用常量时间比较校验签名：
