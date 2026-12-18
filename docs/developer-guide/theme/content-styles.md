@@ -3,7 +3,7 @@ title: 内容样式
 description: 从 Halo 2.28.0 起使用 @halo-dev/content-css 在主题、评论组件和插件中渲染富文本，统一 .halo-content 样式契约、紧凑排版、暗色模式和可覆盖的设计变量
 ---
 
-主题、评论组件和插件都会把 Halo 保存的富文本 HTML 渲染到页面上。从 Halo 2.28.0 开始，这些场景可以统一使用 `@halo-dev/content-css`：一个只包含 CSS 的包，把标题、列表、表格、代码块、媒体等内容的排版收敛到 `.halo-content` 这一个类名上，避免各处重复引入 `github-markdown-css` 或各自维护一套样式。
+从 Halo 2.28.0 开始，Halo 提供了一个统一的 `@halo-dev/content-css` 库，用于在主题、评论组件和插件中渲染富文本。它是一个只包含 CSS 的包，把标题、列表、表格、代码块、媒体等内容的排版收敛到 `.halo-content` 这一个类名上。
 
 ## 安装与引入
 
@@ -111,10 +111,6 @@ import "@halo-dev/content-css/presets/halo-ui.css";
 - 表格，包括超出宽度时自动横向滚动，以及编辑器产出的 `.halo-table-wrapper`
 - 行内代码、代码块，以及块级的音频、视频、iframe 和图片，包含 `figure` 内的媒体
 - `details` 折叠块、`gallery` 图库和 `columns` 分栏
-
-## 从 `.markdown-body` 迁移
-
-`.markdown-body` 作为兼容别名保留到下一个大版本，方便已有集成先完成升级。新代码应直接使用 `halo-content`。迁移时请移除 `github-markdown-css`，同一个元素上同时加载两套样式会产生冲突规则。
 
 ## 限制
 
