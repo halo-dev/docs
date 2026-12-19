@@ -41,7 +41,7 @@ public interface LocalizableDataSource<T> extends ExtensionPoint {
 
 实现必须自行完成读取授权和公开资格校验（排除草稿、私有记录与运营数据），保持非阻塞，且不得返回受管持久化实体。
 
-数据所有者在提交变更后发布 `LocalizableResourceChangedEvent`，告知本地化插件重新读取记录。该事件是 `@SharedEvent`，只携带稳定的 `Ref` 与变更类型（`PUBLISHED`、`UPDATED`、`DELETED`），不携带内容，也不会拦截数据库写入。
+数据所有者在提交变更后发布 `LocalizableResourceChangedEvent`，通知事件消费者该公开记录已变化。消费者在采取动作前应按需通过数据源重新读取当前记录。该事件是 `@SharedEvent`，只携带稳定的 `Ref` 与变更类型（`PUBLISHED`、`UPDATED`、`DELETED`），不携带内容，也不会拦截数据库写入。
 
 `LocalizableDataSource` 对应的 `ExtensionPointDefinition` 如下：
 
@@ -59,4 +59,4 @@ spec:
 
 即声明 `ExtensionDefinition` 自定义模型对象时对应的 `extensionPointName` 为 `localizable-data-source`。
 
-展示自定义模型之外的数据时，数据所有者通过 `ResourcePresentationService.presentObjects(sources, refExtractor)` 获取当前语言下的展示副本。
+展示自定义模型之外的数据时，数据所有者通过 `ResourcePresentationService.presentObjects(sources, refExtractor)` 获取当前语言下的展示副本，并提供与 `resourceKind()` 对应 GVK 一致的 YAML 字段清单。字段清单格式、公开路由和 SEO 接入边界见[适配内容本地化](../../interaction/content-localization.md)。

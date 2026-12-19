@@ -30,7 +30,7 @@ public interface SearchEngine extends ExtensionPoint {
 - `deleteDocument` 方法用于根据文档 ID 删除搜索文档。
 - `deleteAll` 方法用于删除所有搜索文档。
 - `search` 方法用于执行搜索，参数 `option` 为搜索选项，返回 `SearchResult` 搜索结果。
-- `supportsLocalizedDocuments` 方法自 Halo 2.28.0 起可用，默认返回 `false`。仅当引擎完整实现语言文档索引契约时才返回 `true`：存储 `HaloDocument.locale` 与 `sourceId`，按 `SearchOption.locale` 过滤查询，在 `locale` 为空时排除语言变体，并在替换或删除源文档时清理其变体。返回 `true` 后，Halo 会在索引时请求搜索文档的语言变体并向 `search` 传入内容语言；已有引擎无需修改。
+- `supportsLocalizedDocuments` 方法自 Halo 2.28.0 起可用，默认返回 `false`。不实现语言文档的已有搜索引擎保持默认值即可；若要启用该能力，必须完整实现语言文档索引契约后才能返回 `true`：存储 `HaloDocument.locale` 与 `sourceId`，按 `SearchOption.locale` 过滤查询，在 `locale` 为空时排除语言变体，并在替换或删除源文档时清理其变体。返回 `true` 后，Halo 会在索引时请求搜索文档的语言变体并向 `search` 传入内容语言。
 
 `SearchOption` 包含以下常用字段：
 
@@ -56,7 +56,7 @@ public interface SearchEngine extends ExtensionPoint {
 - `creationTimestamp` / `updateTimestamp`：创建和更新时间。
 - `permalink`：文档永久链接。
 - `type`：文档类型，例如 `post.content.halo.run`。
-- `locale` / `sourceId`：自 Halo 2.28.0 起可用。`locale` 为语言变体的 BCP 47 内容语言标签，`sourceId` 为派生该变体的原始文档索引 ID；原始文档的这两个字段为空。它们是内部字段，不出现在 JSON 与公开 OpenAPI 中。
+- `locale` / `sourceId`：自 Halo 2.28.0 起可用。`locale` 为语言变体的 BCP 47 内容语言标签，`sourceId` 为派生该变体的原始文档索引 ID；原始文档的这两个字段为空。这两个字段位于 `HaloDocument` 的公开模型中，会出现在 JSON 与公开 OpenAPI 中；`SearchOption.locale` 和 `HaloDocument.resourceRef` 才是内部字段，不参与公开 JSON 与 OpenAPI。
 - `resourceRef`：自 Halo 2.28.0 起可用的源资源稳定标识，供语言变体解析与增量刷新使用，不参与 JSON 序列化。
 
 `SearchEngine` 对应的 `ExtensionPointDefinition` 如下：
@@ -79,3 +79,5 @@ spec:
 
 - [Halo 内置 Lucene 搜索引擎](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/search/lucene/LuceneSearchEngine.java)
 - [Meilisearch 搜索插件](https://github.com/halo-sigs/plugin-meilisearch)
+
+资源插件适配本地化搜索和自定义路由的边界见[适配内容本地化](../../interaction/content-localization.md)。
