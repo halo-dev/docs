@@ -3,7 +3,7 @@ title: 设置选项
 description: 通过 settings.yaml 和 FormKit 表单定义 Halo 主题设置项，关联 Setting 与 ConfigMap，并在 Thymeleaf 模板中读取配置和重载更新
 ---
 
-本文讲解如何在主题中关联、读取和更新设置项。Setting Schema 的字段、默认值和输入组件统一参考 [表单定义与组件速查](../form-schema)，本页只说明主题特有的配置边界和使用方式。
+本文讲解如何在主题中关联、读取和更新设置项。Setting Schema 的字段、默认值和输入组件统一参考 [表单定义与组件速查](../form-schema.md)，本页只说明主题特有的配置边界和使用方式。
 
 ## 区分系统设置与主题设置
 
@@ -146,9 +146,9 @@ Setting 资源的 `metadata.name` 必须和 `theme.yaml` 中的 `spec.settingNam
 
 ## 更新配置
 
-与 `theme.yaml` 一样，`settings.yaml` 也是持久化存储在数据库中的，不会在修改之后主动更新。同样在主题详情页面点击 `重载主题配置` 即可。
+与 `theme.yaml` 一样，`settings.yaml` 也是持久化存储在数据库中的，修改后不会自动生效。修改设置表单定义后，可以在 Console 主题详情页右上角的 `···` 更多操作中选择 `重载主题配置`。该操作仅重载主题配置和设置表单定义，不会删除已保存的配置；需要恢复默认值时使用 `重置`，运行时修改模板文件后需要刷新缓存时使用 `清理模板缓存`。
 
-![重载主题配置](/img/theme/reload-theme-config.png)
+![主题详情页更多操作中的重载主题配置](/img/theme/reload-theme-config.png)
 
 ## 从 1.x 迁移
 

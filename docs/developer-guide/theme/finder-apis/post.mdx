@@ -290,11 +290,12 @@ postFinder.list({
 
 可以使用此方法来代替 `list(page, size)`、`listByCategory(page, size, categoryName)`、`listByTag(page, size, tag)`、`listByOwner(page, size, owner)` 方法。
 
-:::info 排序与分类筛选的默认行为
+:::info 排序、隐藏状态与分类筛选的默认行为
 
-- 默认排序为 `spec.pinned,desc → spec.pinnedPriority,desc → spec.publishTime,desc → metadata.name,asc`。`spec.pinnedPriority` 是 Halo 维护的内部排序字段：文章置顶时等于置顶优先级 `spec.priority`，未置顶时固定为 `0`，因此取消置顶后保留的历史 `spec.priority` 不会影响未置顶文章的排序。传递自定义 `sort` 时，自定义排序会拼接到默认排序之前，默认排序仍然生效。
-- 使用 `categoryName` 筛选时，会同时包含该分类的**所有子分类**下的文章。这与 [cursorByCategory(postName)](#cursorbycategorypostname) 只匹配同一分类、不包含子分类的行为相反。
-- 未传递任何筛选参数时，不会返回「不在列表中显示」（`status.hideFromList`）的文章。
+- 默认排序为 `spec.pinned,desc → spec.pinnedPriority,desc → spec.publishTime,desc → metadata.name,asc`。`spec.pinnedPriority` 是 Halo 根据 `spec.pinned` 和 `spec.priority` 维护的索引字段，不是持久化字段：文章置顶时等于置顶优先级，未置顶时固定为 `0`，因此取消置顶后保留的历史 `spec.priority` 不会影响未置顶文章的排序。在模板中读取 `post.spec.pinnedPriority` 会得到 `null`。传递自定义 `sort` 时，自定义排序会拼接到默认排序之前，默认排序仍然生效。
+- 使用 `categoryName` 筛选时，会包含该分类及子分类下的文章；如果子分类设置了 `spec.preventParentPostCascadeQuery` 为 `true`，则会跳过该分类及其子树。这与 [cursorByCategory(postName)](#cursorbycategorypostname) 只匹配同一分类、不包含子分类的行为相反。
+- 「不在列表中显示」的文章（`status.hideFromList` 为 `true`）仅在未传入 `owner`、`tagName`、`pinned` 时自动排除。仅传入 `categoryName` 仍会排除；传入 `owner`、`tagName`、`pinned` 中的任意一项后，不再自动排除。
+- `list(page,size)`、`archives(...)` 和 `cursor(postName)` 始终排除隐藏文章；`listAll()`、`listByCategory()`、`listByTag()`、`listByOwner()`、`random()` 和 `cursorByCategory()` 不会自动排除；`cursor(postName, params)` 与 `list({...})` 使用相同的隐藏文章过滤规则。
 
 :::
 
@@ -303,7 +304,7 @@ postFinder.list({
 1. `page:int` - 分页页码，从 1 开始
 2. `size:int` - 分页条数
 3. `tagName:string` - 标签唯一标识 `metadata.name`
-4. `categoryName:string` - 分类唯一标识 `metadata.name`，包含子分类下的文章
+4. `categoryName:string` - 分类唯一标识 `metadata.name`，包含子分类下的文章（跳过设置了 `spec.preventParentPostCascadeQuery` 的子分类子树）
 5. `owner:string` - 创建者用户名 `name`
 6. `pinned:boolean` - 置顶状态，`true` 仅返回置顶文章，`false` 仅返回非置顶文章；不传时不按置顶状态筛选（引入版本：2.26.0）
 7. `sort:string[]` - 排序字段，格式为 `字段名,排序方式`，排序方式可选值为 `asc` 或 `desc`，如 `spec.publishTime,desc`，传递时需要使用 `{}` 形式并用逗号分隔表示数组。
@@ -371,7 +372,7 @@ postFinder.listByCategory(page, size, categoryName);
 
 ### 描述
 
-根据分类标识和分页参数获取文章列表。
+根据分类标识和分页参数获取文章列表，包含子分类下的文章（跳过设置了 `spec.preventParentPostCascadeQuery` 的子分类子树），不会自动排除 `status.hideFromList` 为 `true` 的文章。
 
 **已过时**: 请使用 `list({...})` 方法代替。
 

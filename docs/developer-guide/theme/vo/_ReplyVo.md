@@ -25,6 +25,8 @@
     },
     "userAgent": "string", // 评论者 UserAgent 信息
     "ipAddress": "", // 公开查询中已脱敏
+    "approvedTime": "2022-11-20T12:25:32.357Z", // 审核通过时间
+    "creationTime": "2022-11-20T12:25:32.357Z", // 创建时间，未设置时取 metadata.creationTimestamp
     "priority": 0, // 排序字段
     "top": false, // 是否置顶
     "allowNotification": true, // 是否允许通知
@@ -33,6 +35,7 @@
     "commentName": "string", // 被回复的评论名称，即 Comment 的 metadata.name
     "quoteReply": "string", // 被回复的回复名称，即 Reply 的 metadata.name
   },
+  "permalink": "string", // 回复的页面链接，自 Halo 2.28.0 起可用
   "owner": {
     // 创建者信息
     "kind": "string",

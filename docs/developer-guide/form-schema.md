@@ -41,6 +41,10 @@ Halo 已覆盖原生 `select`，请使用本文的 [`select`](#select) 参数。
 
 插件需要注册自定义输入类型时，通过 UI 入口文件的 `formkit.inputs` 注册，详细文档请参考 [插件 FormKit 扩展](./plugin/api-reference/ui/formkit.md)。
 
+:::info 字段间距（Halo 2.28.0 起）
+从 Halo 2.28.0 开始，字段的垂直间距由表单容器 `.formkit-stack > *:not(.formkit-messages)` 统一提供（顶部和底部各 `1rem`，首项顶部与末项底部为 `0`），不再由每个字段的 `outer` 包装层提供；`checkbox` 和 `switch` 的 `wrapper` 也移除了 `mb-1`。在 `.formkit-stack` 外部单独渲染的字段不会自动获得字段间距，可以通过 `outer-class="pb-4"` 或自定义布局补回。
+:::
+
 ## Setting 资源定义方式
 
 ```yaml title="settings.yaml"

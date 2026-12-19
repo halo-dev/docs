@@ -6,7 +6,7 @@
   "version": "string", // 当前 Halo 版本
   "logo": "string", // Logo 地址
   "favicon": "string", // Favicon 地址
-  "language": "string", // 站点语言
+  "language": "string", // 启用本地化时为当前目标语言标签，否则为站点配置值
   "allowRegistration": false, // 是否允许注册
   "post": {
     // 文章相关设置
