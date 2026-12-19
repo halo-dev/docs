@@ -39,4 +39,4 @@ spec:
 
 即声明 `ExtensionDefinition` 自定义模型对象时对应的 `extensionPointName` 为 `reactive-singlepage-content-handler`。
 
-调用流程参考：[SinglePageConversionServiceImpl](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/theme/finders/impl/SinglePageConversionServiceImpl.java)。
+调用流程参考：[SinglePageConversionServiceImpl](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/theme/finders/impl/SinglePageConversionServiceImpl.java)。

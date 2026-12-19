@@ -100,7 +100,7 @@ import "@halo-dev/content-css/content.css";
 import "@halo-dev/content-css/presets/halo-ui.css";
 ```
 
-预设必须在 `content.css` 之后引入，否则映射不会生效。插件在 Console 或用户中心渲染文章摘要、通知正文等内容时，应优先使用这一组合，而不是另外实现一套排版。
+预设必须在 `content.css` 之后引入，否则映射不会生效。插件在 Console 或用户中心渲染文章摘要、通知正文等内容时，应优先使用这一组合，而不是另外实现一套排版。插件需要通过 `layer()` 把两个文件放进 `halo-plugins.<pluginId>.content` 子层，并放在 Tailwind utilities 之前，避免包内的 `@layer components` 直接进入宿主层；完整写法见[样式与设计变量 > 渲染富文本内容](../plugin/basics/ui/styles.md#content-css)。
 
 ## 覆盖范围
 

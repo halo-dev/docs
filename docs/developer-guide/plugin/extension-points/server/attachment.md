@@ -61,7 +61,7 @@ spec:
 
 即声明 `ExtensionDefinition` 自定义模型对象时对应的 `extensionPointName` 为 `attachment-handler`。
 
-源码参考：[AttachmentHandler](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/core/extension/attachment/endpoint/AttachmentHandler.java)。
+源码参考：[AttachmentHandler](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/core/extension/attachment/endpoint/AttachmentHandler.java)。
 
 可以参考以下项目示例：
 

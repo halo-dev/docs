@@ -180,11 +180,11 @@ importers:
         version: 1.0.3(@rspress/core@2.2.0(@rspack/core@2.2.8(@swc/helpers@0.5.23))(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@9.4.0))(supports-color@9.4.0))(supports-color@9.4.0)
     devDependencies:
       '@halo-dev/components':
-        specifier: https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5aa174b
-        version: https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5aa174b(vue-router@5.6.1(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))
+        specifier: 2.28.0
+        version: 2.28.0(vue-router@5.6.1(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))
       '@halo-dev/design-tokens':
-        specifier: https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5aa174b
-        version: https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5aa174b
+        specifier: 2.28.0
+        version: 2.28.0
       '@iconify-json/mingcute':
         specifier: ^1.2.8
         version: 1.2.8
@@ -464,16 +464,14 @@ packages:
   '@fumari/image-size@0.1.1':
     resolution: {integrity: sha512-iaiV2wyzJ4mW358NX4CX3yGit+WjKYzpaQ+rldK9BjL/5jFpeV6ruWnZVq7MEyMn3Gd0DLi8g/79NZAAQaGscw==}
 
-  '@halo-dev/components@https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5aa174b':
-    resolution: {integrity: sha512-aGymZ0D8al2dx6oIvFHT3e+UBTzvWe76Qrv39Yod2bz8AU/D+ziDXHfoMIpOBpBq0RdBRoiN7XcrPqWyKdanMg==, tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5aa174b}
-    version: 2.28.0
+  '@halo-dev/components@2.28.0':
+    resolution: {integrity: sha512-6PWhwFuc28llHUh3moh9EQ688paLkN5l1r28T86eMNXKGOi98pL51fztX46zZLz4Cb/bFWoUFBaAWN96a0zc3A==}
     peerDependencies:
       vue: ^3.5.x
       vue-router: ~5.6.1
 
-  '@halo-dev/design-tokens@https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5aa174b':
-    resolution: {integrity: sha512-cRmVOUR02VztRcsYxbueHZ/uRbFVR7KbtLaoe4TG5bWvPvYvR/PMoJuVOOWllhLAqfOPE6YFx98DtIvc0qNR/g==, tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5aa174b}
-    version: 2.28.0
+  '@halo-dev/design-tokens@2.28.0':
+    resolution: {integrity: sha512-cRmVOUR02VztRcsYxbueHZ/uRbFVR7KbtLaoe4TG5bWvPvYvR/PMoJuVOOWllhLAqfOPE6YFx98DtIvc0qNR/g==}
 
   '@iconify-json/mingcute@1.2.8':
     resolution: {integrity: sha512-J8VXpRwTpx5yzOzyhx3T4IXnfXIKTWFl3rZ9okcW4c+NMMuwkLvdmM4rkjB83tnYIhg5+kkeMpmw8tvSnxd4rQ==}
@@ -3576,7 +3574,7 @@ snapshots:
 
   '@fumari/image-size@0.1.1': {}
 
-  '@halo-dev/components@https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5aa174b(vue-router@5.6.1(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))':
+  '@halo-dev/components@2.28.0(vue-router@5.6.1(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3)))(vue@3.5.45(typescript@6.0.3))':
     dependencies:
       '@internationalized/date': 3.12.4
       '@tanstack/vue-table': 9.3.1(vue@3.5.45(typescript@6.0.3))
@@ -3586,7 +3584,7 @@ snapshots:
       vue: 3.5.45(typescript@6.0.3)
       vue-router: 5.6.1(@rsbuild/core@2.2.11)(@rspack/core@2.2.8(@swc/helpers@0.5.23))(@vue/compiler-sfc@3.5.45)(vue@3.5.45(typescript@6.0.3))
 
-  '@halo-dev/design-tokens@https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5aa174b': {}
+  '@halo-dev/design-tokens@2.28.0': {}
 
   '@iconify-json/mingcute@1.2.8':
     dependencies:

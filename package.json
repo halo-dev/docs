@@ -17,8 +17,8 @@
     "rspress-plugin-mermaid": "^1.0.3"
   },
   "devDependencies": {
-    "@halo-dev/components": "https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5aa174b",
-    "@halo-dev/design-tokens": "https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5aa174b",
+    "@halo-dev/components": "2.28.0",
+    "@halo-dev/design-tokens": "2.28.0",
     "@iconify-json/mingcute": "^1.2.8",
     "@iconify-json/ph": "^1.2.2",
     "@iconify-json/simple-icons": "^1.2.99",

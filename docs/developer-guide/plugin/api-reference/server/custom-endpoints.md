@@ -165,6 +165,6 @@ OpenAPI 分组与 API group 对应。生成客户端的步骤见 [DevTools](../.
 
 ## 源码参考
 
-- [CustomEndpoint](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/core/extension/endpoint/CustomEndpoint.java)
-- [ApiVersion](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/plugin/ApiVersion.java)
-- [SortableRequest](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/extension/router/SortableRequest.java)
+- [CustomEndpoint](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/core/extension/endpoint/CustomEndpoint.java)
+- [ApiVersion](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/plugin/ApiVersion.java)
+- [SortableRequest](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/extension/router/SortableRequest.java)

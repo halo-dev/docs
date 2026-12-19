@@ -28,4 +28,4 @@ spec:
 
 即声明 `ExtensionDefinition` 自定义模型对象时对应的 `extensionPointName` 为 `username-password-authentication-manager`。
 
-源码参考：[扩展点接口](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/security/authentication/login/UsernamePasswordAuthenticationManager.java)、[认证管理器委托与回退逻辑](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/security/authentication/login/UsernamePasswordDelegatingAuthenticationManager.java)。
+源码参考：[扩展点接口](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/security/authentication/login/UsernamePasswordAuthenticationManager.java)、[认证管理器委托与回退逻辑](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/security/authentication/login/UsernamePasswordDelegatingAuthenticationManager.java)。

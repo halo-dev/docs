@@ -55,5 +55,5 @@ Halo 在安装或升级插件时检查：
 
 ## 源码参考
 
-- [插件描述符转换](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/plugin/YamlPluginDescriptorFinder.java)
-- [安装和升级依赖检查](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/plugin/PluginServiceImpl.java)
+- [插件描述符转换](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/plugin/YamlPluginDescriptorFinder.java)
+- [安装和升级依赖检查](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/plugin/PluginServiceImpl.java)

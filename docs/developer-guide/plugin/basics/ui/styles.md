@@ -83,14 +83,23 @@ pnpm add -D tailwindcss @halo-dev/design-tokens@2.28.0
 import { defineConfig, presetWind4 } from "unocss";
 
 export default defineConfig({
-  presets: [presetWind4({ preflights: { reset: false } })],
+  presets: [
+    presetWind4({
+      variablePrefix: "<pluginId>-",
+      preflights: { reset: false },
+    }),
+  ],
   outputToCssLayers: {
-    cssLayerName: (layer) => `halo-plugins.<pluginId>.${layer}`,
+    cssLayerName: (layer) =>
+      layer === "default"
+        ? "halo-plugins.<pluginId>"
+        : `halo-plugins.<pluginId>.${layer}`,
   },
 });
 ```
 
-- 必须开启 `outputToCssLayers`，并把所有层名映射到 `halo-plugins.<pluginId>.*`。默认产物不分层，插件的 `.hidden` 会直接覆盖宿主的 `hidden lg:flex`。
+- 必须开启 `outputToCssLayers`，并把 `default` 和所有子层映射到 `halo-plugins.<pluginId>` / `halo-plugins.<pluginId>.*`。默认产物不分层，插件的 `.hidden` 会直接覆盖宿主的 `hidden lg:flex`。
+- 设置 `variablePrefix`（例如 `<pluginId>-`），让 UnoCSS 生成的内部变量和 `@property` 带上插件前缀，避免多个插件之间共用全局名称。
 - 关闭 reset（`preflights: { reset: false }`）。开启 preflights 会把 `--font-sans`、`--default-font-family`、`--spacing` 写进插件层，高于宿主 `theme`，宿主的字体和间距被改。
 - Halo 以 `data-theme` 标记主题，不使用 `.dark` 类，需要把 `dark` 变体指向 `[data-theme="dark"]`，否则 `dark:` 会生成永远不会匹配的 `.dark` 选择器。
 - UnoCSS 的主题变量名与宿主使用的 Tailwind v4 不一致。UnoCSS 使用 `--text-sm-fontSize`、`--text-sm-lineHeight`，宿主使用 `--text-sm`、`--text-sm--line-height`。宿主没有 UnoCSS 的变量名，依赖主题的 utilities 会静默失效，例如 `text-3xl` 保持 16px 而不是 30px。
@@ -107,10 +116,13 @@ import presetHaloDesignTokens from "@halo-dev/design-tokens/unocss";
 export default defineConfig({
   outputToCssLayers: {
     cssLayerName: (layer) =>
-      layer === "default" ? "halo-plugins" : `halo-plugins.${layer}`,
+      layer === "default"
+        ? "halo-plugins.<pluginId>"
+        : `halo-plugins.<pluginId>.${layer}`,
   },
   presets: [
     presetWind4({
+      variablePrefix: "<pluginId>-",
       dark: { dark: '[data-theme="dark"]' },
       preflights: { reset: false },
     }),
@@ -119,7 +131,36 @@ export default defineConfig({
 });
 ```
 
-`presetWind4` 的 preset 会附带一个 preflight，把 UnoCSS 需要的变量（如 `--text-3xl-fontSize`）定义出来，`text-3xl` 可以正常生效。代价是它同时把 `--spacing`、`--radius-*`、`--font-*` 这些与宿主同名的变量写进插件层，宿主自定义它们时会被插件覆盖，例如宿主设置 `--spacing: 0.5rem` 后 `p-4` 从 32px 变成 16px。
+`presetWind4` 默认的 `preflights.theme` 和 `presetHaloDesignTokens({ preset: "wind4" })` 自带的 preflight 会把 UnoCSS 需要的变量（如 `--text-3xl-fontSize`、`--spacing-control-md`）写进插件层，让 `text-3xl`、`h-control-md` 等工具类可以直接使用。代价是它们也会把 `--spacing`、`--radius-*`、`--font-*` 这些与宿主同名的变量写进插件层，宿主自定义这些变量时会被插件覆盖，例如宿主设置 `--spacing: 0.5rem` 后 `p-4` 从 32px 变成 16px。
+
+如果不接受覆盖宿主同名变量，可以关闭 `preflights.theme` 并清空 design-tokens preset 的 `preflights`，再按下方“手写映射”在插件根容器内补充用到的 UnoCSS 变量：
+
+```ts title="uno.config.ts"
+import { defineConfig, presetWind4 } from "unocss";
+import presetHaloDesignTokens from "@halo-dev/design-tokens/unocss";
+
+const haloDesignTokens = {
+  ...presetHaloDesignTokens({ preset: "wind4" }),
+  preflights: [],
+};
+
+export default defineConfig({
+  outputToCssLayers: {
+    cssLayerName: (layer) =>
+      layer === "default"
+        ? "halo-plugins.<pluginId>"
+        : `halo-plugins.<pluginId>.${layer}`,
+  },
+  presets: [
+    presetWind4({
+      variablePrefix: "<pluginId>-",
+      dark: { dark: '[data-theme="dark"]' },
+      preflights: { reset: false, theme: false },
+    }),
+    haloDesignTokens,
+  ],
+});
+```
 
 使用 `presetWind3` 时不需要 `preset` 参数，它只生成工具类，不会声明这些变量：
 
@@ -130,10 +171,13 @@ import presetHaloDesignTokens from "@halo-dev/design-tokens/unocss";
 export default defineConfig({
   outputToCssLayers: {
     cssLayerName: (layer) =>
-      layer === "default" ? "halo-plugins" : `halo-plugins.${layer}`,
+      layer === "default"
+        ? "halo-plugins.<pluginId>"
+        : `halo-plugins.<pluginId>.${layer}`,
   },
   presets: [
     presetWind3({
+      variablePrefix: "<pluginId>-",
       dark: { dark: '[data-theme="dark"]' },
       preflights: { reset: false },
     }),
@@ -292,6 +336,8 @@ Tailwind 和 UnoCSS preset 暴露同一组尺寸工具类：
 
 覆盖可以放在任意容器上，Tailwind 工具类在使用处计算派生颜色，因此容器内的 `bg-primary-soft`、`text-primary-strong` 会一起变化。焦点环 `--ui-color-ring` 默认跟随 `--ui-color-primary`，主色变化后焦点环和输入框聚焦边框也会跟着变化；需要更高对比度时可以单独覆盖 `--ui-color-ring`。覆盖状态色时要同时提供对应的前景色，例如 `--ui-color-primary` 与 `--ui-color-primary-foreground`，否则文字和背景可能失去对比度。
 
+手写 CSS 直接读取 `--ui-color-primary-soft`、`--ui-color-primary-strong` 这类派生变量时，读取的是根作用域预先计算好的值，局部覆盖 `--ui-color-primary` 不会让它们一起变化。需要随容器主色变化时，在 CSS 中使用 `color-mix(in oklab, var(--ui-color-primary) 12%, transparent)` 或 `oklch(from ...)` 现算，或者在容器内重新声明用到的派生变量。
+
 圆角的计算方式与颜色不同：`--ui-radius-*` 在声明 `--ui-radius` 的位置一次性算好。容器内只设置 `--ui-radius` 时，只有 `rounded-base` 会变化，继承来的 `rounded-sm`、`rounded-lg` 等仍是原值。需要在容器内调整圆角时，同时重新声明要使用的派生档位，例如 `--ui-radius-sm`、`--ui-radius-lg`。整个站点的圆角由主题统一控制，插件不要在 `:root` 上修改宿主变量。
 
 只覆盖 `--ui-color-*`、`--ui-radius-*`、`--ui-font-*` 等语义变量，并且只作用在自己的容器内。以 `--v-` 开头的是组件内部状态变量，不属于主题接口。
@@ -322,6 +368,25 @@ Vue 单文件组件的 `<style scoped>` 规则默认未分层，同样要包进�
 
 `@import` 必须出现在样式表最前面（`@charset` 与 `@layer` 语句之后），写在层块内部的 `@import` 会被浏览器整份忽略。产物里如果还有 `@import`，要提到最前面并写成 `@import url("…") layer(halo-plugins.<pluginId>);`。
 
+## 渲染富文本内容 {#content-css}
+
+插件在 Console 或用户中心展示文章摘要、通知正文等富文本时，使用 `@halo-dev/content-css` 统一排版，并搭配 Halo UI 预设让内容跟随宿主的设计变量和 `data-theme` 外观切换：
+
+```bash
+pnpm add @halo-dev/content-css@2.28.0
+```
+
+```css title="src/content.css"
+@import "@halo-dev/content-css/content.css"
+  layer(halo-plugins.<pluginId>.content);
+@import "@halo-dev/content-css/presets/halo-ui.css"
+  layer(halo-plugins.<pluginId>.content);
+```
+
+给承载富文本的元素添加 `halo-content` 类即可。两个文件必须使用同一个 `layer()`，并且预设要写在 `content.css` 之后，否则预设无法覆盖默认变量。如果同一份样式入口还引入了 Tailwind utilities，要把内容样式的 `@import` 放在 `tailwindcss/utilities.css` 之前，让 `halo-plugins.<pluginId>.utilities` 排在 `halo-plugins.<pluginId>.content.components` 之后，工具类才能直接覆盖内容默认样式。
+
+`@halo-dev/content-css` 内部使用 `@layer components` 组织规则。上面的写法会把它们嵌套到 `halo-plugins.<pluginId>.content.components`，仍然位于插件层内；不要省略 `layer()`，否则这些规则会进入宿主的 `components` 层，绕过插件层隔离并压过插件的其他样式。完整的内容样式、紧凑排版和变量说明见[内容样式](../../../theme/content-styles.md)。
+
 ## 构建后自检 {#checklist}
 
 对产物（例如 `dist/style.css`）确认：
@@ -342,4 +407,5 @@ rg -n '@property|@keyframes|@font-face' dist/style.css
 ## 相关说明
 
 - 组件使用语义颜色的属性和变体见[按钮](../../api-reference/ui/base-components/button.md)、[标签](../../api-reference/ui/base-components/tag.md)和[提示](../../api-reference/ui/base-components/alert.md)。
+- 富文本内容样式见[内容样式](../../../theme/content-styles.md)，插件中的分层接入方式见[渲染富文本内容](#content-css)。
 - 设计变量的完整取值、派生规则和迁移约定由 Halo 仓库中的 `ui/docs/design-tokens/README.md` 维护，随 Halo 版本更新。
