@@ -16,6 +16,12 @@ import ListedPostVo from "../vo/_ListedPostVo.md";
 - 模板路径：`/templates/author.html`
 - 访问路径：`/authors/:name`
 
+:::info 页面可访问条件
+
+自 Halo 2.28.0 起，作者归档页不再要求作者拥有文章贡献者角色。只要 `listByOwner` 返回至少一条当前访问者可见的已发布文章，页面即可访问，否则返回 404（匿名访问时即公开且已发布的文章）。用户不存在时，`author` 会回退到 `ghost` 用户，但 `_resourceReference` 仍使用 URL 中的 `name`。
+
+:::
+
 ## 变量
 
 ### author
@@ -44,7 +50,7 @@ import ListedPostVo from "../vo/_ListedPostVo.md";
     <a th:href="@{${posts.prevUrl}}">
       <span>上一页</span>
     </a>
-    <span th:text="${posts.page} +' / '+ ${posts.total}"></span>
+    <span th:text="${posts.page} +' / '+ ${posts.totalPages}"></span>
     <a th:href="@{${posts.nextUrl}}">
       <span>下一页</span>
     </a>

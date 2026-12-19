@@ -88,17 +88,14 @@ Halo 目前为模板引擎在全局提供了一些变量，本文档将列出已
 <h1 th:text="${theme.spec.displayName}"></h1>
 ```
 
-在静态资源加入版本号参数，以防止升级之后的缓存问题：
+引用主题静态资源时，`ThemeLinkBuilder` 会自动追加主题版本参数（如 `?v=1.0.0`），以避免升级之后的缓存问题，一般无需手写：
 
 ```html
-<link
-  rel="stylesheet"
-  th:href="@{/assets/dist/style.css?v={version}(version=${theme.spec.version})}"
-/>
-<script
-  th:src="@{/assets/dist/main.iife.js?v={version}(version=${theme.spec.version})}"
-></script>
+<link rel="stylesheet" th:href="@{/assets/dist/style.css}" />
+<script th:src="@{/assets/dist/main.iife.js}"></script>
 ```
+
+如果资源链接已经带有查询参数，或者主题未设置 `spec.version`，则不会自动追加。
 
 ## 按登录状态条件渲染
 
@@ -133,7 +130,7 @@ Halo 的模板引擎集成了 Spring Security 方言，可以在任意模板中�
 
 ### 描述
 
-文章详情页（`post.html`）和自定义页面详情页（`page.html`）的模型中包含了统计所需的信息，Halo 会向这些页面的 `<head>` 自动注入异步统计脚本（`/halo-tracker.js`），用于累计对应内容的访问量，即 [PostVo](./finder-apis/post.md#postvo) 等模型中 `stats.visit` 数据的来源。
+文章详情页（`post.html`）和自定义页面详情页（`page.html`）的模型中包含了统计所需的信息，Halo 会向这些页面的 `<head>` 自动注入异步统计脚本（`/halo-tracker.js`），用于累计对应内容的访问量，即 [PostVo](./finder-apis/post.mdx#postvo) 等模型中 `stats.visit` 数据的来源。
 
 主题无需为此手动引入任何脚本，也不要重复注入。Console 中的内容预览请求不会被统计。
 

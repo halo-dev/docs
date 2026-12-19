@@ -34,7 +34,7 @@ git status --short
 3. 从上一正式版升级，确认已有设置仍可读取，新设置有安全的默认值。
 4. 切换到其他主题再切回，确认主题无需手工修复即可恢复工作。
 5. 完成停用和卸载流程，确认不影响站点内容和其他主题。
-6. 在声明范围内的最低 Halo 版本和计划支持的当前版本上重复关键路径；只在新版可用的片段应使用 [`#halo.matchVersion`](./global-variables.md#halomatchversionconstraint) 保护。
+6. 在声明范围内的最低 Halo 版本和计划支持的当前版本上重复关键路径；只在新版可用的片段应使用 [`#halo.matchVersion`](./global-variables.mdx#halomatchversionconstraint) 保护。
 
 不要根据“模板能编译”推断兼容范围。`spec.requires` 应只覆盖实际验证过且功能可接受的 Halo 版本。
 

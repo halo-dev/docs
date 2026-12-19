@@ -51,7 +51,7 @@ customTemplates:
 ```
 
 :::info 修改 theme.yaml 后重载配置
-需要注意，修改 theme.yaml 需要[重载主题配置](../../../guide/use/themes.md#重载主题配置)。
+需要注意，修改 theme.yaml 需要[重载主题配置](../../../guide/use/themes.mdx#重载主题配置)。
 :::
 
 ## 变量
@@ -82,7 +82,7 @@ customTemplates:
     <a th:href="@{${posts.prevUrl}}">
       <span>上一页</span>
     </a>
-    <span th:text="${posts.page} +' / '+ ${posts.total}"></span>
+    <span th:text="${posts.page} +' / '+ ${posts.totalPages}"></span>
     <a th:href="@{${posts.nextUrl}}">
       <span>下一页</span>
     </a>

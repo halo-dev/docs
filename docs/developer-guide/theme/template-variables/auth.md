@@ -7,11 +7,11 @@ Halo 2.20 重构了登录、注册等页面，现在支持通过主题自定义�
 
 考虑到登录、注册页面的复杂性，我们通常建议仅自定义页面样式，或者根据系统中提供的代码片段自行组合，如果要完全自行实现这些页面，请务必进行完整的流程测试，这**可能因为代码逻辑错误导致无法登录**。
 
-这篇文档只会讲解自定义登录、注册等页面的原理，以及一些自定义的场景，**建议在进行代码编写的时候结合系统自带的模板源码**，源码位置：[application/src/main/resources/templates](https://github.com/halo-dev/halo/tree/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/resources/templates)
+这篇文档只会讲解自定义登录、注册等页面的原理，以及一些自定义的场景，**建议在进行代码编写的时候结合系统自带的模板源码**，源码位置：[application/src/main/resources/templates](https://github.com/halo-dev/halo/tree/v2.28.0/application/src/main/resources/templates)
 
 ## 原理讲解
 
-要实现自定义登录、注册等模板，只需要在主题的 `templates` 目录中新建与 Halo 源码中 `application/src/main/resources/templates` 同名的模板文件即可。下面列出认证流程相关的 HTML 模板；国际化资源等其他文件请以源码目录为准：
+要实现自定义登录、注册等模板，只需要在主题的 `templates` 目录中新建与 Halo 源码中 `application/src/main/resources/templates` 同名的模板文件即可。下面列出 Halo 2.28 中认证流程相关的 HTML 模板；国际化资源等其他文件请以源码目录为准：
 
 ```tree
 ├── challenges
@@ -28,6 +28,7 @@ Halo 2.20 重构了登录、注册等页面，现在支持通过主题自定义�
 │   ├── password_reset_email_reset.html         重置密码相关的模板片段
 │   ├── password_reset_email_send.html          发送重置密码邮件相关的模板片段
 │   ├── signup.html                             注册相关的模板片段
+│   ├── switch-user.html                        切换用户身份相关的模板片段
 │   ├── totp.html                               两步验证相关的模板片段
 ├── password-reset
 │   └── email
@@ -41,6 +42,7 @@ Halo 2.20 重构了登录、注册等页面，现在支持通过主题自定义�
 ├── logout.html                                 退出登录页面
 ├── setup.html                                  系统初始化页面
 ├── signup.html                                 注册页面
+├── switch-user.html                            切换用户身份页面
 ```
 
 假设我们要在主题覆盖登录页面（login.html），那么只需要在主题的 templates 目录中新建一个 `login.html` 即可，意味着只要主题提供上方的目录以及对应的模板文件，那么就会优先使用主题的模板。
@@ -160,4 +162,4 @@ Halo 系统自带的布局模板为 `gateway_fragments/layout.html`，所以我�
 </html>
 ```
 
-这样就会只渲染页面结构，但是不包含任何样式，开发者可以自行通过浏览器审查元素，找到对应的 CSS 选择器，然后自行编写样式文件。Halo 系统自带的样式文件为 [application/src/main/resources/static/styles/main.css](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/resources/static/styles/main.css)。
+这样就会只渲染页面结构，但是不包含任何样式，开发者可以自行通过浏览器审查元素，找到对应的 CSS 选择器，然后自行编写样式文件。Halo 系统自带的样式文件为 [application/src/main/resources/static/styles/main.css](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/resources/static/styles/main.css)。

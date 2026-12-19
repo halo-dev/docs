@@ -20,7 +20,7 @@ categoryFinder.getByName(name);
 
 ### 描述
 
-根据 `metadata.name` 获取文章分类。
+根据 `metadata.name` 获取文章分类，不受 `spec.hideFromList` 限制。
 
 ### 参数
 
@@ -53,7 +53,7 @@ categoryFinder.getByNames(names);
 
 ### 描述
 
-根据一组 `metadata.name` 获取文章分类。
+根据一组 `metadata.name` 获取文章分类，不受 `spec.hideFromList` 限制。
 
 ### 参数
 
@@ -85,7 +85,7 @@ categoryFinder.list(page, size);
 
 ### 描述
 
-根据分页参数获取分类列表。
+根据分页参数获取分类列表，不包含 `spec.hideFromList` 为 `true` 的分类。
 
 ### 参数
 
@@ -117,7 +117,7 @@ categoryFinder.listAll();
 
 ### 描述
 
-获取所有文章分类。
+获取所有文章分类，不包含 `spec.hideFromList` 为 `true` 的分类。
 
 ### 参数
 
@@ -148,7 +148,7 @@ categoryFinder.listAsTree();
 
 ### 描述
 
-获取所有文章分类的多层级结构。
+获取所有文章分类的多层级结构，不包含 `spec.hideFromList` 为 `true` 的分类。
 
 ### 参数
 
@@ -170,7 +170,7 @@ List\<[#CategoryTreeVo](#categorytreevo)\>
 </div>
 ```
 
-```html title="/templates/category-tree.html"
+```html title="/templates/modules/category-tree.html"
 <ul th:fragment="next (categories)">
   <li th:fragment="single (categories)" th:each="category : ${categories}">
     <a th:href="@{${category.status.permalink}}">
@@ -193,7 +193,7 @@ categoryFinder.listAsTree(name);
 
 ### 描述
 
-根据分类的 `metadata.name` 获取以该分类为根节点的多层级结构。返回列表的第一个元素是指定的根分类，其 `children` 包含直接子分类；分类不存在时返回空列表。
+根据分类的 `metadata.name` 获取以该分类为根节点的多层级结构。返回列表的第一个元素是指定的根分类，其 `children` 包含直接子分类；分类不存在时返回空列表。即使根分类设置了 `spec.hideFromList`，也可以通过该方法读取其分类树。
 
 **引入版本**：2.1.0
 

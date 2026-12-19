@@ -13,12 +13,15 @@
   "spec": {
     "displayName": "string", // 显示名称
     "slug": "string", // 别名，通常用于生成 status.permalink
+    "description": "string", // 描述
     "color": "#F9fEB1", // 背景颜色
     "cover": "string", // 封面图
   },
   "status": {
     "permalink": "string", // 固定链接
+    "postCount": 0, // 关联的文章总数
+    "visiblePostCount": 0, // 已发布且公开的文章数
   },
-  "postCount": 0, // 文章数量
+  "postCount": 0, // 文章数量，取 status.visiblePostCount（为空时为 0）
 }
 ```

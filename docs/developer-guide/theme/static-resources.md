@@ -17,8 +17,10 @@ description: 在 Halo 主题中通过 Thymeleaf 资源链接和 theme.assets() A
 其中 `@{/assets/dist/style.css}` 表示引用 `/templates/assets/dist/style.css` 文件。最终会被渲染为：
 
 ```html
-<link rel="stylesheet" href="/themes/my-theme/assets/dist/style.css" />
+<link rel="stylesheet" href="/themes/my-theme/assets/dist/style.css?v=1.0.0" />
 ```
+
+当主题的 `spec.version` 非空、资源链接没有已有查询参数，且不是目录路径时，`ThemeLinkBuilder` 会自动追加 `?v={version}`，用于避免主题升级后的浏览器缓存问题，无需在模板中手写版本参数。已有查询参数、目录路径或主题未设置版本时不会追加。
 
 ## API 引用
 
@@ -34,7 +36,7 @@ description: 在 Halo 主题中通过 Thymeleaf 资源链接和 theme.assets() A
 <script th:inline="javascript">
   loadScript('[(${#theme.assets("/dist/main.iife.js")})]');
 
-  // loadScript('/themes/my-theme/assets/dist/main.iife.js');
+  // loadScript('/themes/my-theme/assets/dist/main.iife.js?v=1.0.0');
 
   function loadScript(url) {
     return new Promise(function (resolve, reject) {

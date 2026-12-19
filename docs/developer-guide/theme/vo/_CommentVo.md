@@ -25,6 +25,8 @@
     },
     "userAgent": "string", // 评论者 UserAgent 信息
     "ipAddress": "", // 公开查询中已脱敏
+    "approvedTime": "2022-11-20T12:16:19.788Z", // 审核通过时间
+    "creationTime": "2022-11-20T12:16:19.788Z", // 创建时间，未设置时取 metadata.creationTimestamp
     "priority": 0, // 排序字段
     "top": false, // 是否置顶
     "allowNotification": true, // 是否允许通知
@@ -43,6 +45,7 @@
     "lastReplyTime": "2022-11-20T12:16:19.788Z",
     "replyCount": 0, // 回复总数，包含未公开回复
     "visibleReplyCount": 0, // 已审核且未隐藏的公开回复数
+    "pendingReplyCount": 0, // 待审核的回复数
     "unreadReplyCount": 0,
     "hasNewReply": true, // 是否有新回复
   },
@@ -57,5 +60,6 @@
   "stats": {
     "upvote": 0, // 点赞数量
   },
+  "permalink": "string", // 评论的页面链接，自 Halo 2.28.0 起可用
 }
 ```

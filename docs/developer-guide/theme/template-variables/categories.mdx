@@ -30,7 +30,7 @@ List\<[#CategoryTreeVo](#categorytreevo)\>
 </ul>
 ```
 
-```html title="/templates/category-tree.html"
+```html title="/templates/modules/category-tree.html"
 <ul th:fragment="next (categories)">
   <li th:fragment="single (categories)" th:each="category : ${categories}">
     <a th:href="@{${category.status.permalink}}">
