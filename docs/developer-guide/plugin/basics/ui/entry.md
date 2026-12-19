@@ -23,11 +23,11 @@ export default definePlugin({
 
 ## PluginModule 字段
 
-`definePlugin` 接收并返回一个 `PluginModule`。请直接使用 `@halo-dev/ui-shared` 提供的类型和 IDE 提示，不要把包内的完整类型定义复制到插件项目中；扩展点会随 Halo 版本演进，当前列表和参数类型请参考[扩展点和定制化](../../extension-points/ui/index.md)。
+`definePlugin` 接收并返回一个 `PluginModule`。请直接使用 `@halo-dev/ui-shared` 提供的类型和 IDE 提示，不要把包内的完整类型定义复制到插件项目中；扩展点会随 Halo 版本演进，当前列表和参数类型请参考[扩展点和定制化](../../extension-points/ui/index.mdx)。
 
 - `formkit`：FormKit 相关扩展定义。
   - `inputs`：自定义 FormKit 输入组件定义，key 为在 FormKit Schema 中使用的 `$formkit` 类型名称，value 为 FormKit input definition。详细文档可参考 [FormKit 扩展](../../api-reference/ui/formkit.md)。
 - `components`：组件列表，key 为组件名称，value 为组件对象，在此定义之后，加载插件时会自动注册到 Vue App 全局。
 - `routes`：Console 控制台路由定义，详细文档可参考 [路由定义](../../api-reference/ui/route.md)
 - `ucRoutes`：UC 个人中心路由定义，详细文档可参考 [路由定义](../../api-reference/ui/route.md)
-- `extensionPoints`：扩展点定义，详细文档可参考 [扩展点](../../extension-points/ui/index.md)
+- `extensionPoints`：扩展点定义，详细文档可参考 [扩展点](../../extension-points/ui/index.mdx)
