@@ -11,13 +11,13 @@ description: 通过 settings.yaml 和 FormKit 表单定义 Halo 主题设置项�
 
 | 能力                                      | 配置位置                   | 主题中的用法                                                           |
 | ----------------------------------------- | -------------------------- | ---------------------------------------------------------------------- |
-| 站点 Logo、favicon                        | Console 系统设置           | `site.logo`、`site.favicon`                                            |
+| 站点 Logo（浅色和深色）、favicon          | Console 系统设置           | `site.logo`、`site.darkLogo`、`site.favicon`                           |
 | 站点标题、描述、关键词和搜索引擎策略      | Console 系统设置           | 使用 `site` 变量，并遵循[搜索引擎优化](./seo.md)中的自动注入规则       |
 | 全局 `<head>`、内容页 `<head>` 和页脚代码 | Console 系统设置的代码注入 | Halo 自动处理 head 注入；公共布局在 `</body>` 前提供 `<halo:footer />` |
 | 配色、布局、卡片样式和主题组件开关        | 主题设置                   | `theme.config.[group].[name]`                                          |
 | 仅该主题需要的品牌变体                    | 可选主题设置               | 明确标为覆盖项，并回退到对应的 `site` 值                               |
 
-`theme.yaml` 中的 `spec.logo` 是 Console 中用于展示主题自身的图标，不是站点前台 Logo。前台默认应使用 `site.logo`：
+`theme.yaml` 中的 `spec.logo` 是 Console 中用于展示主题自身的图标，不是站点前台 Logo。前台默认应使用 `site.logo`，深色模式下使用 `site.darkLogo`，未配置深色主题 Logo 时会自动回退为 `site.logo`：
 
 ```html
 <img
@@ -27,11 +27,19 @@ description: 通过 settings.yaml 和 FormKit 表单定义 Halo 主题设置项�
 />
 ```
 
-如果主题确实需要深色专用 Logo，可以只提供可选覆盖项，并回退到系统 Logo：
+```html
+<img
+  th:if="${not #strings.isEmpty(site.darkLogo)}"
+  th:src="${site.darkLogo}"
+  th:alt="${site.title}"
+/>
+```
+
+如果主题确实需要额外的深色专用 Logo 变体，可以只提供可选覆盖项，并回退到系统深色主题 Logo：
 
 ```html
 <img
-  th:src="${theme.config.brand?.dark_logo ?: site.logo}"
+  th:src="${theme.config.brand?.dark_logo ?: site.darkLogo}"
   th:alt="${site.title}"
 />
 ```

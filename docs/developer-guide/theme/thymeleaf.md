@@ -91,7 +91,7 @@ Thymeleaf 主要使用以下五类标准表达式：
 ```html
 <a th:target="${menuItem.spec.target?.value}"></a>
 <img
-  th:src="${theme.config.brand?.dark_logo ?: site.logo}"
+  th:src="${theme.config.brand?.dark_logo ?: site.darkLogo}"
   th:alt="${site.title}"
 />
 ```

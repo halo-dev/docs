@@ -3,6 +3,12 @@ title: API 变更日志
 description: 按 Halo 版本记录主题开发 API 的新增与变更，涵盖 UI 扩展、页面布局契约、Finder API、FormKit 表单组件和模板表达式，便于判断兼容范围并完成适配
 ---
 
+## 2.28.1
+
+### 站点设置 > 新增深色主题 Logo 与 `site.darkLogo`
+
+自 Halo 2.28.1 起，站点基本设置支持分别配置浅色主题 Logo 和深色主题 Logo，主题可通过 `site.darkLogo` 读取深色主题 Logo；未配置或仅包含空白字符时，`site.darkLogo` 会自动回退为 `site.logo`。详细文档可查阅：[站点设置](../../guide/use/settings.md#基本设置)和[全局变量](./global-variables.mdx#site)。
+
 ## 2.28.0
 
 ### 内容样式 > 新增 `@halo-dev/content-css` 包
