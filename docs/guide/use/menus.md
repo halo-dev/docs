@@ -5,22 +5,25 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 
 菜单功能用于管理网站上的导航菜单，目前 Halo 支持配置多个菜单组。
 
-![Menus](/img/user-guide/menus/menus-2.26.png)
+![Menus](/img/user-guide/menus/menus-2.28.png)
 
 说明：
 
-1. 左边为菜单列表，右边为所选菜单的菜单项列表。
-2. 点击左边的菜单可以切换菜单项列表。
+1. 顶部为菜单切换器，显示当前菜单的名称、菜单项数量和主菜单标记，下方为所选菜单的菜单项列表。
+2. 点击菜单名称可以在下拉列表中切换其他菜单。
+3. 打开菜单管理页面时，会默认选中系统设置中的主菜单；如果没有设置主菜单，或者主菜单已被删除，则选中菜单列表中的第一个菜单。
+
+> 从 Halo 2.28 开始，菜单列表改为页面顶部的切换器，不再占用左侧栏。
 
 ## 创建菜单
 
-点击左边菜单列表底部的 **新建** 可以打开新建菜单的对话框，输入名称即可创建。
+点击菜单切换器展开下拉列表，选择底部的 **新建菜单** 可以打开新建菜单的对话框，输入名称即可创建。
 
-![Create menu](/img/user-guide/menus/create-menu.png)
+![Menu switcher](/img/user-guide/menus/menu-switcher-2.28.png)
 
-![Menu operation](/img/user-guide/menus/menu-operation-2.26.png)
+![Create menu](/img/user-guide/menus/create-menu-2.28.png)
 
-点击菜单条目的操作按钮可以展开操作选项，包括：
+点击菜单切换器右侧的 **菜单操作** 按钮可以展开操作选项，包括：
 
 1. **设置为主菜单**：设置当前菜单为主菜单，主菜单会在网站导航栏中显示（具体需要以主题的实现为准）。
 2. **克隆**：复制当前菜单及其菜单项，用于快速创建结构相近的新菜单。此功能从 Halo 2.24 开始提供。
@@ -29,9 +32,9 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 
 ## 创建菜单项
 
-点击菜单项列表右上角的 **新建** 可以打开新建菜单的对话框。
+点击菜单项列表右上角的 **新建菜单项** 可以打开新建菜单的对话框。
 
-![Create menu item](/img/user-guide/menus/create-menu-item.png)
+![Create menu item](/img/user-guide/menus/create-menu-item-2.28.png)
 
 表单项说明：
 
@@ -46,11 +49,11 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 4. **链接地址**：当类型为自定义链接时，可以输入任意的链接地址，当类型为文章、自定义页面、分类、标签时，会自动生成链接地址。
 5. **打开方式**：链接的打开方式。
 
-![Create menu item 2](/img/user-guide/menus/create-menu-item-2.png)
+![Create menu item 2](/img/user-guide/menus/create-menu-item-2-2.28.png)
 
 上图是类型选择 **分类** 时的表单，可以选择分类。
 
-![Menu item operation](/img/user-guide/menus/menu-item-operation-2.26.png)
+![Menu item operation](/img/user-guide/menus/menu-item-operation-2.28.png)
 
 点击菜单项条目的操作按钮可以展开操作选项，包括：
 
@@ -62,4 +65,4 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 
 你可以按住菜单项前的图标，通过拖拽来调整菜单项间的层级关系和顺序。
 
-![Sort](/img/user-guide/menus/sort.gif)
+![Sort](/img/user-guide/menus/sort-2.28.gif)
