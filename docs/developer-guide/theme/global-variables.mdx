@@ -26,10 +26,16 @@ Halo 目前为模板引擎在全局提供了一些变量，本文档将列出已
 <h1 th:text="${site.title}"></h1>
 ```
 
-显示站点 Logo：
+显示站点浅色主题 Logo：
 
 ```html
 <img th:src="${site.logo}" alt="Logo" />
+```
+
+显示站点深色主题 Logo（`site.darkLogo` 自 Halo 2.28.1 起提供，未配置时自动回退为 `site.logo`）：
+
+```html
+<img th:src="${site.darkLogo}" alt="Logo" />
 ```
 
 显示当前 Halo 版本：
