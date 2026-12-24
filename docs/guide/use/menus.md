@@ -21,7 +21,7 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 
 ![Menu switcher](/img/user-guide/menus/menu-switcher-2.28.png)
 
-![Create menu](/img/user-guide/menus/create-menu.png)
+![Create menu](/img/user-guide/menus/create-menu-2.28.png)
 
 点击菜单切换器右侧的 **菜单操作** 按钮可以展开操作选项，包括：
 
@@ -34,7 +34,7 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 
 点击菜单项列表右上角的 **新建菜单项** 可以打开新建菜单的对话框。
 
-![Create menu item](/img/user-guide/menus/create-menu-item.png)
+![Create menu item](/img/user-guide/menus/create-menu-item-2.28.png)
 
 表单项说明：
 
@@ -49,11 +49,11 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 4. **链接地址**：当类型为自定义链接时，可以输入任意的链接地址，当类型为文章、自定义页面、分类、标签时，会自动生成链接地址。
 5. **打开方式**：链接的打开方式。
 
-![Create menu item 2](/img/user-guide/menus/create-menu-item-2.png)
+![Create menu item 2](/img/user-guide/menus/create-menu-item-2-2.28.png)
 
 上图是类型选择 **分类** 时的表单，可以选择分类。
 
-![Menu item operation](/img/user-guide/menus/menu-item-operation-2.26.png)
+![Menu item operation](/img/user-guide/menus/menu-item-operation-2.28.png)
 
 点击菜单项条目的操作按钮可以展开操作选项，包括：
 
@@ -65,4 +65,4 @@ description: Halo 网站导航菜单：多菜单组、主菜单、菜单项与�
 
 你可以按住菜单项前的图标，通过拖拽来调整菜单项间的层级关系和顺序。
 
-![Sort](/img/user-guide/menus/sort.gif)
+![Sort](/img/user-guide/menus/sort-2.28.gif)
