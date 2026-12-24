@@ -48,6 +48,8 @@ public class MomentRouter {
 
 `ModelConst.TEMPLATE_ID` 对应模板变量 `_templateId`。建议使用 `plugin:<plugin.yaml metadata.name>:<page>` 形式的稳定值，便于 Head 处理器、SEO 插件和其他渲染扩展识别插件页面。模板名称、模型字段和 `_templateId` 都属于主题集成契约，不应在兼容版本中随意修改。
 
+如果插件页面代表单个可本地化资源（例如详情页或分类归档页），还需要在模型中使用 `ModelConst.RESOURCE_REFERENCE`（模板变量 `_resourceReference`）提供当前资源的 `Ref`。首页、不代表单个资源的普通列表页和错误页不设置该变量。完整的语言上下文、资源标识和 SEO 适配见[适配内容本地化](../../interaction/content-localization.md#resource-reference)。
+
 ## 复用当前主题页面布局
 
 从 Halo 2.26.0 开始，如果插件提供的前台页面希望复用当前主题的页头、页脚和整体页面外壳，可以在插件模板中调用 `layout :: html(...)`：
