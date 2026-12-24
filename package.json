@@ -11,7 +11,7 @@
     "preview": "rs doc preview"
   },
   "dependencies": {
-    "@rspress/core": "^2.2.0",
+    "@rspress/core": "^2.2.1",
     "rspress-plugin-file-tree": "^1.0.7",
     "rspress-plugin-google-analytics": "^1.0.1",
     "rspress-plugin-mermaid": "^1.0.3"
@@ -25,7 +25,7 @@
     "@rsbuild/plugin-sass": "^2.0.1",
     "@rsbuild/plugin-tailwindcss": "^2.0.5",
     "@rsbuild/plugin-vue": "^2.0.1",
-    "@rspress/plugin-preview": "2.2.0",
+    "@rspress/plugin-preview": "2.2.1",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@tailwindcss/forms": "^0.5.11",
