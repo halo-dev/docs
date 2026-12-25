@@ -1,8 +1,4 @@
 [
-  {
-    "type": "section-header",
-    "label": "开始开发"
-  },
   "introduction",
   "prepare",
   "ai",
@@ -14,23 +10,19 @@
     "collapsed": true
   },
   {
-    "type": "section-header",
-    "label": "开发指南"
-  },
-  {
-    "type": "dir",
+    "type": "dir-section-header",
     "name": "basics",
     "label": "基础",
     "collapsed": true
   },
   {
-    "type": "dir",
+    "type": "dir-section-header",
     "name": "api-reference",
     "label": "API 参考",
     "collapsed": true
   },
   {
-    "type": "dir",
+    "type": "dir-section-header",
     "name": "extension-points",
     "label": "扩展点和定制化",
     "collapsed": true
