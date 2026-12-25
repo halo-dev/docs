@@ -47,6 +47,10 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 新增基于 Reka UI 的 `VPopover`，用于在触发元素旁展开包含表单或提示内容的浮动面板，支持受控打开状态、多种弹出位置和碰撞检测。详细文档请参考[浮层](./api-reference/ui/base-components/popover.md)。
 
+### 新增滚动区域组件 VScrollArea
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增基于 Reka UI ScrollArea 的 `VScrollArea`，用于为有高度约束的内容区域提供统一的滚动条样式，支持 `hover`、`scroll`、`auto`、`always`、`glimpse` 五种显示策略，纵向、横向或双向滚动，以及 `scrollTo()` 方法。详细文档请参考[滚动区域](./api-reference/ui/base-components/scroll-area.md)。
+
 ### 下拉菜单改为 Reka UI 实现并支持键盘导航
 
 从 Halo 2.28.0 开始，`VDropdown` 改为基于 Reka UI 的 DropdownMenu 实现，导出的组件、指令和类型保持不变，并补齐菜单语义、键盘导航、子菜单和 `checkable` 菜单项。行为变化：`triggers` 默认值由 `hover`、`focus` 改为 `["click"]`，`distance` 默认值由 0 改为 5；floating-vue 特有的 `theme`、`disabled` 属性和 `hover`、`focus` 触发方式不再生效。详细文档请参考[下拉菜单](./api-reference/ui/base-components/dropdown.md)。
@@ -58,6 +62,10 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 ### Console 与用户中心固定 CSS 层序
 
 从 Halo 2.28.0 开始，Console 和用户中心的 `<head>` 首个样式块固定声明 `@layer properties, theme, base, halo-plugins, components, utilities`，插件样式改为插入在这条声明之后。插件将样式输出到 `halo-plugins` 层后，可避免被宿主重置压制或覆盖宿主组件；未分层的插件仍优先于所有层。详细说明请参考[样式与设计变量](./basics/ui/styles.md)。
+
+### 新增 `@halo-dev/content-css` 富文本样式包
+
+从 Halo 2.28.0 开始，新增只包含 CSS 的 `@halo-dev/content-css`，通过 `.halo-content` 统一文章、评论、通知等富文本的排版，并提供 Console 和用户中心的 `presets/halo-ui.css` 映射。插件应通过 `layer(halo-plugins.<pluginId>.content)` 引入，避免包内的 `@layer components` 直接进入宿主层。详细说明请参考[样式与设计变量 > 渲染富文本内容](./basics/ui/styles.md#content-css)和[内容样式](../theme/content-styles.md)。
 
 ### 组件库内置文案跟随界面语言
 
@@ -73,6 +81,14 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 
 从 Halo 2.28.0 开始，`VButton` 新增 `variant`、`shape`、`label` 和 `as` 属性，仅含图标的按钮自动改为正方形布局。行为变化：`circle` 和 `ghost` 标记为废弃但仍可用；`VModal` 的 `actions` 插槽不再为裸 `<span>` 提供样式，插件应改用 `VButton`。详细说明请参考[按钮](./api-reference/ui/base-components/button.md)和 [VModal 弹窗](./api-reference/ui/base-components/modal.md)。
 
+### VButton 支持原生表单类型
+
+从 Halo 2.28.0 开始，`VButton` 新增 `nativeType` 属性，用于设置原生 `<button>` 的 `type`（`button`、`submit` 或 `reset`），默认为 `button`；`type` 属性仍作为 `color` 的旧别名，不用于表单提交。详细说明请参考[按钮](./api-reference/ui/base-components/button.md)。
+
+### VSwitch 支持原生表单提交
+
+从 Halo 2.28.0 开始，`VSwitch` 新增 `name` 和 `required` 属性，可以将开关状态提交到所属原生表单，并校验必须开启才能提交。详细说明请参考[开关](./api-reference/ui/base-components/switch.md)。
+
 ### 标签支持尺寸、语义色与交互状态
 
 从 Halo 2.28.0 开始，`VTag` 新增 `size`、`variant`、`closable`、`disabled`、`clickable`、`checkable`、`maxWidth`、`color`、`dot` 等属性，支持单行省略、内置关闭按钮和交互状态。行为变化：标签默认不再显示手型光标和悬停效果，依赖点击标签跳转或筛选的插件需要显式设置 `clickable`；`styles` 已废弃，请改用原生 `style` 或 `customColor`。详细说明请参考[标签](./api-reference/ui/base-components/tag.md)。
@@ -81,6 +97,10 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VBadge`，用于展示计数、短文本、状态点或图标徽标，支持独立显示或叠加在头像、按钮和图标上。详细说明请参考[徽标](./api-reference/ui/base-components/badge.md)。
 
+### VCard 新增标题、工具栏插槽与布局属性
+
+从 Halo 2.28.0 开始，`VCard` 新增 `#title`、`#toolbar` 插槽和 `flush`、`fullHeight`、`scrollable`、`overflow`、`bodyStyle`、`variant`、`hoverable`、`shadow`、`as` 属性，默认外观与已有用法保持不变。详细说明请参考[卡片](./api-reference/ui/base-components/card.md)。
+
 ### 提示组件改为柔和底色外观并新增描边变体
 
 从 Halo 2.28.0 开始，`VAlert` 默认改为无边框的柔和底色外观，并新增 `variant="outline"` 描边变体；关闭按钮由 `div[role="button"]` 改为原生 `<button>` 并带有键盘焦点环。依赖旧边框或内部结构的自定义样式需要调整。详细说明请参考[提示](./api-reference/ui/base-components/alert.md)。
@@ -88,6 +108,10 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 ### 提示、加载、空状态与标签补充无障碍语义
 
 从 Halo 2.28.0 开始，`VAlert`、`VLoading`、`VEmpty` 和 `VTag` 补充无障碍语义与键盘交互支持：新增 `role`、`live`、`label` 等属性和对应类型导出，默认播报级别按颜色或状态确定，并可显式覆盖或关闭；`VTag` 同时设置 `closable` 与 `clickable` 或 `checkable` 时会拆分交互按钮，避免按钮嵌套。详细说明请参考[提示](./api-reference/ui/base-components/alert.md)、[加载中](./api-reference/ui/base-components/loading.md)、[空状态](./api-reference/ui/base-components/empty.md)和[标签](./api-reference/ui/base-components/tag.md)。
+
+### VEmpty 支持紧凑模式与自定义标题
+
+从 Halo 2.28.0 开始，`VEmpty` 新增 `size`、`showImage`、`imageAlt` 属性和 `#title` 插槽，支持紧凑的纯文字空状态；`size="sm"` 会缩小插图、间距和内边距，`showImage: false` 会隐藏插图。详细说明请参考[空状态](./api-reference/ui/base-components/empty.md)。
 
 ### 状态点统一语义化颜色属性并新增尺寸和无障碍说明
 
@@ -121,6 +145,10 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 
 从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VSegmentedControl`，用于在少量互斥选项之间切换，支持文字、图标、徽标、尺寸、水平或垂直排列及禁用状态，并提供单选组语义和方向键切换。详细文档请参考[分段控件](./api-reference/ui/base-components/segmented-control.md)。
 
+### 新增折叠面板组件 VAccordion
+
+从 Halo 2.28.0 开始，`@halo-dev/components` 新增 `VAccordion` 和 `VAccordionItem`，基于 Reka UI 的 Accordion 提供单开或多开模式、多种外观、箭头位置、标题层级、禁用状态和自定义内容等能力。详细文档请参考[折叠面板](./api-reference/ui/base-components/accordion.md)。
+
 ### 选项卡支持图标、徽标、禁用状态与持久化面板
 
 从 Halo 2.28.0 开始，`VTabItem` 新增 `icon`、`badge`、`disabled`、`ariaLabel` 和 `persistent` 属性，`VTabs` 与 `VTabbar` 新增 `flush` 属性，并补齐键盘交互与 ARIA 语义；原有用法不需要修改。详细说明请参考[选项卡](./api-reference/ui/base-components/tabs.md)。
@@ -136,6 +164,10 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 ### UI 路由菜单支持手动展开子菜单
 
 从 Halo 2.28.0 开始，插件路由的 `meta.menu` 新增 `manualExpand` 字段，设为 `true` 时单击菜单项只跳转、不展开子菜单；默认值为 `false`，行为不变。详细说明请参考[路由定义](./api-reference/ui/route.md)。
+
+### VMenu 新增折叠与父项导航控制
+
+从 Halo 2.28.0 开始，`VMenu` 新增 `collapsed` 属性，支持折叠为仅显示顶部菜单项图标的导航；`VMenuItem` 新增 `navigable` 和 `manualExpand` 属性，用于控制点击父项是否触发 `select` 事件，以及是否禁用 `openIds` 中自身 ID 的自动展开。详细说明请参考[菜单](./api-reference/ui/base-components/menu.md)。
 
 ### 表单定义 > `array` 组件支持折叠面板模式
 
@@ -175,7 +207,7 @@ import upgradePrompt from "./_upgrade-2.28-prompt.md?raw";
 
 ### 新增插件驱动的内容本地化扩展点与展示读取边界
 
-从 Halo 2.28.0 开始，Core 提供内容本地化的只读展示边界：新增内容本地化扩展点与共享事件 `LocalizableResourceChangedEvent`，并提供 `resourcePresentationService` 与只读的 `ReactivePresentationExtensionClient` 用于公开读取；写入、Console 与内部流程继续使用 `ReactiveExtensionClient`。详细说明请参考[非 Extension 本地化数据源](./extension-points/server/localizable-data-source.md)、[扩展客户端](./api-reference/server/extension-client.md)和[设置获取器](./api-reference/server/setting-fetcher.md)。
+从 Halo 2.28.0 开始，Core 提供内容本地化的只读展示边界：公开读取应使用 `resourcePresentationService` 或只读的 `ReactivePresentationExtensionClient`；写入、Console 与内部流程继续使用 `ReactiveExtensionClient`。非 Extension 数据源可通过 `LocalizableDataSource` 和共享事件 `LocalizableResourceChangedEvent` 接入。另外，在启用本地化插件时，通过 `ReactiveSettingFetcher` 读取插件设置以及公开 API 的 `language` 参数也会返回当前语言的展示结果。插件的字段对接、自定义路由和 SEO 适配请参考[适配内容本地化](./interaction/content-localization.md)，接口细节请参考[非 Extension 本地化数据源](./extension-points/server/localizable-data-source.md)、[扩展客户端](./api-reference/server/extension-client.md)和[设置获取器](./api-reference/server/setting-fetcher.md)。
 
 ### 公开 API 支持可选的 language 查询参数
 

@@ -44,6 +44,7 @@ import { VButton } from "@halo-dev/components";
 | [描述列表 VDescription](./description.md) | 以键值对形式展示详情               |
 | [页头 VPageHeader](./header.md)           | 页面标题与操作区域                 |
 | [页面外壳 VPageShell](./page-shell.md)    | 统一的页头、页面边距与全高布局     |
+| [滚动区域 VScrollArea](./scroll-area.md)  | 统一滚动条样式的内容容器           |
 | [标签 VTag](./tag.md)                     | 状态或分类标记                     |
 | [徽标 VBadge](./badge.md)                 | 计数、文本、状态点与图标徽标       |
 | [状态点 VStatusDot](./status.md)          | 表示运行状态的小圆点               |

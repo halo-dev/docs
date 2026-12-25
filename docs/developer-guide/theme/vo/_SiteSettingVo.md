@@ -4,9 +4,10 @@
   "subtitle": "string", // 站点副标题
   "url": "string", // 站点的外部访问链接
   "version": "string", // 当前 Halo 版本
-  "logo": "string", // Logo 地址
+  "logo": "string", // 浅色主题 Logo 地址
+  "darkLogo": "string", // 深色主题 Logo 地址，未配置时回退为 logo（引入版本：2.28.1）
   "favicon": "string", // Favicon 地址
-  "language": "string", // 站点语言
+  "language": "string", // 启用本地化时为当前目标语言标签，否则为站点配置值
   "allowRegistration": false, // 是否允许注册
   "post": {
     // 文章相关设置

@@ -13,6 +13,7 @@
   "spec": {
     "displayName": "string", // 显示名称，但是不要直接使用这个字段进行显示，最终字段为 status.displayName
     "href": "string", // 链接，同样不要直接使用这个字段，最终字段为 status.href
+    "routeRef": "archives", // 内置主题路由，可选 archives、categories、tags，解析结果用于 status.href
     "priority": 0, // 排序字段
     "menuName": "string", // 所属菜单的 metadata.name，自 Halo 2.26.0 起作为菜单归属依据
     "parent": "string", // 父菜单项的 metadata.name，根菜单项为空

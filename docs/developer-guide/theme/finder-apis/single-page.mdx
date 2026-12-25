@@ -73,7 +73,7 @@ singlePageFinder.list(page, size);
 
 ### 描述
 
-根据分页参数获取独立页面列表。
+根据分页参数获取独立页面列表。默认按 `spec.pinned desc, spec.pinnedPriority desc` 排序；`spec.pinnedPriority` 与文章一致，是索引派生字段（置顶时取 `spec.priority`，否则为 `0`），不是持久化字段。
 
 ### 参数
 

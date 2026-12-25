@@ -79,4 +79,4 @@ public class PluginAuthenticationHandler implements ServerAuthenticationSuccessH
 
 设备管理、记住我等机制都依赖登录增强器。每次认证结果只应调用一次：仅实现 `UsernamePasswordAuthenticationManager` 时，Halo 内置的成功和失败处理器已经负责调用，无需在认证管理器中重复调用；自行处理完整登录流程时才需要显式调用。
 
-源码参考：[登录成功处理器](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/security/authentication/LoginSuccessHandler.java)、[登录失败处理器](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/security/authentication/LoginFailureHandler.java)。
+源码参考：[登录成功处理器](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/security/authentication/LoginSuccessHandler.java)、[登录失败处理器](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/security/authentication/LoginFailureHandler.java)。

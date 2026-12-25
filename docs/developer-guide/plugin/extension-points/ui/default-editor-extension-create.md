@@ -59,7 +59,7 @@ export interface ExtensionOptions {
 }
 ```
 
-完整定义参考当前版本的 [`ExtensionOptions`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/types/index.ts)。
+完整定义参考当前版本的 [`ExtensionOptions`](https://github.com/halo-dev/halo/blob/v2.28.0/ui/packages/editor/src/types/index.ts)。
 
 #### 1. 顶部工具栏扩展
 
@@ -113,7 +113,7 @@ export interface ToolbarItemComponentProps {
 }
 ```
 
-如下为 [`Bold`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/extensions/bold/index.ts) 扩展中对于 `getToolbarItems` 的扩展示例：
+如下为 [`Bold`](https://github.com/halo-dev/halo/blob/v2.28.0/ui/packages/editor/src/extensions/bold/index.ts) 扩展中对于 `getToolbarItems` 的扩展示例：
 
 ```ts
 addOptions() {
@@ -185,7 +185,7 @@ export interface ToolboxItemComponentProps {
 }
 ```
 
-如下为 [`Table`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/extensions/table/index.ts) 扩展中对于 `getToolboxItems` 工具箱的扩展示例：
+如下为 [`Table`](https://github.com/halo-dev/halo/blob/v2.28.0/ui/packages/editor/src/extensions/table/index.ts) 扩展中对于 `getToolboxItems` 工具箱的扩展示例：
 
 ```ts
 addOptions() {
@@ -244,7 +244,7 @@ export interface CommandMenuItemType {
 }
 ```
 
-如下为 [`Table`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/extensions/table/index.ts) 扩展中对于 `getCommandMenuItems` 的扩展示例：
+如下为 [`Table`](https://github.com/halo-dev/halo/blob/v2.28.0/ui/packages/editor/src/extensions/table/index.ts) 扩展中对于 `getCommandMenuItems` 的扩展示例：
 
 ```ts
 addOptions() {
@@ -298,9 +298,9 @@ addOptions() {
 getBubbleMenu?: ({ editor }: { editor: Editor }) => NodeBubbleMenuType;
 ```
 
-`NodeBubbleMenuType` 使用 Floating UI 定位，通过 `options` 配置位置，通过 `getReferencedVirtualElement` 指定锚点；旧版的 `tippyOptions` 和 `getRenderContainer` 已不再支持。完整字段参考 [`BubbleMenuProps`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/types/index.ts)。
+`NodeBubbleMenuType` 使用 Floating UI 定位，通过 `options` 配置位置，通过 `getReferencedVirtualElement` 指定锚点；旧版的 `tippyOptions` 和 `getRenderContainer` 已不再支持。完整字段参考 [`BubbleMenuProps`](https://github.com/halo-dev/halo/blob/v2.28.0/ui/packages/editor/src/types/index.ts)。
 
-如下为 [`Table`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/extensions/table/index.ts) 扩展中对于 `getBubbleMenu` 的实现：
+如下为 [`Table`](https://github.com/halo-dev/halo/blob/v2.28.0/ui/packages/editor/src/extensions/table/index.ts) 扩展中对于 `getBubbleMenu` 的实现：
 
 ```ts
 addOptions() {
@@ -417,7 +417,7 @@ getDraggableMenuItems?: ({
 }) => DragButtonType | DragButtonType[];
 ```
 
-菜单项可以通过 `key` 合并同级项，通过 `extendsKey` 扩展已有项；`title` 函数会收到当前的 `editor`、`node` 和 `pos`。完整字段参考 [`DragButtonItemProps`](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/ui/packages/editor/src/types/index.ts)。
+菜单项可以通过 `key` 合并同级项，通过 `extendsKey` 扩展已有项；`title` 函数会收到当前的 `editor`、`node` 和 `pos`。完整字段参考 [`DragButtonItemProps`](https://github.com/halo-dev/halo/blob/v2.28.0/ui/packages/editor/src/types/index.ts)。
 
 #### 6. 快捷键扩展
 

@@ -11,21 +11,21 @@
     "preview": "rs doc preview"
   },
   "dependencies": {
-    "@rspress/core": "^2.2.0",
+    "@rspress/core": "^2.2.1",
     "rspress-plugin-file-tree": "^1.0.7",
     "rspress-plugin-google-analytics": "^1.0.1",
     "rspress-plugin-mermaid": "^1.0.3"
   },
   "devDependencies": {
-    "@halo-dev/components": "https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5aa174b",
-    "@halo-dev/design-tokens": "https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5aa174b",
+    "@halo-dev/components": "2.28.0",
+    "@halo-dev/design-tokens": "2.28.0",
     "@iconify-json/mingcute": "^1.2.8",
     "@iconify-json/ph": "^1.2.2",
     "@iconify-json/simple-icons": "^1.2.99",
     "@rsbuild/plugin-sass": "^2.0.1",
     "@rsbuild/plugin-tailwindcss": "^2.0.5",
     "@rsbuild/plugin-vue": "^2.0.1",
-    "@rspress/plugin-preview": "2.2.0",
+    "@rspress/plugin-preview": "2.2.1",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@tailwindcss/forms": "^0.5.11",

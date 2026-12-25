@@ -425,6 +425,21 @@
   overflow-y: auto;
 }
 
+.rp-sidebar-group__items > .rp-sidebar-section-header {
+  margin-left: 20px;
+}
+
+.rp-sidebar-group__items .rp-sidebar-group__items > .rp-sidebar-section-header {
+  margin-left: 40px;
+}
+
+.rp-sidebar-group__items
+  .rp-sidebar-group__items
+  .rp-sidebar-group__items
+  > .rp-sidebar-section-header {
+  margin-left: 60px;
+}
+
 @media (max-width: 768px) {
   .rp-doc-layout__sidebar {
     padding-bottom: var(--rp-sidebar-padding);

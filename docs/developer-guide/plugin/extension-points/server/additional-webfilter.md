@@ -75,4 +75,4 @@ spec:
 
 - [OAuth2 第三方登录插件](https://github.com/halo-sigs/plugin-oauth2)
 - [瞬间插件旧 RSS 地址重定向](https://github.com/halo-sigs/plugin-moments/blob/d376174fd1cd9f9a1cb03d4685ad60630f7bb3c2/src/main/java/run/halo/moments/rss/OldRssRouteRedirectionFilter.java)
-- [Halo 对附加过滤器的排序和调用](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/infra/webfilter/AdditionalWebFilterChainProxy.java)
+- [Halo 对附加过滤器的排序和调用](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/infra/webfilter/AdditionalWebFilterChainProxy.java)

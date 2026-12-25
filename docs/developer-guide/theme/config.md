@@ -62,9 +62,9 @@ spec:
 | `spec.issues`                   | 主题问题反馈地址，如果你的主题开源在 GitHub 上，可以直接配置为 GitHub Issues 地址。                  | 否                   |
 | `spec.settingName`              | 设置表单定义的名称，需要同时创建对应的 `settings.yaml` 文件，参考[设置选项](./settings.md)           | 否                   |
 | `spec.configMapName`            | 设置持久化配置的 ConfigMap 名称                                                                      | 否                   |
-| `spec.customTemplates.post`     | 文章的自定义模板配置，详细文档可查阅 [模板编写](./template-variables.md)                             | 否                   |
-| `spec.customTemplates.category` | 分类的自定义模板配置，详细文档可查阅 [模板编写](./template-variables.md)                             | 否                   |
-| `spec.customTemplates.page`     | 独立页面的自定义模板配置，详细文档可查阅 [模板编写](./template-variables.md)                         | 否                   |
+| `spec.customTemplates.post`     | 文章的自定义模板配置，详细文档可查阅 [自定义模板](./template-route-mapping.md#custom-templates)      | 否                   |
+| `spec.customTemplates.category` | 分类的自定义模板配置，详细文档可查阅 [自定义模板](./template-route-mapping.md#custom-templates)      | 否                   |
+| `spec.customTemplates.page`     | 独立页面的自定义模板配置，详细文档可查阅 [自定义模板](./template-route-mapping.md#custom-templates)  | 否                   |
 | `spec.version`                  | 主题版本；省略时 Core 使用 `*`，但发布主题时应填写明确的 SemVer 版本号                               | 否                   |
 | `spec.requires`                 | 所需 Halo 的运行版本；省略时 Core 使用 `*`，但发布主题时应声明已验证的兼容范围                       | 否                   |
 | `spec.license`                  | 协议                                                                                                 | 否                   |
@@ -79,9 +79,9 @@ Halo 2.x 只识别 `spec.requires`（复数形式）。部分早期主题仍在�
 
 ## 更新配置
 
-由于目前 `theme.yaml` 是持久化存储在数据库中的，不会在修改之后主动更新，所以我们在 Console 的主题页面添加了 `重载主题配置` 的选项。
+由于目前 `theme.yaml` 是持久化存储在数据库中的，不会在修改之后主动更新，所以需要在 Console 主题详情页右上角的 `···` 更多操作中选择 `重载主题配置`。该操作仅会重新读取主题配置和设置表单定义，不会删除已保存的主题设置；同一菜单还提供 `升级`、`导出主题配置`、`导入主题配置`、`清理模板缓存` 和 `重置`，其中 `清理模板缓存` 仅刷新模板缓存，`重置` 才会删除已保存的配置并恢复默认值。
 
-![重载主题配置](/img/theme/reload-theme-config.png)
+![主题详情页更多操作中的重载主题配置](/img/theme/reload-theme-config.png)
 
 ## 从 1.x 迁移
 

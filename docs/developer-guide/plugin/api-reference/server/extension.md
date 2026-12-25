@@ -221,6 +221,6 @@ GET /apis/my-plugin.halo.run/v1alpha1/persons?page=1&size=10&sort=metadata.name,
 
 ## 源码参考
 
-- [AbstractExtension](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/extension/AbstractExtension.java)
-- [GVK](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/extension/GVK.java)
-- [IndexSpecs](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/extension/index/IndexSpecs.java)
+- [AbstractExtension](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/extension/AbstractExtension.java)
+- [GVK](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/extension/GVK.java)
+- [IndexSpecs](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/extension/index/IndexSpecs.java)

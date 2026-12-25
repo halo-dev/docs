@@ -41,7 +41,7 @@
 
 其中：
 
-1. `customTemplates`：一般不会在模板引擎中使用，使用文档请参考：[模板编写](../template-variables.md)
+1. `customTemplates`：一般不会在模板引擎中使用，使用文档请参考：[自定义模板](../template-route-mapping.md#custom-templates)
 2. `config`：主题配置，使用文档请参考：[设置选项](../settings.md)
 
 版本说明：`spec.homepage` 和 `spec.license` 自 Halo 2.7.0 起可用，`spec.issues` 自 Halo 2.15.0 起可用。

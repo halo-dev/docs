@@ -8,11 +8,11 @@ Halo 主题运行在 Spring WebFlux 和 Thymeleaf 响应式视图解析器上。
 - [Using Thymeleaf 3.1](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html)
 - [Using Thymeleaf 3.1 Markdown 源文件](https://raw.githubusercontent.com/thymeleaf/thymeleaf-docs/refs/heads/master/docs/tutorials/3.1/usingthymeleaf.md)，适合下载、全文检索或提供给 AI Agent
 
-官方教程介绍通用 Thymeleaf 能力，其中部分 Web 示例基于 Servlet 或 Spring MVC，不能直接用于 Halo 主题。Halo 提供的数据和 API 应继续以当前版本的[全局变量](./global-variables.md)、[页面模板变量](./template-variables/index.md)和 Finder API 文档为准。
+官方教程介绍通用 Thymeleaf 能力，其中部分 Web 示例基于 Servlet 或 Spring MVC，不能直接用于 Halo 主题。Halo 提供的数据和 API 应继续以当前版本的[全局变量](./global-variables.mdx)、[页面模板变量](./template-variables/index.md)和 [Finder API](./finder-apis/index.md)文档为准。
 
 ## 确认运行环境
 
-Halo 2.26 使用 Thymeleaf 3.1.3。其他 Halo 版本可能调整依赖，开发前应确认主题的 `spec.requires` 和目标 Halo 实际使用的 Thymeleaf 版本。
+Halo 2.28 使用 Thymeleaf 3.1.7.RELEASE（由 Spring Boot 4.2.0 的 BOM 管理）。其他 Halo 版本可能调整依赖，开发前应确认主题的 `spec.requires` 和目标 Halo 实际使用的 Thymeleaf 版本。
 
 Thymeleaf 3.1 不再提供旧版的以下 Web API 表达式对象：
 
@@ -21,7 +21,7 @@ Thymeleaf 3.1 不再提供旧版的以下 Web API 表达式对象：
 - `#session`
 - `#servletContext`
 
-因此，`#request.getRequestURI()` 等来自旧教程的写法无法在 Halo 2.26 主题中使用。Thymeleaf 3.1 虽然提供 `#ctx.exchange` Web 抽象，但它不是 Halo 主题承诺的页面变量接口；主题不应依赖它读取当前请求、请求头或会话。
+因此，`#request.getRequestURI()` 等来自旧教程的写法无法在 Halo 2.28 以及 Halo 2.26 及以上版本的主题中使用。Thymeleaf 3.1 虽然提供 `#ctx.exchange` Web 抽象，但它不是 Halo 主题承诺的页面变量接口；主题不应依赖它读取当前请求、请求头或会话。
 
 同样，不要假定通用教程中的 `param`、`session`、`application` 等 Web 上下文变量一定可用。需要页面地址或内容数据时，应使用 Halo 文档明确提供的变量和对象的 `status.permalink`：
 
@@ -91,7 +91,7 @@ Thymeleaf 主要使用以下五类标准表达式：
 ```html
 <a th:target="${menuItem.spec.target?.value}"></a>
 <img
-  th:src="${theme.config.brand?.dark_logo ?: site.logo}"
+  th:src="${theme.config.brand?.dark_logo ?: site.darkLogo}"
   th:alt="${site.title}"
 />
 ```

@@ -34,7 +34,7 @@ Halo 插件的 UI 部分（Console / UC）以 `index.ts` 为源码入口，默�
 
 从 2.26.0 开始，`viteConfig` 和 `rsbuildConfig` 分别通过 `/vite` 和 `/rsbuild` 专用入口导出。2.27.0 移除了包根入口及 `HaloUIPluginBundlerKit`，已有项目请参考[迁移说明](#migration)。
 
-从 2.27.0 开始，Vite、Rsbuild 及各自的 Vue 插件均为可选 peer 依赖。只需显式安装所选构建工具及其 Vue 插件，无需安装另一套工具链。以下安装示例使用 2.27.0。
+从 2.27.0 开始，Vite、Rsbuild 及各自的 Vue 插件均为可选 peer 依赖。只需显式安装所选构建工具及其 Vue 插件，无需安装另一套工具链。以下安装示例使用 2.28.0。
 
 ### viteConfig
 
@@ -45,7 +45,7 @@ Halo 插件的 UI 部分（Console / UC）以 `index.ts` 为源码入口，默�
 安装依赖：
 
 ```bash
-pnpm install @halo-dev/ui-plugin-bundler-kit@2.27.0 vite @vitejs/plugin-vue -D
+pnpm install @halo-dev/ui-plugin-bundler-kit@2.28.0 vite @vitejs/plugin-vue -D
 ```
 
 创建 vite.config.ts:
@@ -131,7 +131,7 @@ Rsbuild 是基于 Rspack 开发的上层构建工具，其优势在于兼容 Web
 安装依赖：
 
 ```bash
-pnpm install @halo-dev/ui-plugin-bundler-kit@2.27.0 @rsbuild/core @rsbuild/plugin-vue -D
+pnpm install @halo-dev/ui-plugin-bundler-kit@2.28.0 @rsbuild/core @rsbuild/plugin-vue -D
 ```
 
 创建 rsbuild.config.ts:
@@ -402,10 +402,10 @@ import { rsbuildConfig } from "@halo-dev/ui-plugin-bundler-kit/rsbuild";
 
 ### 更新 `@halo-dev/ui-plugin-bundler-kit`
 
-更新至 `2.27.0` 或更高版本：
+更新至 `2.28.0` 或更高版本：
 
 ```bash
-pnpm install @halo-dev/ui-plugin-bundler-kit@2.27.0 vite @vitejs/plugin-vue -D
+pnpm install @halo-dev/ui-plugin-bundler-kit@2.28.0 vite @vitejs/plugin-vue -D
 ```
 
 ### 更新 `vite.config.ts`

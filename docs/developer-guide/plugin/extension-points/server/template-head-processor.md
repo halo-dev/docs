@@ -77,7 +77,7 @@ public class CustomHeadProcessor implements TemplateHeadProcessor {
 }
 ```
 
-多个处理器会按 Spring `@Order` 顺序执行。源码参考：[TemplateHeadProcessor](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/api/src/main/java/run/halo/app/theme/dialect/TemplateHeadProcessor.java)。
+多个处理器会按 Spring `@Order` 顺序执行。源码参考：[TemplateHeadProcessor](https://github.com/halo-dev/halo/blob/v2.28.0/api/src/main/java/run/halo/app/theme/dialect/TemplateHeadProcessor.java)。
 
 声明 ExtensionDefinition 自定义模型对象时对应的 extensionPointName 为 template-head-processor。
 

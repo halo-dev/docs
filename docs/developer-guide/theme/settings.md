@@ -3,7 +3,7 @@ title: 设置选项
 description: 通过 settings.yaml 和 FormKit 表单定义 Halo 主题设置项，关联 Setting 与 ConfigMap，并在 Thymeleaf 模板中读取配置和重载更新
 ---
 
-本文讲解如何在主题中关联、读取和更新设置项。Setting Schema 的字段、默认值和输入组件统一参考 [表单定义与组件速查](../form-schema)，本页只说明主题特有的配置边界和使用方式。
+本文讲解如何在主题中关联、读取和更新设置项。Setting Schema 的字段、默认值和输入组件统一参考 [表单定义与组件速查](../form-schema.md)，本页只说明主题特有的配置边界和使用方式。
 
 ## 区分系统设置与主题设置
 
@@ -11,13 +11,13 @@ description: 通过 settings.yaml 和 FormKit 表单定义 Halo 主题设置项�
 
 | 能力                                      | 配置位置                   | 主题中的用法                                                           |
 | ----------------------------------------- | -------------------------- | ---------------------------------------------------------------------- |
-| 站点 Logo、favicon                        | Console 系统设置           | `site.logo`、`site.favicon`                                            |
+| 站点 Logo（浅色和深色）、favicon          | Console 系统设置           | `site.logo`、`site.darkLogo`、`site.favicon`                           |
 | 站点标题、描述、关键词和搜索引擎策略      | Console 系统设置           | 使用 `site` 变量，并遵循[搜索引擎优化](./seo.md)中的自动注入规则       |
 | 全局 `<head>`、内容页 `<head>` 和页脚代码 | Console 系统设置的代码注入 | Halo 自动处理 head 注入；公共布局在 `</body>` 前提供 `<halo:footer />` |
 | 配色、布局、卡片样式和主题组件开关        | 主题设置                   | `theme.config.[group].[name]`                                          |
 | 仅该主题需要的品牌变体                    | 可选主题设置               | 明确标为覆盖项，并回退到对应的 `site` 值                               |
 
-`theme.yaml` 中的 `spec.logo` 是 Console 中用于展示主题自身的图标，不是站点前台 Logo。前台默认应使用 `site.logo`：
+`theme.yaml` 中的 `spec.logo` 是 Console 中用于展示主题自身的图标，不是站点前台 Logo。前台默认应使用 `site.logo`，深色模式下使用 `site.darkLogo`，未配置深色主题 Logo 时会自动回退为 `site.logo`：
 
 ```html
 <img
@@ -27,11 +27,19 @@ description: 通过 settings.yaml 和 FormKit 表单定义 Halo 主题设置项�
 />
 ```
 
-如果主题确实需要深色专用 Logo，可以只提供可选覆盖项，并回退到系统 Logo：
+```html
+<img
+  th:if="${not #strings.isEmpty(site.darkLogo)}"
+  th:src="${site.darkLogo}"
+  th:alt="${site.title}"
+/>
+```
+
+如果主题确实需要额外的深色专用 Logo 变体，可以只提供可选覆盖项，并回退到系统深色主题 Logo：
 
 ```html
 <img
-  th:src="${theme.config.brand?.dark_logo ?: site.logo}"
+  th:src="${theme.config.brand?.dark_logo ?: site.darkLogo}"
   th:alt="${site.title}"
 />
 ```
@@ -146,9 +154,9 @@ Setting 资源的 `metadata.name` 必须和 `theme.yaml` 中的 `spec.settingNam
 
 ## 更新配置
 
-与 `theme.yaml` 一样，`settings.yaml` 也是持久化存储在数据库中的，不会在修改之后主动更新。同样在主题详情页面点击 `重载主题配置` 即可。
+与 `theme.yaml` 一样，`settings.yaml` 也是持久化存储在数据库中的，修改后不会自动生效。修改设置表单定义后，可以在 Console 主题详情页右上角的 `···` 更多操作中选择 `重载主题配置`。该操作仅重载主题配置和设置表单定义，不会删除已保存的配置；需要恢复默认值时使用 `重置`，运行时修改模板文件后需要刷新缓存时使用 `清理模板缓存`。
 
-![重载主题配置](/img/theme/reload-theme-config.png)
+![主题详情页更多操作中的重载主题配置](/img/theme/reload-theme-config.png)
 
 ## 从 1.x 迁移
 

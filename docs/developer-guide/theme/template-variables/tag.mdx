@@ -43,7 +43,7 @@ import ListedPostVo from "../vo/_ListedPostVo.md";
     <a th:href="@{${posts.prevUrl}}">
       <span>上一页</span>
     </a>
-    <span th:text="${posts.page} +' / '+ ${posts.total}"></span>
+    <span th:text="${posts.page} +' / '+ ${posts.totalPages}"></span>
     <a th:href="@{${posts.nextUrl}}">
       <span>下一页</span>
     </a>

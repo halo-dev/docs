@@ -58,5 +58,5 @@ Halo 只会加载以下资源：
 
 ## 源码参考
 
-- [ThemeUtils 资源扫描](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/theme/service/ThemeUtils.java)
-- [ThemeReconciler 白名单与生命周期](https://github.com/halo-dev/halo/blob/58fbb339d49511e221ec760478490e1c880f7d2a/application/src/main/java/run/halo/app/core/reconciler/ThemeReconciler.java)
+- [ThemeUtils 资源扫描](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/theme/service/ThemeUtils.java)
+- [ThemeReconciler 白名单与生命周期](https://github.com/halo-dev/halo/blob/v2.28.0/application/src/main/java/run/halo/app/core/reconciler/ThemeReconciler.java)

@@ -22,9 +22,19 @@ description: 了解 Halo 内置首页、文章、页面、归档、分类、标�
 
 文章详情页面的模板，访问地址默认为 `/archives/:slug`。
 
+文章模板按以下顺序解析：
+
+1. 文章自身的 `spec.template`
+2. 文章关联分类中，按 `spec.categories` 顺序找到的第一个可用的 `category.spec.postTemplate`
+3. 默认模板 `post.html`
+
+模板名会按 Thymeleaf 后缀补全为 `.html`，并且必须位于主题的 `/templates/` 目录内。路径中包含 `..`、`\`、`::`，或使用绝对路径、对应文件不存在时，该模板会被视为无效并继续回退。
+
 ### page.html
 
 独立页面详情的模板，访问地址默认为 `/:slug`。
+
+页面模板优先使用 `spec.template`，无效或不存在时回退到 `page.html`。
 
 ### archives.html
 
@@ -54,6 +64,8 @@ description: 了解 Halo 内置首页、文章、页面、归档、分类、标�
 ### category.html
 
 分类归档页面的模板，访问地址默认为 `/categories/:slug`，分页地址为 `/categories/:slug/page/:page`。
+
+分类归档模板优先使用 `category.spec.template`，无效或不存在时回退到 `category.html`。模板名的校验与回退规则与文章模板一致。
 
 ### author.html
 
