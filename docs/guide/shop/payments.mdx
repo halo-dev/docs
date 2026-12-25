@@ -184,6 +184,10 @@ import { Steps, Tab, Tabs } from "@rspress/core/theme";
 
 配置完成之后，还需要在 [销售渠道](./sales-channels.mdx) 中绑定该支付方式。
 
+:::info 手机网页支付
+易支付的 **场景** 选择 **PC 网页支付** 即可，无需为手机端单独创建支付方式。同一配置会同时用于电脑和手机浏览器：顾客使用手机浏览器（包括微信、支付宝、QQ 内置浏览器）结账时，商城会自动按访问设备向易支付发起支付，并按网关返回的内容跳转到手机支付页面或展示二维码。
+:::
+
 支付预览：
 
 ![](/img/user-guide/shop/preview-payments-zpayz.png)
