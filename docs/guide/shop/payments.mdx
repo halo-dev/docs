@@ -1,6 +1,6 @@
 ---
 title: 支付方式
-description: Halo 商城支付：支付宝、微信、Stripe、易支付及手动收款等方式配置。
+description: Halo 商城支付：支付宝、微信、Stripe、Airwallex、易支付及手动收款等方式配置。
 ---
 
 import { Steps, Tab, Tabs } from "@rspress/core/theme";
@@ -11,6 +11,7 @@ import { Steps, Tab, Tabs } from "@rspress/core/theme";
 - 微信支付
 - 易支付
 - Stripe
+- Airwallex
 - 银行转账（手动）
 - 收款码支付（手动）
 
@@ -265,6 +266,63 @@ https://your-domain.com/apis/api.ecommerce.halo.run/v1alpha1/payment-providers/s
 ![](/img/user-guide/shop/preview-payments-stripe.png)
 
 ![](/img/user-guide/shop/preview-payments-stripe-2.png)
+
+## Airwallex
+
+:::info 版本要求
+Airwallex 支付方式在 Halo 商城版 2.28.0 及以上版本提供。
+:::
+
+### 获取 API 信息
+
+登录 Airwallex 后台，完成商户和收单（Payments）开通，并确认 CNY 币种可用。然后在后台获取以下配置信息：
+
+- **Client ID** 和 **API Key**：进入 **Developer > API keys** 获取。请为 API Key 授予 Checkout Sessions 读写和 Payment Acceptance 读取权限。
+- **Account ID**：进入 **Settings > Account details** 获取。
+
+### 创建 Webhook
+
+在 Airwallex 后台创建 Webhook，通知地址填写：
+
+```text
+https://your-domain.com/apis/api.ecommerce.halo.run/v1alpha1/payment-providers/airwallex/callback
+```
+
+其中 `your-domain.com` 需要替换为你的域名，并且需要确保该域名可以访问。
+
+订阅以下事件：
+
+- `checkout_session.completed`
+- `checkout_session.cancelled`
+- `payment_intent.succeeded`
+
+创建完成后复制 **Webhook Secret**，后续在 Halo 中配置时需要使用。
+
+:::note API 版本
+Halo 使用 Airwallex Checkout Session（目前为 beta）API 版本 `2026-08-21`，创建 Webhook 时请使用相同的 API 版本。
+:::
+
+### 在 Halo 中配置
+
+打开新建支付方式的界面，支付提供商选择 **Airwallex**，并填写以下信息：
+
+- 启用：勾选
+- 名称：给用户展示的支付方式名称
+- 场景：选择 **PC 网页支付**，同一配置也会支持手机浏览器结账
+- 运行环境：选择 **沙盒（Sandbox）** 或 **生产（Production）**
+- Client ID：上一步中获取的 Client ID
+- API Key：上一步中获取的 API Key
+- Account ID：上一步中获取的 Account ID
+- Webhook Secret：上一步中获取的 Webhook Secret
+
+配置完成之后，还需要在 [销售渠道](./sales-channels.mdx) 中绑定该支付方式。顾客结账时会跳转到 Airwallex 托管收银台完成付款。
+
+:::note 注意事项
+
+- 当前仅支持 CNY 币种，请确保 Airwallex 商户已开通 CNY 支付方式。
+- 退款暂未接入 Airwallex 接口，请先在 Airwallex 后台完成退款，再按 Halo 现有退款流程进行人工处理。
+
+:::
 
 ## 银行转账
 
